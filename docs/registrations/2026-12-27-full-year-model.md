@@ -120,4 +120,22 @@ Changing the loop stays the owner's decision, whatever the outcome.
 
 ## Addenda
 
-None yet.
+**2026-12-27, after the gate and before any test week was fetched.** Nothing above was edited. This file was
+committed as `249a2f5`, then `python scripts/full_year_model.py --gate` fetched the training span.
+
+**The gate: all fourteen cities enter.** Each has all 21,504 hours from 2024-02-01 to 2026-07-15, with none
+missing or repeated. Hashes are in `outputs/full_year/gate.json`, the files in `data_cache/`.
+
+**One statement above is wrong.** "Nothing after 2026-07-15 in any test city" does not hold for Los Angeles.
+Its older files run to 2026-07-20, so 120 of its 5,376 test hours had already been downloaded, and
+counted in the coverage table of `2026-11-23-why-a-forecast-was-wrong.md`. The published replay, model
+benchmark and season check all stop scoring by 2026-07-15, and no score using those hours was found. The
+rules do not change: Los Angeles stays in, over all 32 weeks, and the write-up will say this.
+
+**The weather archive was revised, as limit 5 allowed.** Against the older files, PM2.5 is identical in
+every shared hour. In eleven cities the temperature differs by a near-constant step, 0.5 °C in Johannesburg and
+0.1 to 0.2 °C elsewhere, from 2025-10-07 or the older file's start (in Shanghai, only from 2026-01-03 to
+2026-02-08). Pressure moves by up to 0.3 hPa and humidity by one point in some hours. The cause is not known,
+and the test file may carry another step. It would matter little:
+fitted on the training hours, the frozen model's forecasts move by 0.3% to 2.6% of its RMSE for a
+0.5 °C step, depending on the city.

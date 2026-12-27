@@ -1,0 +1,72 @@
+{
+ "Delhi": {
+  "coverage": 1.0,
+  "enters": true,
+  "sha256": "77db467389c072e05d3e82b47977c266fb2188476b8a64c221734f19c7975115"
+ },
+ "Santiago": {
+  "coverage": 1.0,
+  "enters": true,
+  "sha256": "19e0fcdbb064431955ec5276c8b26da79ece8fcadc850fd2fbd029f7e5541a10"
+ },
+ "Johannesburg": {
+  "coverage": 1.0,
+  "enters": true,
+  "sha256": "eb03cd770451a8a77bd593282fa1404e5d3fa98f1b33cc157aaf2f426b7e56eb"
+ },
+ "Melbourne": {
+  "coverage": 1.0,
+  "enters": true,
+  "sha256": "f910a02101d64d1ad3331aa9c05e5631efcf3f4c1ba66f7230fb928c2d679a02"
+ },
+ "Los Angeles": {
+  "coverage": 1.0,
+  "enters": true,
+  "sha256": "33a1826092f337a2481149d8a89bf41a7c528ba5d76248132acb789143a9a238"
+ },
+ "Tokyo": {
+  "coverage": 1.0,
+  "enters": true,
+  "sha256": "ceb0b22b8da831e8c57cb9c2cc4c2b673570469da5ac56a602e5ae9df7ae6710"
+ },
+ "Shanghai": {
+  "coverage": 1.0,
+  "enters": true,
+  "sha256": "7e469a6e6d107f37ee19bc8b7f38b97eaafbe24e769da980860e2324c40e195c"
+ },
+ "S\u00e3o Paulo": {
+  "coverage": 1.0,
+  "enters": true,
+  "sha256": "e6f81743b783d9b55d3b83dd263b5787d2f58ed3712ecb09114f971227db8033"
+ },
+ "Mexico City": {
+  "coverage": 1.0,
+  "enters": true,
+  "sha256": "bf2da4d9c5e058fed5e27bed4b914f35c4138a1e6a4247b2a079e4cf9023e604"
+ },
+ "Cairo": {
+  "coverage": 1.0,
+  "enters": true,
+  "sha256": "de29ded0a72746c005bfba3856181e95eb45e00f9a08138c7e80a30179d64a97"
+ },
+ "Dhaka": {
+  "coverage": 1.0,
+  "enters": true,
+  "sha256": "af31713ce379f726dc70eab30d7d28945f595d8b7adb8ed405c6467ddd7d00a8"
+ },
+ "Karachi": {
+  "coverage": 1.0,
+  "enters": true,
+  "sha256": "572d687d341005f2521255f191b641e8b0a3d670ac675250099804ff0b28095c"
+ },
+ "Buenos Aires": {
+  "coverage": 1.0,
+  "enters": true,
+  "sha256": "e0c2a48de173166cfef798f5c4b9730bc038928d66f0c6cb96ff613a3d8276f2"
+ },
+ "Istanbul": {
+  "coverage": 1.0,
+  "enters": true,
+  "sha256": "e8888a1ec3861ab9647714fcaacb874ad426649e037927e908b364cdc9989a58"
+ }
+}
