@@ -583,6 +583,31 @@ Two more limits:
   `split_error.py --describe`, added after the run, and are descriptions: at fifteen cities the
   registration's simulation found such intervals too narrow.
 
+## The alarms on a simulated city
+
+A real city's drift has no known cause. The simulated city has two dials, one for the weather and one for
+how weather becomes pollution. [`sweep_knobs.py`](../scripts/sweep_knobs.py) fits a model on April to June
+as the loop fits its own, then reads the alarms on one 14-day window in October, in
+20<!--fig:control.years--> simulated years. There is no weekly replay and nothing is retrained. Re-run on
+2026-12-27 with the loop's current settings.
+
+| dial turned 0 → 2 | weather index (PSI) | error ratio | years the error alarm fires |
+|---|---|---|---|
+| **the weather** | 1.81× [1.61, 2.38]<!--fig:control.weather.psi--> | 1.01× [1.00, 1.05]<!--fig:control.weather.perf--> | 0<!--fig:control.weather.ratio_years--> |
+| **the relation** | 1.00× [1.00, 1.00]<!--fig:control.relation.psi--> | 5.85× [5.57, 6.48]<!--fig:control.relation.perf--> | 20<!--fig:control.relation.ratio_years--> |
+
+Brackets are the lowest and highest year, not an interval.
+
+- **The error alarm answers to its own cause.** With only the weather changed it never fires. From a
+  relation dial of 0.5 it fires in all 20<!--fig:control.relation.half.ratio_years--> years.
+- **The weather alarm cannot tell a change from a season.** With both dials at zero its index is
+  6.8<!--fig:control.zero.psi-->, against an alarm level of 0.25, and it fires in all
+  20<!--fig:control.zero.psi_years--> years.
+- **The second retrain alarm is not tested by this.** It fires in 0<!--fig:control.relation.skill_years-->
+  years even with the relation dial at 2.
+- **One thing flatters the error alarm.** Pollution here is a linear function of the weather, as the model
+  assumes, so unfamiliar weather costs it nothing. In a real city it can.
+
 ## The analysis of the first loop
 
 The full analysis of the loop as it ran until 2026-11-10 is in

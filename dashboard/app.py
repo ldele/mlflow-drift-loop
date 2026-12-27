@@ -1109,14 +1109,21 @@ with tab_sweep:
         )
         left, right = st.columns(2)
         for column, name, driven, guide_key in (
-            (left, "feature_shift", "max_psi", "control_covariate"),
-            (right, "drift_strength", "perf_drift_ratio", "control_concept"),
+            (left, "feature_shift", "psi_rel", "control_covariate"),
+            (right, "drift_strength", "perf_rel", "control_concept"),
         ):
             group = sweep[sweep["sweep"] == name]
-            fig = theme.base_figure(f"Sweeping {name}", "signal")
+            fig = theme.base_figure(f"Sweeping {name}", "reading, × of knob at zero")
             fig.update_layout(hovermode="x")
-            theme.line(fig, group["level"], group["max_psi"], "max PSI", theme.SERIES[0])
-            theme.line(fig, group["level"], group["perf_drift_ratio"], "perf drift ratio", theme.SERIES[1])
+            theme.line(fig, group["level"], group["psi_rel"], "max PSI", theme.SERIES[0])
+            theme.line(fig, group["level"], group["perf_rel"], "perf drift ratio", theme.SERIES[1])
+            for series, color in (("psi_rel", theme.SERIES[0]), ("perf_rel", theme.SERIES[1])):
+                fig.add_bar(  # the lowest and highest simulated year, as the reading says
+                    x=group["level"], y=group[f"{series}_hi"] - group[f"{series}_lo"],
+                    base=group[f"{series}_lo"], width=0.02, marker_color=color,
+                    showlegend=False, hoverinfo="skip",
+                )
+            fig.update_layout(barmode="overlay")
             fig.update_xaxes(title=dict(text=f"{name} level", font=dict(color=theme.MUTED, size=11)))
             column.plotly_chart(fig, width="stretch")
             column.caption(f"`{driven}` monotonically increasing: **{group[driven].is_monotonic_increasing}**")

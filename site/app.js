@@ -1762,34 +1762,43 @@ function renderControl(sweep) {
     {
       key: "feature_shift",
       guide: "control_covariate",
-      title: "Turning the covariate knob",
+      title: "Changing the weather",
       desc: "The weather is pushed away from the training weather. How weather turns into " +
         "pollution is left alone.",
     },
     {
       key: "drift_strength",
       guide: "control_concept",
-      title: "Turning the concept knob",
+      title: "Changing how weather becomes pollution",
       desc: "How weather turns into pollution is changed. The weather itself is left alone.",
     },
   ];
 
   const chips = [
-    { label: "data drift (PSI)", color: pal.series[0], kind: "line" },
-    { label: "performance drift", color: pal.series[1], kind: "line" },
+    { label: "weather alarm's index (PSI)", color: pal.series[0], kind: "line" },
+    { label: "error alarm's ratio", color: pal.series[1], kind: "line" },
   ];
+  // The bars are the lowest and highest simulated year, not an interval.
+  const curve = (s, key, name, color) => ({
+    ...lineT(s.level, s[key], name, color, null, { mode: "lines+markers", hover: "%{y:.2f}×" }),
+    error_y: {
+      type: "data", symmetric: false, color, thickness: 1.4, width: 4,
+      array: s[key].map((v, i) => s[`${key}_hi`][i] - v),
+      arrayminus: s[key].map((v, i) => v - s[`${key}_lo`][i]),
+    },
+  });
 
   for (const knob of KNOBS) {
     const s = sweep[knob.key];
     if (!s) continue;
-    const lay = plotBase(pal, "response, × of knob at zero");
-    lay.xaxis.title = { text: "knob level", font: { color: pal.muted, size: 11 } };
+    const lay = plotBase(pal, "reading, × of dial at zero");
+    lay.xaxis.title = { text: "dial setting", font: { color: pal.muted, size: 11 } };
     lay.margin.b = 44;
     thresholdLine(lay, pal, 1, "1.0 · unchanged");
     chartCard(jobs, knob.title, knob.desc, chips,
       [
-        lineT(s.level, s.psi_rel, "data drift (PSI)", pal.series[0]),
-        lineT(s.level, s.perf_rel, "performance drift", pal.series[1]),
+        curve(s, "psi_rel", "weather alarm's index", pal.series[0]),
+        curve(s, "perf_rel", "error alarm's ratio", pal.series[1]),
       ],
       lay, { container: "control-charts", guide: knob.guide });
   }
@@ -1799,12 +1808,26 @@ function renderControl(sweep) {
   const fs = sweep.feature_shift, ds = sweep.drift_strength;
   const last = (a) => a[a.length - 1];
   if (fs && ds) {
+    const n = fs.years, count = (share) => (share === 1 ? "all" : share === 0 ? "none" : `${Math.round(share * n)}`);
+    const surest = ds.level.find((_, i) => i > 0 && ds.ratio_fires[i] === 1);
+    const skillEver = Math.max(...fs.skill_fires, ...ds.skill_fires);
+    const p = DATA.method?.params ?? {};
     document.getElementById("control-note").innerHTML =
-      `Changing how weather becomes pollution moves the error alarm ` +
-      `${last(ds.perf_rel).toFixed(1)}× and the weather alarm ${last(ds.psi_rel).toFixed(2)}×. ` +
-      `Changing the weather moves the weather alarm ${last(fs.psi_rel).toFixed(1)}× and the ` +
-      `error alarm ${last(fs.perf_rel).toFixed(2)}×. Each alarm answers to its own cause, ` +
-      `which only a simulated city can show, because there the cause is known.`;
+      `Medians of ${n} simulated years; the bars run from the lowest year to the highest. ` +
+      `<strong>The error alarm works as meant.</strong> Changing the weather moves it ` +
+      `${last(fs.perf_rel).toFixed(2)}×, and it fires in ${count(Math.max(...fs.ratio_fires))} of the years. ` +
+      `Changing how weather becomes pollution moves it ${last(ds.perf_rel).toFixed(1)}×` +
+      (surest == null ? `. ` : `, and it fires in every year from a dial setting of ${surest}. `) +
+      `<strong>The weather alarm cannot tell a change from a season.</strong> It ignores the second dial, as it ` +
+      `should, but with both dials at zero its index is already ${fs.max_psi[0].toFixed(1)}, against an alarm level of ` +
+      `${p.psi_threshold}, and it fires in ${count(fs.psi_fires[0])} of the years. The training months were spring and ` +
+      `the window is in October. ` +
+      (skillEver === 0
+        ? `The second retrain alarm, against a plain daily profile, never fires here, so this says nothing about it. `
+        : ``) +
+      `One thing flatters the error alarm: pollution in this city follows the weather in a straight line, just as ` +
+      `the model assumes. In a real city, unfamiliar weather can raise the error with no change in how it ` +
+      `becomes pollution.`;
   }
 
   plotAll(jobs);

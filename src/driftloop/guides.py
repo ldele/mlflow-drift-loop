@@ -544,10 +544,14 @@ GUIDES: dict[str, Guide] = {
             "dial changes the weather and leaves alone how weather turns into pollution. The "
             "weather alarm should rise and the error alarm should not."
         ),
-        data="Simulated hourly data, one full replay per dial setting. No real city is involved.",
+        data=(
+            "Twenty simulated years. In each, one model is trained on April to June and read on "
+            "one {monitor}-day window in October. No real city is involved."
+        ),
         units=(
-            "Across: the dial, where 0 is no drift. Up: each alarm's reading divided by its "
-            "reading at 0, so 1.0 means unchanged."
+            "Across: the dial, where 0 is no change. Up: each alarm's reading divided by its "
+            "reading at 0, so 1.0 means unchanged. Line: the median year. Bars: the lowest and "
+            "highest year."
         ),
         read=(
             ("the weather alarm rises and the error alarm stays at 1.0",
@@ -562,10 +566,14 @@ GUIDES: dict[str, Guide] = {
             "turns into pollution changes. The error alarm should rise and the weather alarm "
             "should not."
         ),
-        data="Simulated hourly data, one full replay per dial setting. No real city is involved.",
+        data=(
+            "Twenty simulated years. In each, one model is trained on April to June and read on "
+            "one {monitor}-day window in October. No real city is involved."
+        ),
         units=(
-            "Across: the dial, where 0 is no drift. Up: each alarm's reading divided by its "
-            "reading at 0, so 1.0 means unchanged."
+            "Across: the dial, where 0 is no change. Up: each alarm's reading divided by its "
+            "reading at 0, so 1.0 means unchanged. Line: the median year. Bars: the lowest and "
+            "highest year."
         ),
         read=(
             ("the error alarm rises and the weather alarm stays flat",

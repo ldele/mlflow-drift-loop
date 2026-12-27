@@ -221,15 +221,16 @@
       </section>
 
       <!-- The cities show the loop acting. They cannot show it acts for the
-           right reason, because the real world has no control condition. This
-           section is that control, and it sits here because it answers the
-           question the benchmark above provokes. -->
+           right reason, because nobody knows the cause there. Here the cause
+           is set. -->
       <section id="control" hidden>
-        <h2 class="method-h">Whether the detection works at all</h2>
+        <h2 class="method-h">Does each alarm answer to its own cause?</h2>
         <p class="method-sub">
-          In a real city nobody knows whether an alarm was right. So the same loop is run on a
+          In a real city nobody knows whether an alarm was right. So the alarms are also tried on a
           simulated city with two dials. One changes <em>the weather</em>. The other changes
-          <em>how weather turns into pollution</em>. Each alarm should react to its own dial only.
+          <em>how weather turns into pollution</em>. A model is trained on three months, then the
+          alarms read one 14-day window after the change, with nothing retrained. Each alarm
+          should react to its own dial only.
         </p>
         <div class="charts" id="control-charts"></div>
         <p class="why" id="control-note"></p>

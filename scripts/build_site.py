@@ -629,22 +629,21 @@ def publish_raw_data() -> list[dict]:
 
 
 def sweep_block() -> dict | None:
-    """The controlled experiment, from scripts/sweep_knobs.py.
+    """Each alarm against each cause of drift, from scripts/sweep_knobs.py.
 
     The six cities show the loop acting; they cannot show that it acts *for the
-    right reason*, because the real world has no control condition. The synthetic
-    world does: two knobs that move covariate drift and concept drift
-    independently, so each detector can be checked against the cause it is
-    supposed to answer to and the one it should ignore.
+    right reason*, because nobody knows the cause there. The simulated city has two
+    dials that move the weather and the relationship separately, so each alarm can
+    be checked against the cause it is supposed to answer to and the one it should
+    ignore.
 
-    Responses are published relative to the knob-at-zero reading as well as raw.
-    Seasonal difference between the training and monitoring windows puts a real
-    floor under PSI before either knob is touched, so the honest question is not
-    "is it zero" but "does it move, and only for its own cause".
+    The curves are relative to the reading with the dial at zero, and how often each
+    alarm fires is published beside them: the season alone puts the weather index far
+    past its alarm level, which the relative curve cannot show.
     """
     path = REPO_ROOT / "outputs" / "sweep.csv"
     if not path.exists():
-        return None
+        raise SystemExit("outputs/sweep.csv is missing: run scripts/sweep_knobs.py")
     df = pd.read_csv(path)
 
     out: dict[str, dict] = {}
@@ -652,14 +651,12 @@ def sweep_block() -> dict | None:
         rows = df[df["sweep"] == knob].sort_values("level")
         if rows.empty:
             continue
-        base_psi = float(rows["max_psi"].iloc[0])
-        base_perf = float(rows["perf_drift_ratio"].iloc[0])
         out[knob] = {
-            "level": _floats(rows["level"]),
-            "psi": _floats(rows["max_psi"]),
-            "perf": _floats(rows["perf_drift_ratio"]),
-            "psi_rel": [float(v) / base_psi for v in rows["max_psi"]],
-            "perf_rel": [float(v) / base_perf for v in rows["perf_drift_ratio"]],
+            "years": int(rows["years"].iloc[0]),
+            **{name: _floats(rows[name]) for name in (
+                "level", "max_psi", "perf_drift_ratio",
+                "psi_rel", "psi_rel_lo", "psi_rel_hi", "perf_rel", "perf_rel_lo", "perf_rel_hi",
+                "psi_fires", "ratio_fires", "skill_fires")},
         }
     return out or None
 

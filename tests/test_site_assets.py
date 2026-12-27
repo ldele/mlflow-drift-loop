@@ -331,6 +331,17 @@ def test_each_city_story_takes_its_verdict_from_the_interval() -> None:
     assert checked, "no city carries an interval, so nothing was checked"
 
 
+def test_the_simulated_city_reaches_the_published_page() -> None:
+    """Its output was left out of the repository, so the public build dropped the section while
+    every local one showed it. Read from the committed file, so a clean checkout fails too."""
+    import subprocess
+
+    root = SITE.parent
+    tracked = subprocess.run(["git", "ls-files", "outputs/sweep.csv"], cwd=root,
+                             capture_output=True, text=True, check=True).stdout
+    assert tracked.strip() == "outputs/sweep.csv"
+
+
 def _analysis() -> dict:
     import json
 

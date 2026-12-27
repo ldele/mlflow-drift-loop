@@ -41,6 +41,11 @@ outputs/*
 !outputs/rebaseline.csv
 !outputs/rebaseline.json
 
+# The two alarms on a simulated city (scripts/sweep_knobs.py). Committed because the site
+# build reads it: until 2026-12-27 it was not, and the published page dropped the section
+# without a word while every local build showed it.
+!outputs/sweep.csv
+
 # The loop as it first shipped, in its own folder: the six-city intervals and the
 # model ablation as they stood before 2026-11-10, when the profiles took the tuned
 # penalty and the skill floor. The docs still quote those figures beside the new

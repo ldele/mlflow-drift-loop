@@ -416,6 +416,26 @@ def _correction(summary: dict, season: dict, figures: dict[str, float]) -> None:
             figures[f"season.{_calendar_slug(name)}.{part}"] = city[part]["refit_lower_pct"]
 
 
+def _control(rows: list[dict[str, str]], figures: dict[str, float]) -> None:
+    """The two alarms on the simulated city (scripts/sweep_knobs.py): each reading with its
+    dial at the top, against the dial at zero, with the lowest and highest simulated year in
+    place of an interval; and the years in which each alarm fires."""
+    for dial, key in (("feature_shift", "weather"), ("drift_strength", "relation")):
+        steps = [row for row in rows if row["sweep"] == dial]
+        zero, top = steps[0], steps[-1]
+        years = int(zero["years"])
+        for name in ("psi", "perf"):
+            _put(figures, f"control.{key}.{name}", *(float(top[f"{name}_rel{end}"]) for end in ("", "_lo", "_hi")))
+        for alarm in ("psi", "ratio", "skill"):
+            figures[f"control.{key}.{alarm}_years"] = round(years * float(top[f"{alarm}_fires"]))
+        figures[f"control.{key}.half.ratio_years"] = round(years * float(next(
+            row for row in steps if float(row["level"]) == 0.5)["ratio_fires"]))
+    figures["control.years"] = years
+    figures["control.zero.psi"] = float(zero["max_psi"])
+    figures["control.zero.psi_years"] = round(years * float(zero["psi_fires"]))
+    figures["control.zero.ratio_years"] = round(years * float(zero["ratio_fires"]))
+
+
 def _loop(outputs: Path) -> dict[str, float]:
     """Every figure one loop's outputs hold, under its bare key."""
     figures: dict[str, float] = {}
@@ -465,6 +485,7 @@ def collect(outputs: Path) -> dict[str, float]:
         json.loads((outputs / CORRECTION_DIR / "season.json").read_text(encoding="utf-8")),
         figures,
     )
+    _control(_rows(outputs / "sweep.csv"), figures)
     return {
         key: value if isinstance(value, int) else round(float(value), 4)
         for key, value in sorted(figures.items())

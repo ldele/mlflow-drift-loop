@@ -98,6 +98,11 @@ figure. The row dated 11-10 is the loop itself being changed; the last is only i
   that "certifies a model for a month", which nothing measured; PM2.5 called "measured", where it is CAMS
   output; and a table of baselines without the strongest one, the daily profile. The exam's chart moved to
   the days each winner served, as the README had.
+- **The simulated-city test was re-run and its section published** (2026-12-27). Its output had never been
+  committed, so the public page dropped the section silently. It had run at the first loop's settings, on one
+  simulated year, and was described as a replay of the loop, which it is not. On twenty years at the shipped
+  settings the error alarm's part stands, 5.9× for its own cause and 1.0× for the other. What the page had
+  not said: the weather alarm fires in every year with nothing changed, on the season alone.
 - **New models get a small head start** (2026-12-27, `scripts/service_lag.py`). A model is scored from the
   day it wins its exam, though a forecast seven days ahead for its first week was due before then. Taking
   over a week later lowers the six gains by at most 1.6 points, in Los Angeles and Johannesburg most, and
