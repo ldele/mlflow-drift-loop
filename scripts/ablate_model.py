@@ -3,8 +3,10 @@
 Every published result came from a Ridge whose regularisation is close to inert
 at the shipped setting, so two readings survive: the world moved and a fresh
 model tracks it, or a linear model misspecifies seasonal structure and refitting
-papers over that. This script separates them by replaying a city under three
-model settings and comparing the retraining premium each one earns.
+papers over that. This script tests the second by replaying a city under three
+model settings and comparing the retraining premium each one earns. It cannot
+tell a lasting change from a season the first model never saw: every arm starts
+from the same clean weeks.
 
     python scripts/ablate_model.py                    # Delhi and Los Angeles
     python scripts/ablate_model.py --city delhi

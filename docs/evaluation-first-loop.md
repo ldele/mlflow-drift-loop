@@ -610,6 +610,9 @@ Hyper-parameters were chosen on the first training window (1,296 to 1,848 rows) 
 used for 180-day challengers. Both tuned models sit close to a constant under this
 cross-validation (29.47 against 28.27 in Delhi). And this is two cities.
 
+Added 2026-12-27: it does not rule out the season either. The tree was fitted on the same clean
+weeks as the ridge, so it had not seen the dirty season it ran into.
+
 ## Two faults found and fixed during this analysis
 
 - **Fixed 2026-08-06.** Run 0 scored the first model partly on its own training data in

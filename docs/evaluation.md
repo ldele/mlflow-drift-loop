@@ -163,9 +163,15 @@ Delhi's premium stays clear of zero under a model that can bend, and is smaller.
 week over the 37<!--fig:ablation.delhi.shared_weeks--> weeks both models retrained, the tree
 gives up 6.8 points [5.7, 10.4]<!--fig:ablation.delhi.ridge_minus_gbm--> of premium, where on
 the first loop it gave up 13.9 points [8.0, 16.7]<!--fig:first.ablation.delhi.ridge_minus_gbm-->.
-So on this loop roughly a third of what retraining earns in Delhi is a straight line being
-refitted to a season, and the rest survives the change of model. Los Angeles shows no
-measurable effect under any arm.
+So on this loop roughly a third of what retraining earns in Delhi goes when the model can bend,
+and the rest survives the change of model. Los Angeles shows no measurable effect under any arm.
+
+**This does not rule the season out.** Both kinds of model start from the same 8 to 11 clean
+weeks, so neither has seen the dirty season it runs into, and neither is told the month. What
+survives the tree can still be a refit supplying a season the first model lacked, rather than a
+lasting change. Separating the two needs a model that has seen a full year, which was not run.
+Until 2026-12-27 this section said the first third was "a straight line being refitted to a
+season", and the README that the gain was not one.
 
 ### What the re-run says about measuring a loop
 

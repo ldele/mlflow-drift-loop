@@ -78,6 +78,13 @@ figure. The last row is the loop itself being changed.
   before any data was fetched. It shortened the longest silence in all five cities where it
   fired. The accuracy gain did not appear: Istanbul +8.8% [−1.4, +11.1], Cairo
   −4.5% [−7.2, +1.0], Dhaka −6.0% [−19.0, +9.2].
+- **A claim about the season was withdrawn; no figure changed** (2026-12-27). The README said that
+  because Delhi's gain survives a tree, it "is not a straight line being refitted to a season". The
+  tree was fitted on the same clean weeks as the ridge, so it had never seen the bad season either,
+  and the comparison cannot rule the season out. A check in the sibling project `mldrift-eval`, on
+  data cached here, points the same way: across eleven cities, most of the advantage of weekly refits
+  was gone once the first model's own season came back. It covers one returning season of ten weeks.
+  The pages now say the gain is measured against a first model that never saw the season.
 
 ## The half that should have been withdrawn
 
