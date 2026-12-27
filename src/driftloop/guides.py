@@ -42,7 +42,7 @@ from datetime import timedelta
 # dashboard does not mean rewriting its reading.
 SITE_ONLY = frozenset({
     "forecast", "map", "pooled", "rivals", "ablation", "calendar_refit", "calendar_exam", "compare_city",
-    "compare_value", "split_cities", "split_premium",
+    "compare_value", "split_cities", "split_premium", "data_daily", "gains",
 })
 DASHBOARD_ONLY = frozenset({
     "distributions", "alpha_sweep", "fit_scatter", "residuals",
@@ -378,6 +378,35 @@ GUIDES: dict[str, Guide] = {
              "other cities' data is worth more than leaving one model to go stale"),
             ("the shared model is above the retrained one",
              "keeping a city's own model current is worth more still"),
+        ),
+    ),
+    "data_daily": Guide(
+        shows=(
+            "One panel per city. The line is the mean PM2.5 of each day. The shaded part is the "
+            "period the city's first model was trained on, before the replay started."
+        ),
+        data=SOURCE + " The days are in UTC. All six cities, from the first training day to the last weekly run.",
+        units="Micrograms of fine particles in a cubic metre of air. Each panel has its own scale.",
+        read=(
+            ("the line after the shading runs well above it",
+             "the first model never saw air this dirty"),
+            ("the line returns to the shaded level", "the season the model learned from came back"),
+            ("the line is above the dotted one", "that day's air was over the WHO guideline"),
+        ),
+    ),
+    "gains": Guide(
+        shows=(
+            "What retraining was worth in each city: how much less error the loop had than the "
+            "city's own first model, never retrained, in the median week. The bar is a 99% interval."
+        ),
+        data=(
+            "The six cities, over the weeks of {span} in which a retrained model was serving, "
+            "counted on the days it served."
+        ),
+        units="Percent less RMSE than never retraining, on the same hours.",
+        read=(
+            ("a dot right of zero, its bar clear of it", "retraining helped there"),
+            ("the bar crosses zero", "no effect is shown, which is not the same as none"),
         ),
     ),
     "rivals": Guide(

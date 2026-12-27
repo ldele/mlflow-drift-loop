@@ -342,6 +342,28 @@ def test_the_simulated_city_reaches_the_published_page() -> None:
     assert tracked.strip() == "outputs/sweep.csv"
 
 
+def test_the_page_keeps_the_order_of_a_paper() -> None:
+    """Data, methods, results, discussion, conclusion. The page once opened with its findings,
+    which asks a reader to accept answers before seeing what they answer."""
+    html = (SITE / "index.html").read_text(encoding="utf-8")
+    parts = ["data", "methods", "results", "discussion", "conclusion"]
+    places = [html.index(f'<section id="{part}" class="part"') for part in parts]
+    assert places == sorted(places)
+    assert places[-1] < html.index('id="findings-list"') < html.index('<section id="appendix"')
+    # Every in-page link, in the page or written by its script, has somewhere to land.
+    script = (SITE / "app.js").read_text(encoding="utf-8")
+    ids = set(re.findall(r'id="([^"]+)"', html))
+    assert set(re.findall(r'href="#([^"]+)"', html + script)) <= ids
+
+
+def test_each_first_training_period_is_described_as_it_was() -> None:
+    """The page said every first model learned from a cleaner season. Los Angeles did not."""
+    data = {d["city"]: d for d in _analysis()["data"]}
+    cleaner = {city for city, d in data.items() if d["after_mean"] >= 1.2 * d["train_mean"]}
+    assert set(data) - cleaner == {"Los Angeles"}
+    assert all(d["missing"] == d["repeated"] == 0 for d in data.values())
+
+
 def _analysis() -> dict:
     import json
 

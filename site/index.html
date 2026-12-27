@@ -26,104 +26,265 @@
           <p class="lede">
             How dirty will a city's air be <strong>a week from now</strong>? A small model
             forecasts <strong>PM2.5</strong>, fine particles in the air, from the weather forecast
-            alone. Trained once, it gets worse as the season turns. So a loop checks it every
-            week, trains a challenger when it slips, and promotes the challenger only if it beats
-            the model in service. This page replays that loop over past data in six cities and
-            asks what the retraining was worth.
+            alone. It learns from past data, and the world it learned from keeps changing. Retraining
+            keeps it current, but takes time and machinery. <strong>This page measures what that
+            retraining is worth.</strong> Past data from six cities is replayed week by week through
+            a loop that checks the model, trains a challenger when the model slips, and promotes the
+            challenger only if it does better.
           </p>
           <p class="built" id="built"></p>
         </div>
         <button class="theme-btn" id="theme" title="Toggle light / dark" aria-label="Toggle theme">◐</button>
       </header>
 
-      <!-- The answers before the evidence, each filled from data.json, so none can
-           outlive a re-run. The unflattering ones are here too: a page that led with the
-           gains and left the plain average to the README was not an accurate page. -->
-      <section id="findings" hidden>
-        <h2 class="method-h">What was found</h2>
-        <ol class="findings" id="findings-list"></ol>
+      <!-- The order of a paper: what is done, the data, the methods, the results, what they
+           mean, and only then the conclusion. The findings used to open the page, which asked
+           a reader to accept answers before seeing what they were answers to. -->
+      <nav class="toc" aria-label="Contents">
+        <a href="#data">Data</a>
+        <a href="#methods">Methods</a>
+        <a href="#results">Results</a>
+        <a href="#cities">Cities</a>
+        <a href="#discussion">Discussion</a>
+        <a href="#conclusion">Conclusion</a>
+      </nav>
+
+      <div id="error"></div>
+
+      <section id="data" class="part" hidden>
+        <h2 class="part-h">1. Data</h2>
+        <p class="method-sub" id="data-desc"></p>
+        <div class="charts" id="data-charts"></div>
+        <p class="why" id="data-season-note"></p>
+
+        <section class="card method-card">
+          <div class="card-head"><h3>The first training period, and what came after</h3></div>
+          <p class="desc" id="data-table-desc"></p>
+          <div class="bench-wrap"><table class="bench" id="data-table"></table></div>
+          <p class="why" id="data-note"></p>
+        </section>
+
+        <section class="card method-card">
+          <div class="card-head"><h3>How the weather goes with the pollution</h3></div>
+          <p class="desc">
+            Rank correlation of each weather input with PM2.5, hour by hour: in the first training
+            period, then after it. +1 means they always rise together, −1 that one falls as the
+            other rises, 0 no such pattern. Bold: the sign changed, and one side is at least 0.2.
+          </p>
+          <div class="bench-wrap"><table class="bench" id="relation-table"></table></div>
+          <p class="why" id="relation-note"></p>
+        </section>
+
+        <section class="card method-card">
+          <div class="card-head"><h3>What this changes for the study</h3></div>
+          <ul class="limits" id="data-implications"></ul>
+        </section>
       </section>
 
-      <section id="analysis" hidden>
-        <h2 class="method-h">How the analysis was done</h2>
+      <section id="methods" class="part" hidden>
+        <h2 class="part-h">2. Methods</h2>
         <p class="method-sub">
           It is a replay, also called a backtest. The loop is run over past data one week at a
           time, and at each step it sees only what it could have known then, with one small
-          exception given in section 7. Every forecast it is compared with is scored on the same
-          hours.
+          exception given under <a href="#limits-card">what this cannot show</a>. Every forecast it
+          is compared with is scored on the same hours.
         </p>
 
         <section class="card method-card">
-          <div class="card-head"><h3>1. The loop under test</h3></div>
+          <div class="card-head"><h3>The model</h3></div>
+          <p class="desc">
+            One question: given the weather forecast for a week from now, how dirty will
+            the air be? It sees the forecast as issued, not the weather that turned out, and
+            never the recent air. It is simple on purpose:
+            <strong>the subject here is the loop around the model.</strong>
+          </p>
+          <dl class="spec" id="model-spec"></dl>
+        </section>
+
+        <section class="card method-card">
+          <div class="card-head"><h3>The loop under test</h3></div>
           <p class="desc">One run, every week. Steps 3 and 4 happen only when step 2 says they should.</p>
           <ol class="steps" id="steps"></ol>
         </section>
 
         <section class="card method-card">
-          <div class="card-head"><h3>2. One weekly run, and which days it uses</h3></div>
+          <div class="card-head"><h3>One weekly run, and which days it uses</h3></div>
           <p class="desc" id="timeline-desc"></p>
           <div class="timeline" id="timeline"></div>
           <p class="why" id="timeline-note"></p>
         </section>
 
-        <section class="card method-card">
-          <div class="card-head"><h3>3. The data</h3></div>
-          <p class="desc" id="data-desc"></p>
-          <div class="bench-wrap"><table class="bench" id="data-table"></table></div>
-          <p class="why" id="data-note"></p>
-        </section>
-
         <div class="method-grid">
           <section class="card">
-            <div class="card-head"><h3>4. What the loop is compared with</h3></div>
+            <div class="card-head"><h3>What the loop is compared with</h3></div>
             <dl class="spec spec-prose" id="arms-spec"></dl>
           </section>
           <section class="card">
-            <div class="card-head"><h3>5. How a gain is scored</h3></div>
+            <div class="card-head"><h3>How a gain is scored</h3></div>
             <dl class="spec spec-prose" id="scoring-spec"></dl>
           </section>
         </div>
 
         <section class="card method-card">
-          <div class="card-head"><h3>6. Predictions written down first</h3></div>
-          <p class="desc">
-            For each of these tests the question, the rule for reading the result and the
-            predictions were committed before the test was run. Failed predictions stay on the
-            record.
-          </p>
-          <div class="bench-wrap"><table class="bench" id="registered-table"></table></div>
-          <p class="why">
-            Not everything here was tested that way. The six cities' gains, the comparison with a
-            plain average, the season check and the exam's record were measured after their data
-            had been seen, so they describe what happened and do not test a prediction.
-          </p>
-        </section>
-
-        <section class="card method-card">
-          <div class="card-head"><h3>7. What this cannot show</h3></div>
-          <ul class="limits" id="limits"></ul>
+          <div class="card-head"><h3>Predictions written down first</h3></div>
+          <p class="why" id="registered-note"></p>
         </section>
       </section>
 
-      <hr class="scope-rule" />
+      <section id="results" class="part">
+        <h2 class="part-h">3. Results</h2>
+        <p class="method-sub">
+          First how good the forecasts are, then whether retraining improves them, then what the
+          gain is made of. The <a href="compare.html">all-cities view</a> puts the six cities on
+          shared axes.
+        </p>
 
-      <!-- Everything between here and the "Across the cities" rule below
-           changes when a different city is picked. Everything after it does not.
-           Without the split a reader has no way to tell which of the twelve
-           charts they are looking at is about Kraków and which is about the
-           method, and the answer changes halfway down the page. -->
-      <h2 class="method-h scope-h">One city at a time</h2>
-      <p class="method-sub">
-        Six cities on identical settings, each with its own model. Pick one, or
-        <a href="compare.html">see all six side by side</a>.
-      </p>
+        <!-- First, because a gain over a stale model means little until a reader knows
+             whether the forecast is worth having at all. -->
+      <section id="rivals" hidden>
+        <h3 class="method-h">Do the forecasts beat a plain average?</h3>
+        <p class="method-sub">
+          The simplest rival needs no model: for each hour of the day, the mean PM2.5 of the last
+          30 days, ending a week before the week it forecasts. It sees recent pollution, which the
+          model never does. Fifteen cities: these six, and nine this page does not show.
+        </p>
+        <div class="charts" id="rivals-charts"></div>
+        <p class="why" id="rivals-note"></p>
+      </section>
+
+        <section id="gains" hidden>
+          <h3 class="method-h">Does retraining beat never retraining?</h3>
+          <p class="method-sub">
+            The loop against the city's own first model, trained once and left alone, over the weeks
+            in which a retrained model was serving.
+          </p>
+          <div class="charts" id="gains-charts"></div>
+          <div class="bench-wrap"><table class="bench" id="gains-table"></table></div>
+          <p class="why" id="gains-note"></p>
+        </section>
+
+        <section id="season" hidden>
+          <h3 class="method-h">Did the world change, or only the season?</h3>
+          <p class="method-sub">
+            A first model that has never seen winter fails in winter, whether or not anything lasting
+            has changed. So one model was trained on May to mid-July 2025 and left alone. It is
+            compared with a model retrained every week, first in the season it never saw, then when
+            its own season came round again a year later.
+          </p>
+          <section class="card method-card">
+            <div class="card-head"><h3>Last year's model against one retrained every week</h3></div>
+            <p class="desc" id="season-desc"></p>
+            <div class="bench-wrap"><table class="bench" id="season-table"></table></div>
+          </section>
+          <p class="why" id="season-note"></p>
+        </section>
+
+        <!-- Beating a model never retrained shows retraining pays, not that the alarms and
+             the exam are why. A calendar can tell the two apart. -->
+      <section id="calendar" hidden>
+        <h3 class="method-h">Would retraining every week have done as well?</h3>
+        <p class="method-sub">
+          The loop retrains only when an alarm fires, and ships only a model that passes the exam.
+          Here it is replayed beside two calendars: a new model every week that sits the same
+          exam, and a new model every week shipped with no exam. Fifteen cities: these six, and
+          nine this page does not show.
+        </p>
+        <div class="charts" id="calendar-charts"></div>
+        <p class="why" id="calendar-note"></p>
+      </section>
+
+      <section id="gate" hidden>
+        <h3 class="method-h">Does winning the exam mean a better model?</h3>
+        <p class="method-sub">
+          Every promotion was decided by one exam: a week of air neither model had been trained
+          on. This checks what each winner went on to deliver against the model it replaced, on
+          the days it served. The exam week itself is not counted.
+        </p>
+        <div class="charts" id="gate-charts"></div>
+        <p class="why" id="gate-note"></p>
+      </section>
+
+        <!-- What decides whether a retrain could have helped at all. -->
+      <section id="split" hidden>
+        <h3 class="method-h">Why was a forecast wrong?</h3>
+        <p class="method-sub">
+          The loop retrains when its error grows, but error can grow for reasons a retrain cannot
+          touch. So each week's error is split three ways: what a same-day weather forecast would
+          have removed, what a model refitted around that week would have removed, and what
+          neither removes. Fifteen cities: these six, and nine this page does not show.
+        </p>
+        <div class="charts" id="split-charts"></div>
+        <p class="why" id="split-note"></p>
+      </section>
+
+        <!-- The cities cannot show an alarm fires for the right reason, because nobody knows
+             the cause there. Here the cause is set. -->
+      <section id="control" hidden>
+        <h3 class="method-h">Does each alarm answer to its own cause?</h3>
+        <p class="method-sub">
+          In a real city nobody knows whether an alarm was right. So the alarms are also tried on a
+          simulated city with two dials. One changes <em>the weather</em>. The other changes
+          <em>how weather turns into pollution</em>. A model is trained on three months, then the
+          alarms read one 14-day window after the change, with nothing retrained. Each alarm
+          should react to its own dial only.
+        </p>
+        <div class="charts" id="control-charts"></div>
+        <p class="why" id="control-note"></p>
+      </section>
+
+        <!-- The model that produced every other number is linear, so the gains could be its
+             doing. A page that never runs that test is asserting rather than showing. -->
+      <section id="ablation" hidden>
+        <h3 class="method-h">Is this about the weather, or about a linear model?</h3>
+        <p class="method-sub">
+          Every other result here uses one kind of model, a linear one on six weather inputs and the hour
+          of the day. A linear model can follow a season only by being refitted, and that would
+          look just like retraining paying off. So two cities are replayed with a model that <em>can</em>
+          bend, tuned the same way: Delhi, where retraining pays most, and Los Angeles, the
+          control. This tests the kind of model, not the season: both kinds are first trained on
+          the same few weeks, so neither has seen the seasons that follow.
+        </p>
+        <div class="charts" id="ablation-charts"></div>
+        <p class="why" id="ablation-note"></p>
+      </section>
+
+      <section id="pooled" hidden>
+        <h3 class="method-h">Why six models and not one?</h3>
+        <p class="method-sub">
+          The cheaper arrangement would be one model for all six cities, trained once and never
+          retrained. It is scored here beside each city's own model.
+        </p>
+        <div class="charts" id="pooled-charts"></div>
+        <p class="why" id="pooled-note"></p>
+      </section>
+
+        <section id="registered" hidden>
+          <h3 class="method-h">How the registered predictions came out</h3>
+          <section class="card method-card">
+            <p class="desc">
+              Each row links to the predictions as they were written before the test. The failed
+              ones stay on the record.
+            </p>
+            <div class="bench-wrap"><table class="bench" id="registered-table"></table></div>
+          </section>
+        </section>
+
+        <!-- Everything from here to the discussion changes when a different city is picked,
+             and nothing else on the page does. Last among the results: it is the detail
+             behind the answers above, city by city. -->
+        <hr class="scope-rule" />
+        <h3 class="method-h scope-h" id="cities">One city at a time</h3>
+        <p class="method-sub">
+          The detail behind the results, for the city you pick. All six run on identical settings,
+          each with its own model.
+        </p>
       <div class="toolbar">
         <div class="segmented" id="segmented" role="tablist" aria-label="Data source"></div>
       </div>
       <p class="story" id="story"></p>
 
       <section class="card map-card" id="map-card" hidden>
-        <div class="card-head"><h3>Where the data comes from</h3></div>
+        <div class="card-head"><h3>The six cities on a map</h3></div>
         <p class="desc">
           One marker per city. Colour is how far its weather has moved from what its model was
           trained on, size is how long it was watched. Click a marker or a row to switch city.
@@ -141,131 +302,14 @@
       <div class="tiles" id="tiles"></div>
       <div class="charts" id="charts"></div>
       <section class="card bench-card" id="bench" hidden></section>
-
-      <hr class="scope-rule" />
-      <h2 class="method-h scope-h">Across the cities</h2>
-      <p class="method-sub">
-        Nothing below depends on which city is selected. These are about the loop itself. The
-        <a href="compare.html">all-cities view</a> puts the six on shared axes.
-      </p>
-
-      <!-- Six models is a design choice, and a page that never tests it is
-           asserting rather than showing. This is the test. -->
-      <section id="pooled" hidden>
-        <h2 class="method-h">Why six models and not one?</h2>
-        <p class="method-sub">
-          The cheaper arrangement would be one model for all six cities, trained once and never
-          retrained. It is scored here beside each city's own model.
-        </p>
-        <div class="charts" id="pooled-charts"></div>
-        <p class="why" id="pooled-note"></p>
       </section>
 
-      <!-- The skill chart shows this city by city. Nothing on the page used to add it up,
-           and it is the result a reader most needs before trusting the forecasts. -->
-      <section id="rivals" hidden>
-        <h2 class="method-h">Would a plain average have done better?</h2>
-        <p class="method-sub">
-          The simplest rival needs no model: for each hour of the day, the mean PM2.5 of the last
-          30 days, ending a week before the week it forecasts. It sees recent pollution, which the
-          model never does. Fifteen cities: these six, and nine this page does not show.
-        </p>
-        <div class="charts" id="rivals-charts"></div>
-        <p class="why" id="rivals-note"></p>
-      </section>
-
-      <!-- The gate is the one part of the loop that can be checked against
-           reality without a synthetic world, because every promotion left a
-           prediction behind: the exam margin. Pooled across cities, because the
-           question is about the rule and not about any one place. -->
-      <section id="gate" hidden>
-        <h2 class="method-h">Does winning the exam mean a better model?</h2>
-        <p class="method-sub">
-          Every promotion was decided by one exam: a week of air neither model had been trained
-          on. This checks what each winner went on to deliver against the model it replaced, on
-          the days it served. The exam week itself is not counted.
-        </p>
-        <div class="charts" id="gate-charts"></div>
-        <p class="why" id="gate-note"></p>
-      </section>
-
-      <!-- Every other section compares the loop with a model never retrained.
-           That shows retraining pays, not that the alarms and the exam are why.
-           A calendar can tell the two apart, so it sits beside the exam it
-           judges. -->
-      <section id="calendar" hidden>
-        <h2 class="method-h">Would retraining every week have done as well?</h2>
-        <p class="method-sub">
-          The loop retrains only when an alarm fires, and ships only a model that passes the exam.
-          Here it is replayed beside two calendars: a new model every week that sits the same
-          exam, and a new model every week shipped with no exam. Fifteen cities: these six, and
-          nine this page does not show.
-        </p>
-        <div class="charts" id="calendar-charts"></div>
-        <p class="why" id="calendar-note"></p>
-      </section>
-
-      <!-- The calendar test says when retraining is worth it. This says why a
-           forecast missed, which is what decides whether a retrain could have
-           helped at all. Its weekly view sits with each city's charts above. -->
-      <section id="split" hidden>
-        <h2 class="method-h">Why was a forecast wrong?</h2>
-        <p class="method-sub">
-          The loop retrains when its error grows, but error can grow for reasons a retrain cannot
-          touch. So each week's error is split three ways: what a same-day weather forecast would
-          have removed, what a model refitted around that week would have removed, and what
-          neither removes. Fifteen cities: these six, and nine this page does not show.
-        </p>
-        <div class="charts" id="split-charts"></div>
-        <p class="why" id="split-note"></p>
-      </section>
-
-      <!-- The cities show the loop acting. They cannot show it acts for the
-           right reason, because nobody knows the cause there. Here the cause
-           is set. -->
-      <section id="control" hidden>
-        <h2 class="method-h">Does each alarm answer to its own cause?</h2>
-        <p class="method-sub">
-          In a real city nobody knows whether an alarm was right. So the alarms are also tried on a
-          simulated city with two dials. One changes <em>the weather</em>. The other changes
-          <em>how weather turns into pollution</em>. A model is trained on three months, then the
-          alarms read one 14-day window after the change, with nothing retrained. Each alarm
-          should react to its own dial only.
-        </p>
-        <div class="charts" id="control-charts"></div>
-        <p class="why" id="control-note"></p>
-      </section>
-
-      <!-- Last, because it is the hardest test on everything above it. The
-           model that produced every number on this page is a Ridge whose
-           penalty is nearly inert, so the headline was always compatible with a
-           duller reading. A page that never runs that test is asserting rather
-           than showing, the same reason the pooled section exists. -->
-      <section id="ablation" hidden>
-        <h2 class="method-h">Is this about the weather, or about a linear model?</h2>
-        <p class="method-sub">
-          Everything above uses one kind of model, a linear one on six weather inputs and the hour
-          of the day. A linear model can follow a season only by being refitted, and that would
-          look just like retraining paying off. So two cities are replayed with a model that <em>can</em>
-          bend, tuned the same way: Delhi, where retraining pays most, and Los Angeles, the
-          control. This tests the kind of model, not the season: both kinds are first trained on
-          the same few clean weeks, so neither has seen the dirty season it runs into.
-        </p>
-        <div class="charts" id="ablation-charts"></div>
-        <p class="why" id="ablation-note"></p>
-      </section>
-
-      <div id="error"></div>
-
-      <!-- After the evidence, before the footer: the charts make the claim,
-           this says how it was made. Every value is rendered from data.json,
-           which build_site.py reads out of the running code. -->
-      <section id="method" hidden>
-        <h2 class="method-h">Inside the loop</h2>
-        <p class="method-sub" id="method-sub"></p>
+      <section id="discussion" class="part" hidden>
+        <h2 class="part-h">4. Discussion</h2>
+        <ul class="findings" id="discussion-list"></ul>
 
         <section class="card method-card">
-          <div class="card-head"><h3>What was learned about its parts</h3></div>
+          <div class="card-head"><h3>What was learned about the alarms and the exam</h3></div>
           <p class="why">
             <strong>Why two kinds of signal:</strong> the weather check needs no pollution
             data, so it can speak first. But different weather is not a failing model, so only
@@ -295,29 +339,32 @@
           </p>
         </section>
 
+        <section class="card method-card" id="limits-card">
+          <div class="card-head"><h3>What this cannot show</h3></div>
+          <ul class="limits" id="limits"></ul>
+        </section>
+      </section>
+
+      <!-- Each answer is filled from data.json, so none can outlive a re-run. -->
+      <section id="conclusion" class="part" hidden>
+        <h2 class="part-h">5. Conclusion</h2>
+        <p class="method-sub" id="conclusion-lead"></p>
+        <ol class="findings" id="findings-list"></ol>
+        <p class="method-sub" id="conclusion-next"></p>
+      </section>
+
+      <section id="appendix" class="part" hidden>
+        <h2 class="part-h">Appendix</h2>
         <section class="card method-card" id="schedule-card" hidden>
           <div class="card-head"><h3>The same loop, run on a schedule</h3></div>
           <p class="desc" id="schedule-desc"></p>
         </section>
 
-        <div class="method-grid">
-          <section class="card">
-            <div class="card-head"><h3>The model</h3></div>
-            <p class="desc">
-              One question: given the weather forecast for a week from now, how dirty will
-              the air be? It sees the forecast as issued, not the weather that turned out, and
-              never the recent air. It is simple on purpose:
-              <strong>the subject here is the loop around the model.</strong>
-            </p>
-            <dl class="spec" id="model-spec"></dl>
-          </section>
-
-          <section class="card">
-            <div class="card-head"><h3>Parameters</h3></div>
-            <p class="desc" id="param-desc"></p>
-            <dl class="spec" id="param-spec"></dl>
-          </section>
-        </div>
+        <section class="card method-card">
+          <div class="card-head"><h3>Parameters</h3></div>
+          <p class="desc" id="param-desc"></p>
+          <dl class="spec" id="param-spec"></dl>
+        </section>
       </section>
 
       <footer>

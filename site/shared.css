@@ -253,12 +253,22 @@ table.bench td.bench-group span { font-weight: 400; color: var(--muted); }
 .verdict b { display: block; font-size: 20px; margin-bottom: 1px; }
 
 /* ---------- method section ---------- */
-h2.method-h { margin: 36px 0 0; font-size: 23px; }
+/* The five parts of the page, and the questions inside them. */
+.toc ~ .part:first-of-type { margin-top: 0; border-top: 0; }
+.part { margin-top: 46px; padding-top: 22px; border-top: 2px solid var(--axis); }
+.part-h { margin: 0; font-size: 28px; }
+h2.method-h, h3.method-h { margin: 36px 0 0; font-size: 21px; }
+.toc {
+  scrollbar-width: none; position: sticky; top: 0; z-index: 5; display: flex; gap: 4px 20px; overflow-x: auto; margin: 22px 0 0;
+  padding: 10px 0; background: var(--page); border-bottom: 1px solid var(--border); font-size: 14px;
+}
+.toc a { white-space: nowrap; }
+.part, .part section[id], .part h3[id] { scroll-margin-top: 52px; }
 .method-sub { margin: 8px 0 0; color: var(--ink2); font-size: 14.5px; max-width: 84ch; }
 /* Marks where the page stops being about the selected city. A rule rather
    than a heading alone, because the boundary is the information. */
 .scope-rule { border: 0; border-top: 1px solid var(--border); margin: 40px 0 0; }
-h2.scope-h { margin-top: 26px; }
+.scope-h { margin-top: 26px; }
 .method-card { margin: 16px 0 0; }
 .steps {
   list-style: none; margin: 12px 0 0; padding: 0; display: grid;
@@ -335,6 +345,7 @@ footer { margin: 22px 0 44px; padding-top: 18px; border-top: 1px solid var(--bor
 .data-links { font-size: 13.5px; color: var(--ink2); }
 .data-links strong { color: var(--ink); font-weight: 600; }
 .foot-note { color: var(--muted); font-size: 12.5px; margin-top: 8px; }
+#error:empty { display: none; }
 #error { color: var(--crit); padding: 16px 0; font-size: 14px; }
 
 @media (max-width: 620px) {

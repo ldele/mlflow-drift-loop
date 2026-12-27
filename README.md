@@ -12,8 +12,9 @@ It is also a measured account of how well such a loop works, including where it
 does not. The test bed is a hard forecasting job: how dirty a city's air will be
 a week from now, from nothing but the weather forecast. Six cities are replayed
 week by week, for 19 to 48 weeks each, and one ran live every Monday until 2026-11-23.
-What moves here is mostly the season: each first model saw only clean weeks, and when
-its own season came round again it usually worked again (finding 1).
+What moves here is mostly the season: each first model saw only 8 to 11 weeks, in all but
+Los Angeles from a cleaner season, and when its own season came round again it usually
+worked again (finding 1).
 
 **[See it running →](https://ldele.github.io/mlflow-drift-loop/)**
 
@@ -51,8 +52,8 @@ served, with a 99% interval ([D7 and D8](docs/DECISIONS.md)). Registered tests k
    control, and Kraków show nothing measurable. Under a tree model tuned the same
    way Delhi still reads +13.4% [+8.0, +27.0]<!--fig:ablation.delhi.gbm_tuned-->, so the
    gain does not rest on the model being a straight line. It may still be the season: every
-   first model is fitted on 8 to 11 clean weeks, the tree included, and never sees the dirty
-   season it then runs into. A [check added on 2026-12-27](docs/proposals/2026-12-27-correction.md)
+   first model is fitted on 8 to 11 weeks, the tree included, and never sees the seasons
+   that follow. A [check added on 2026-12-27](docs/proposals/2026-12-27-correction.md)
    says it mostly is: a year later, when the first season returned, a weekly refit was no longer ahead of
    last year's model in 9<!--fig:season.season--> of 11<!--fig:season.cities--> cities. On nine cities outside the
    six it paid in 3<!--fig:heldout.p1.pays-->, harmed none, and the seasonal swing measured
@@ -124,8 +125,9 @@ the model, by design, does not. The subject is the loop around the model.
 
 ## Six cities
 
-Each city trains a first model on a clean season, then runs week by week into the
-season that spoils it. Every setting is the same in all six.
+Each city trains a first model on 8 to 11 weeks, then runs week by week into the seasons
+that follow. The first weeks are the cleaner ones everywhere but Los Angeles, where the air
+is about the same before and after. Every setting is the same in all six.
 
 | | PM2.5 swing (µg/m³) | weeks | retrains | promoted | retraining, weeks served (99%) | until 2026-12-27 (95%) | as first published (95%) |
 |---|---|---|---|---|---|---|---|

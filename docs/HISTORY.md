@@ -98,6 +98,11 @@ figure. The row dated 11-10 is the loop itself being changed; the last is only i
   that "certifies a model for a month", which nothing measured; PM2.5 called "measured", where it is CAMS
   output; and a table of baselines without the strongest one, the daily profile. The exam's chart moved to
   the days each winner served, as the README had.
+- **The site was put in the order of a paper** (2026-12-27): data, methods, results, discussion, conclusion.
+  It had opened with its findings. It gained a data section, computed at each build, and tables for two results
+  it had only stated: the six cities' gains and the season check. Describing the data showed one sentence was
+  wrong: not every first model learned from a cleaner season. In Los Angeles the air averaged 21.8 µg/m³ in
+  the training weeks and 22.4 after them.
 - **The simulated-city test was re-run and its section published** (2026-12-27). Its output had never been
   committed, so the public page dropped the section silently. It had run at the first loop's settings, on one
   simulated year, and was described as a replay of the loop, which it is not. On twenty years at the shipped

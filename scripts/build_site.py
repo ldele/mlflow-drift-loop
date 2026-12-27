@@ -31,6 +31,7 @@ sys.path.insert(0, str(REPO_ROOT / "src"))
 from driftloop import guides, heartbeat, retrospect, split, stats, tracking  # noqa: E402
 from driftloop.config import DRIFT_FEATURES, FEATURES, PROFILES  # noqa: E402
 from driftloop.data import OpenMeteoSource  # noqa: E402
+from driftloop.explore import describe  # noqa: E402
 
 OUT = REPO_ROOT / "site"
 
@@ -39,6 +40,9 @@ OUT = REPO_ROOT / "site"
 # what a model *would* have done had it stayed, which is the counterfactual the
 # loop never computes for itself.
 DECAY_WEEKS = 26
+
+# The WHO guideline for a day's mean PM2.5, in µg/m³ (2021).
+WHO_24H = 15
 
 # Which sources the published page shows, in order. Real data only; the
 # synthetic world stays an offline correctness proof (tests and sweep_knobs).
@@ -500,7 +504,7 @@ def profile_data(key: str) -> dict | None:
         "retro": retro,
         "label": profile.label,
         "benchmark": benchmark,
-        "target": {"name": "PM2.5", "units": "µg/m³", "who_24h_guideline": 15},
+        "target": {"name": "PM2.5", "units": "µg/m³", "who_24h_guideline": WHO_24H},
         "recent": recent,
         "story": _render_story(key, _story_facts(runs, retr, prom, benchmark, value, intervals)),
         "drift_date": drift_date,
@@ -1042,14 +1046,15 @@ def analysis_block(profiles: list[dict]) -> dict | None:
         plan = PROFILES[p["key"]].replay
         source = OpenMeteoSource(PROFILES[p["key"]].location)
         first = source.get_data(plan.champion_train_start, plan.champion_train_end)
+        # Up to the last run and no further: what the replay never read is not described.
+        whole = source.get_data(plan.champion_train_start, plan.last_run)
         data.append({
             "city": p["label"],
             "train_start": f"{plan.champion_train_start:%Y-%m-%d}",
             "train_end": f"{plan.champion_train_end:%Y-%m-%d}",
             "train_weeks": round((plan.champion_train_end - plan.champion_train_start).days / 7, 1),
             "train_hours": len(first),
-            "train_mean": round(float(first["pm25"].mean()), 1),
-            "peak_mean": round(max(v for v in p["retro"]["factors"]["target"] if v is not None), 1),
+            **describe(whole, plan.champion_train_end, WHO_24H),
             "runs": p["stats"]["runs"], "first_run": p["as_of"][0], "last_run": p["as_of"][-1],
             "weeks_served": p["stats"]["retrain_acted_windows"],
             "independent": round(p["stats"]["retrain_effective_n"], 1),
@@ -1062,7 +1067,15 @@ def analysis_block(profiles: list[dict]) -> dict | None:
         "rivals": rivals,
         "rival_weeks": {"won": won, "compared": compared},
         "profile_lower": summary["lower_rmse_than_loop"]["profile"],
-        "season": {k: season["reading"][k] for k in ("cities", "season")},
+        "season": {
+            **{k: season["reading"][k] for k in ("cities", "season", "premise")},
+            "weeks": {part: next(iter(season["cities"].values()))[part]["weeks"]
+                      for part in ("away", "returned")},
+            "by_city": [{"city": city, **{
+                part: {"old": round(row[part]["last_year"], 1), "refit": round(row[part]["refit"], 1),
+                       "gain": round(row[part]["refit_lower_pct"], 1)}
+                for part in ("away", "returned")}} for city, row in season["cities"].items()],
+        },
         "exam": {"n": exam["n"], "harmful": exam["harmful"]},
         "intervals": {name: {k: summary["false_alarms"][name][k] for k in ("median_pct", "max_pct")}
                       for name in ("published", "level_99")},
