@@ -1,0 +1,3060 @@
+{
+ "cities": {
+  "Delhi": {
+   "group": "six",
+   "retrains": 8,
+   "promotions": 6,
+   "published": {
+    "point": 22.8273,
+    "lo": 11.7756,
+    "hi": 36.3703,
+    "reading": "better"
+   },
+   "weeks": 39,
+   "acted_weeks": 37,
+   "premium": {
+    "point": 22.069696916706384,
+    "lo": 8.524342168721134,
+    "hi": 36.27818598945362,
+    "n": 37,
+    "reading": "better"
+   },
+   "rmse": {
+    "served": 50.48027269619972,
+    "frozen": 66.64337189865124,
+    "refit": 48.81463141730099,
+    "recalibrated": 54.94571802964428,
+    "profile": 45.65396408724356
+   },
+   "loop_vs_frozen": {
+    "median_week": {
+     "point": 21.714571961853267,
+     "lo": 8.524342168721134,
+     "hi": 36.08494528474504,
+     "n": 38,
+     "reading": "better"
+    },
+    "all_hours": {
+     "point": 24.31112361371349,
+     "lo": 13.304085900476434,
+     "hi": 35.14903053063233,
+     "n": 38,
+     "reading": "better"
+    }
+   },
+   "refit_vs_loop": {
+    "median_week": {
+     "point": 0.0,
+     "lo": -6.876535250491211,
+     "hi": 3.901554994202039,
+     "n": 38,
+     "reading": "not shown"
+    },
+    "all_hours": {
+     "point": 3.358630203578594,
+     "lo": -3.4340186302319338,
+     "hi": 7.83693203949505,
+     "n": 38,
+     "reading": "not shown"
+    }
+   },
+   "refit_vs_frozen": {
+    "median_week": {
+     "point": 21.95739535275898,
+     "lo": 6.729179197779422,
+     "hi": 32.79583816857572,
+     "n": 38,
+     "reading": "better"
+    },
+    "all_hours": {
+     "point": 26.853233076772575,
+     "lo": 17.728657167770848,
+     "hi": 36.110858332778356,
+     "n": 38,
+     "reading": "better"
+    }
+   },
+   "recalibrated_vs_frozen": {
+    "median_week": {
+     "point": 12.747177649581099,
+     "lo": 8.67329824967692,
+     "hi": 29.278836927283326,
+     "n": 38,
+     "reading": "better"
+    },
+    "all_hours": {
+     "point": 17.553030288064598,
+     "lo": 10.919274727368673,
+     "hi": 25.350523200983627,
+     "n": 38,
+     "reading": "better"
+    }
+   },
+   "refit_vs_recalibrated": {
+    "median_week": {
+     "point": 9.395107720659702,
+     "lo": 1.4596509242989053,
+     "hi": 20.129754662885734,
+     "n": 38,
+     "reading": "better"
+    },
+    "all_hours": {
+     "point": 11.280223907806807,
+     "lo": -2.6808850196718432,
+     "hi": 20.23086481482105,
+     "n": 38,
+     "reading": "not shown"
+    }
+   },
+   "loop_vs_profile": {
+    "median_week": {
+     "point": -11.654995481218133,
+     "lo": -17.70817190675058,
+     "hi": -1.045990363935978,
+     "n": 38,
+     "reading": "worse"
+    },
+    "all_hours": {
+     "point": -10.65768047652218,
+     "lo": -20.844832931776413,
+     "hi": 0.6774105238969624,
+     "n": 38,
+     "reading": "not shown"
+    }
+   },
+   "refit_vs_profile": {
+    "median_week": {
+     "point": -9.399363200380062,
+     "lo": -14.403135966976976,
+     "hi": -2.76616480313967,
+     "n": 38,
+     "reading": "worse"
+    },
+    "all_hours": {
+     "point": -6.941098197458206,
+     "lo": -13.558849190829052,
+     "hi": -0.7442993086741011,
+     "n": 38,
+     "reading": "worse"
+    }
+   },
+   "baseline_fixed": {
+    "readings": {
+     "point": 22.069696916706384,
+     "lo": 8.524342168721134,
+     "hi": 36.27818598945362,
+     "n": 37,
+     "reading": "better"
+    },
+    "retrains": 8,
+    "promotions": 6,
+    "weeks_changed": 0
+   },
+   "seconds": {
+    "per_fit": 0.2604166666666667,
+    "loop": 2.34375,
+    "calendar": 10.416666666666668
+   },
+   "false_alarms": {
+    "weeks": 37,
+    "lag1": 0.4412109553136975,
+    "rates": {
+     "published": 0.146,
+     "blocks_8": 0.172,
+     "level_99": 0.06,
+     "blocks_8_level_99": 0.09
+    }
+   },
+   "intervals": {
+    "published": {
+     "point": 22.069696916706384,
+     "lo": 8.524342168721134,
+     "hi": 36.27818598945362,
+     "reading": "better"
+    },
+    "blocks_8": {
+     "point": 22.069696916706384,
+     "lo": 7.715137604649769,
+     "hi": 37.77316414966088,
+     "reading": "better"
+    },
+    "level_99": {
+     "point": 22.069696916706384,
+     "lo": 7.715137604649769,
+     "hi": 37.77316414966088,
+     "reading": "better"
+    },
+    "blocks_8_level_99": {
+     "point": 22.069696916706384,
+     "lo": 6.348265228613048,
+     "hi": 38.015582445398344,
+     "reading": "better"
+    }
+   }
+  },
+  "Santiago": {
+   "group": "six",
+   "retrains": 13,
+   "promotions": 7,
+   "published": {
+    "point": 17.4799,
+    "lo": 8.5734,
+    "hi": 37.1508,
+    "reading": "better"
+   },
+   "weeks": 21,
+   "acted_weeks": 16,
+   "premium": {
+    "point": 13.465820796294237,
+    "lo": 7.488637461953895,
+    "hi": 40.81339626400481,
+    "n": 16,
+    "reading": "better"
+   },
+   "rmse": {
+    "served": 34.57619286447916,
+    "frozen": 50.489884105115,
+    "refit": 33.496576532368046,
+    "recalibrated": 43.58618980842934,
+    "profile": 28.907993904080012
+   },
+   "loop_vs_frozen": {
+    "median_week": {
+     "point": 11.364463203895781,
+     "lo": 1.2158084314211726,
+     "hi": 31.952470014575706,
+     "n": 20,
+     "reading": "better"
+    },
+    "all_hours": {
+     "point": 31.538783491849397,
+     "lo": 10.477420664968978,
+     "hi": 39.601862842169986,
+     "n": 20,
+     "reading": "better"
+    }
+   },
+   "refit_vs_loop": {
+    "median_week": {
+     "point": 0.2546429197733846,
+     "lo": 0.0,
+     "hi": 3.6688056675742042,
+     "n": 20,
+     "reading": "not shown"
+    },
+    "all_hours": {
+     "point": 3.1499416025440596,
+     "lo": 0.8281762917809963,
+     "hi": 4.099275237353728,
+     "n": 20,
+     "reading": "better"
+    }
+   },
+   "refit_vs_frozen": {
+    "median_week": {
+     "point": 14.43655170450654,
+     "lo": 5.735586231414902,
+     "hi": 31.952470014575706,
+     "n": 20,
+     "reading": "better"
+    },
+    "all_hours": {
+     "point": 33.6952718322474,
+     "lo": 13.400373803587064,
+     "hi": 40.66036700744264,
+     "n": 20,
+     "reading": "better"
+    }
+   },
+   "recalibrated_vs_frozen": {
+    "median_week": {
+     "point": 5.339921702437911,
+     "lo": 2.002903138213785,
+     "hi": 8.348983521614684,
+     "n": 20,
+     "reading": "better"
+    },
+    "all_hours": {
+     "point": 13.688588477152752,
+     "lo": 5.225446381531293,
+     "hi": 19.833037789134863,
+     "n": 20,
+     "reading": "better"
+    }
+   },
+   "refit_vs_recalibrated": {
+    "median_week": {
+     "point": 11.142229266452608,
+     "lo": 3.9365476183649717,
+     "hi": 25.433729481383693,
+     "n": 20,
+     "reading": "better"
+    },
+    "all_hours": {
+     "point": 23.17965029432839,
+     "lo": 8.769146842429924,
+     "hi": 27.18476423717484,
+     "n": 20,
+     "reading": "better"
+    }
+   },
+   "loop_vs_profile": {
+    "median_week": {
+     "point": -13.719762776280508,
+     "lo": -23.558560776651525,
+     "hi": -8.255545795545727,
+     "n": 20,
+     "reading": "worse"
+    },
+    "all_hours": {
+     "point": -19.685214719008414,
+     "lo": -26.970260917398164,
+     "hi": -9.640228486154225,
+     "n": 20,
+     "reading": "worse"
+    }
+   },
+   "refit_vs_profile": {
+    "median_week": {
+     "point": -7.726898641594948,
+     "lo": -22.609521648236132,
+     "hi": -4.310811091759081,
+     "n": 20,
+     "reading": "worse"
+    },
+    "all_hours": {
+     "point": -15.915200348480173,
+     "lo": -24.317174990148164,
+     "hi": -6.44817759695526,
+     "n": 20,
+     "reading": "worse"
+    }
+   },
+   "baseline_fixed": {
+    "readings": {
+     "point": 13.465820796294237,
+     "lo": 7.488637461953895,
+     "hi": 40.81339626400481,
+     "n": 16,
+     "reading": "better"
+    },
+    "retrains": 13,
+    "promotions": 7,
+    "weeks_changed": 0
+   },
+   "seconds": {
+    "per_fit": 0.25558035714285715,
+    "loop": 3.578125,
+    "calendar": 5.622767857142858
+   },
+   "false_alarms": {
+    "weeks": 16,
+    "lag1": 0.7143291066749932,
+    "rates": {
+     "published": 0.332,
+     "blocks_8": 0.547,
+     "level_99": 0.236,
+     "blocks_8_level_99": 0.476
+    }
+   },
+   "intervals": {
+    "published": {
+     "point": 13.465820796294237,
+     "lo": 7.488637461953895,
+     "hi": 40.81339626400481,
+     "reading": "better"
+    },
+    "blocks_8": {
+     "point": 13.465820796294237,
+     "lo": 10.424307268808509,
+     "hi": 33.394894285540325,
+     "reading": "better"
+    },
+    "level_99": {
+     "point": 13.465820796294237,
+     "lo": 3.7041199454005302,
+     "hi": 40.81339626400481,
+     "reading": "better"
+    },
+    "blocks_8_level_99": {
+     "point": 13.465820796294237,
+     "lo": 7.488637461953895,
+     "hi": 37.10414527477257,
+     "reading": "better"
+    }
+   }
+  },
+  "Krak\u00f3w": {
+   "group": "six",
+   "retrains": 21,
+   "promotions": 7,
+   "published": {
+    "point": 5.706,
+    "lo": -14.8279,
+    "hi": 26.8303,
+    "reading": "not shown"
+   },
+   "weeks": 48,
+   "acted_weeks": 47,
+   "premium": {
+    "point": 5.765605203547597,
+    "lo": -27.886551275162574,
+    "hi": 24.818843006438996,
+    "n": 47,
+    "reading": "not shown"
+   },
+   "rmse": {
+    "served": 25.978564893128564,
+    "frozen": 34.294664336628585,
+    "refit": 25.754294452284572,
+    "recalibrated": 28.536521540504626,
+    "profile": 25.448921059247404
+   },
+   "loop_vs_frozen": {
+    "median_week": {
+     "point": 5.765605203547597,
+     "lo": -27.886551275162574,
+     "hi": 24.818843006438996,
+     "n": 47,
+     "reading": "not shown"
+    },
+    "all_hours": {
+     "point": 24.269689885147226,
+     "lo": 13.926582915225808,
+     "hi": 31.251099507726984,
+     "n": 47,
+     "reading": "better"
+    }
+   },
+   "refit_vs_loop": {
+    "median_week": {
+     "point": -1.0658200618275382,
+     "lo": -15.690405661922412,
+     "hi": 0.0,
+     "n": 47,
+     "reading": "not shown"
+    },
+    "all_hours": {
+     "point": 0.8538366676388742,
+     "lo": -7.600091032145075,
+     "hi": 5.531921426380918,
+     "n": 47,
+     "reading": "not shown"
+    }
+   },
+   "refit_vs_frozen": {
+    "median_week": {
+     "point": 6.916552050981761,
+     "lo": -59.10366248114336,
+     "hi": 25.980260578623813,
+     "n": 47,
+     "reading": "not shown"
+    },
+    "all_hours": {
+     "point": 24.91630304142447,
+     "lo": 10.612227736241893,
+     "hi": 31.579381220993884,
+     "n": 47,
+     "reading": "better"
+    }
+   },
+   "recalibrated_vs_frozen": {
+    "median_week": {
+     "point": 7.3192360409395025,
+     "lo": -105.22057342795677,
+     "hi": 21.903813787343452,
+     "n": 47,
+     "reading": "not shown"
+    },
+    "all_hours": {
+     "point": 16.799482213096994,
+     "lo": 3.602737628255131,
+     "hi": 23.97048623037736,
+     "n": 47,
+     "reading": "better"
+    }
+   },
+   "refit_vs_recalibrated": {
+    "median_week": {
+     "point": 3.314564638910278,
+     "lo": 1.2453221138241988,
+     "hi": 12.174049804267861,
+     "n": 47,
+     "reading": "better"
+    },
+    "all_hours": {
+     "point": 9.755733550981805,
+     "lo": 4.20894320962451,
+     "hi": 13.266652804836097,
+     "n": 47,
+     "reading": "better"
+    }
+   },
+   "loop_vs_profile": {
+    "median_week": {
+     "point": -12.346048047107484,
+     "lo": -30.29526861945775,
+     "hi": -4.551832604844752,
+     "n": 47,
+     "reading": "worse"
+    },
+    "all_hours": {
+     "point": -2.077463857109252,
+     "lo": -13.481208406342379,
+     "hi": 10.288882697472845,
+     "n": 47,
+     "reading": "not shown"
+    }
+   },
+   "refit_vs_profile": {
+    "median_week": {
+     "point": -9.11298723325158,
+     "lo": -39.76580815761983,
+     "hi": -1.0281669484478062,
+     "n": 47,
+     "reading": "worse"
+    },
+    "all_hours": {
+     "point": -1.2058890413014334,
+     "lo": -12.837170336943556,
+     "hi": 7.564121602307198,
+     "n": 47,
+     "reading": "not shown"
+    }
+   },
+   "baseline_fixed": {
+    "readings": {
+     "point": 5.765605203547597,
+     "lo": -27.886551275162574,
+     "hi": 24.818843006438996,
+     "n": 47,
+     "reading": "not shown"
+    },
+    "retrains": 21,
+    "promotions": 7,
+    "weeks_changed": 0
+   },
+   "seconds": {
+    "per_fit": 0.25639204545454547,
+    "loop": 5.640625,
+    "calendar": 12.563210227272728
+   },
+   "false_alarms": {
+    "weeks": 47,
+    "lag1": 0.6935021573850666,
+    "rates": {
+     "published": 0.198,
+     "blocks_8": 0.197,
+     "level_99": 0.098,
+     "blocks_8_level_99": 0.116
+    }
+   },
+   "intervals": {
+    "published": {
+     "point": 5.765605203547597,
+     "lo": -27.886551275162574,
+     "hi": 24.818843006438996,
+     "reading": "not shown"
+    },
+    "blocks_8": {
+     "point": 5.765605203547597,
+     "lo": -28.16002657619865,
+     "hi": 26.608710421797042,
+     "reading": "not shown"
+    },
+    "level_99": {
+     "point": 5.765605203547597,
+     "lo": -75.91947030342352,
+     "hi": 26.608710421797042,
+     "reading": "not shown"
+    },
+    "blocks_8_level_99": {
+     "point": 5.765605203547597,
+     "lo": -88.17606117119054,
+     "hi": 34.49570513061371,
+     "reading": "not shown"
+    }
+   }
+  },
+  "Johannesburg": {
+   "group": "six",
+   "retrains": 12,
+   "promotions": 3,
+   "published": {
+    "point": 9.7272,
+    "lo": 4.6105,
+    "hi": 13.9671,
+    "reading": "better"
+   },
+   "weeks": 19,
+   "acted_weeks": 6,
+   "premium": {
+    "point": 7.991760708870421,
+    "lo": 3.9923333833424612,
+    "hi": 12.04701756966432,
+    "n": 6,
+    "reading": "better"
+   },
+   "rmse": {
+    "served": 40.1662373741655,
+    "frozen": 43.06982057561118,
+    "refit": 38.7092639451141,
+    "recalibrated": 40.833149016937554,
+    "profile": 38.132777420460535
+   },
+   "loop_vs_frozen": {
+    "median_week": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 5.6700768434955755,
+     "n": 18,
+     "reading": "not shown"
+    },
+    "all_hours": {
+     "point": 6.770580067609478,
+     "lo": 0.0,
+     "hi": 8.805153380898897,
+     "n": 18,
+     "reading": "not shown"
+    }
+   },
+   "refit_vs_loop": {
+    "median_week": {
+     "point": 0.0,
+     "lo": -0.6427308144548949,
+     "hi": 0.603062880464289,
+     "n": 18,
+     "reading": "not shown"
+    },
+    "all_hours": {
+     "point": 3.648183263316729,
+     "lo": -0.53961830650127,
+     "hi": 5.321964183566214,
+     "n": 18,
+     "reading": "not shown"
+    }
+   },
+   "refit_vs_frozen": {
+    "median_week": {
+     "point": 0.6573659153018108,
+     "lo": -0.6427308144548949,
+     "hi": 6.130865393432849,
+     "n": 18,
+     "reading": "not shown"
+    },
+    "all_hours": {
+     "point": 10.171760162070209,
+     "lo": -0.2209257329451313,
+     "hi": 13.573882470392507,
+     "n": 18,
+     "reading": "not shown"
+    }
+   },
+   "recalibrated_vs_frozen": {
+    "median_week": {
+     "point": 1.9525057779008925,
+     "lo": 0.14438139642527492,
+     "hi": 5.343131334634488,
+     "n": 18,
+     "reading": "better"
+    },
+    "all_hours": {
+     "point": 5.227318172018169,
+     "lo": 0.6618232465772953,
+     "hi": 6.714489499986339,
+     "n": 18,
+     "reading": "better"
+    }
+   },
+   "refit_vs_recalibrated": {
+    "median_week": {
+     "point": 1.3334414935007421,
+     "lo": -1.726743824892596,
+     "hi": 2.7232656601767657,
+     "n": 18,
+     "reading": "not shown"
+    },
+    "all_hours": {
+     "point": 5.217159517577552,
+     "lo": -1.563802005096561,
+     "hi": 7.7712057827176455,
+     "n": 18,
+     "reading": "not shown"
+    }
+   },
+   "loop_vs_profile": {
+    "median_week": {
+     "point": 2.56515609466883,
+     "lo": -4.061787191241861,
+     "hi": 9.020354878127868,
+     "n": 18,
+     "reading": "not shown"
+    },
+    "all_hours": {
+     "point": -5.352689522186482,
+     "lo": -9.44916275471019,
+     "hi": 5.286575137891713,
+     "n": 18,
+     "reading": "not shown"
+    }
+   },
+   "refit_vs_profile": {
+    "median_week": {
+     "point": 3.460409846479928,
+     "lo": 0.006945452658935203,
+     "hi": 7.557416117495997,
+     "n": 18,
+     "reading": "better"
+    },
+    "all_hours": {
+     "point": -1.509230335584033,
+     "lo": -4.869211301462794,
+     "hi": 5.129663003590802,
+     "n": 18,
+     "reading": "not shown"
+    }
+   },
+   "baseline_fixed": {
+    "readings": {
+     "point": 7.991760708870421,
+     "lo": 3.9923333833424612,
+     "hi": 12.04701756966432,
+     "n": 6,
+     "reading": "better"
+    },
+    "retrains": 12,
+    "promotions": 3,
+    "weeks_changed": 0
+   },
+   "seconds": {
+    "per_fit": 0.26322115384615385,
+    "loop": 3.421875,
+    "calendar": 5.264423076923077
+   },
+   "false_alarms": {
+    "weeks": 6,
+    "lag1": -0.3615783050179911,
+    "rates": {
+     "published": 0.174,
+     "blocks_8": 0.348,
+     "level_99": 0.126,
+     "blocks_8_level_99": 0.348
+    }
+   },
+   "intervals": {
+    "published": {
+     "point": 7.991760708870421,
+     "lo": 3.9923333833424612,
+     "hi": 12.04701756966432,
+     "reading": "better"
+    },
+    "blocks_8": {
+     "point": 7.991760708870421,
+     "lo": 4.81893351199777,
+     "hi": 9.46230124274745,
+     "reading": "better"
+    },
+    "level_99": {
+     "point": 7.991760708870421,
+     "lo": 3.9923333833424612,
+     "hi": 12.04701756966432,
+     "reading": "better"
+    },
+    "blocks_8_level_99": {
+     "point": 7.991760708870421,
+     "lo": 4.81893351199777,
+     "hi": 9.46230124274745,
+     "reading": "better"
+    }
+   }
+  },
+  "Melbourne": {
+   "group": "six",
+   "retrains": 9,
+   "promotions": 4,
+   "published": {
+    "point": 5.5793,
+    "lo": 2.0409,
+    "hi": 6.5688,
+    "reading": "better"
+   },
+   "weeks": 30,
+   "acted_weeks": 27,
+   "premium": {
+    "point": 4.672535260600064,
+    "lo": 2.812667403343294,
+    "hi": 7.197044766711647,
+    "n": 27,
+    "reading": "better"
+   },
+   "rmse": {
+    "served": 5.9356909889793465,
+    "frozen": 6.4134699831699145,
+    "refit": 5.767496687452665,
+    "recalibrated": 6.082195411728805,
+    "profile": 6.474970346979828
+   },
+   "loop_vs_frozen": {
+    "median_week": {
+     "point": 4.437864498075195,
+     "lo": 2.812667403343294,
+     "hi": 7.197044766711647,
+     "n": 29,
+     "reading": "better"
+    },
+    "all_hours": {
+     "point": 7.535504638183554,
+     "lo": 2.555834912082832,
+     "hi": 8.912435260652957,
+     "n": 29,
+     "reading": "better"
+    }
+   },
+   "refit_vs_loop": {
+    "median_week": {
+     "point": 1.2240174761041445,
+     "lo": -0.2679611023988615,
+     "hi": 2.747618439581556,
+     "n": 29,
+     "reading": "not shown"
+    },
+    "all_hours": {
+     "point": 2.888285069117613,
+     "lo": -0.994405520235061,
+     "hi": 4.190131844301948,
+     "n": 29,
+     "reading": "not shown"
+    }
+   },
+   "refit_vs_frozen": {
+    "median_week": {
+     "point": 6.468428406636539,
+     "lo": 2.8602002250628367,
+     "hi": 8.464062647991211,
+     "n": 29,
+     "reading": "better"
+    },
+    "all_hours": {
+     "point": 10.206142851953848,
+     "lo": 2.4617625238611343,
+     "hi": 12.546802163117068,
+     "n": 29,
+     "reading": "better"
+    }
+   },
+   "recalibrated_vs_frozen": {
+    "median_week": {
+     "point": 5.595319422038769,
+     "lo": 3.0334843642008225,
+     "hi": 6.597660873842637,
+     "n": 29,
+     "reading": "better"
+    },
+    "all_hours": {
+     "point": 5.247014095020286,
+     "lo": 1.7868855888146433,
+     "hi": 6.087098741245704,
+     "n": 29,
+     "reading": "better"
+    }
+   },
+   "refit_vs_recalibrated": {
+    "median_week": {
+     "point": 0.7944445060034444,
+     "lo": -0.1787051313556942,
+     "hi": 3.0387722392465233,
+     "n": 29,
+     "reading": "not shown"
+    },
+    "all_hours": {
+     "point": 5.233744044653832,
+     "lo": -0.25996714325889336,
+     "hi": 7.095050913830098,
+     "n": 29,
+     "reading": "not shown"
+    }
+   },
+   "loop_vs_profile": {
+    "median_week": {
+     "point": 5.297993493776287,
+     "lo": 0.7794716219974296,
+     "hi": 9.492479779640473,
+     "n": 29,
+     "reading": "better"
+    },
+    "all_hours": {
+     "point": 8.400177281595756,
+     "lo": 1.4915421191883855,
+     "hi": 11.455610438246978,
+     "n": 29,
+     "reading": "better"
+    }
+   },
+   "refit_vs_profile": {
+    "median_week": {
+     "point": 4.264507275938067,
+     "lo": 1.770814073645155,
+     "hi": 9.441702748921255,
+     "n": 29,
+     "reading": "better"
+    },
+    "all_hours": {
+     "point": 11.045841284509628,
+     "lo": 1.71454781314607,
+     "hi": 14.018818072209204,
+     "n": 29,
+     "reading": "better"
+    }
+   },
+   "baseline_fixed": {
+    "readings": {
+     "point": 4.672535260600064,
+     "lo": 2.812667403343294,
+     "hi": 7.197044766711647,
+     "n": 27,
+     "reading": "better"
+    },
+    "retrains": 8,
+    "promotions": 4,
+    "weeks_changed": 0
+   },
+   "seconds": {
+    "per_fit": 0.253125,
+    "loop": 2.53125,
+    "calendar": 7.846875
+   },
+   "false_alarms": {
+    "weeks": 27,
+    "lag1": 0.07388768299533525,
+    "rates": {
+     "published": 0.083,
+     "blocks_8": 0.184,
+     "level_99": 0.028,
+     "blocks_8_level_99": 0.111
+    }
+   },
+   "intervals": {
+    "published": {
+     "point": 4.672535260600064,
+     "lo": 2.812667403343294,
+     "hi": 7.197044766711647,
+     "reading": "better"
+    },
+    "blocks_8": {
+     "point": 4.672535260600064,
+     "lo": 2.980515240500692,
+     "hi": 6.849495497925718,
+     "reading": "better"
+    },
+    "level_99": {
+     "point": 4.672535260600064,
+     "lo": 1.5491137242557018,
+     "hi": 7.197044766711647,
+     "reading": "better"
+    },
+    "blocks_8_level_99": {
+     "point": 4.672535260600064,
+     "lo": 2.980515240500692,
+     "hi": 7.197044766711647,
+     "reading": "better"
+    }
+   }
+  },
+  "Los Angeles": {
+   "group": "six",
+   "retrains": 7,
+   "promotions": 5,
+   "published": {
+    "point": -3.5486,
+    "lo": -25.6449,
+    "hi": 3.0308,
+    "reading": "not shown"
+   },
+   "weeks": 36,
+   "acted_weeks": 35,
+   "premium": {
+    "point": -6.740824018308977,
+    "lo": -34.82874475733304,
+    "hi": 2.8768666490702755,
+    "n": 35,
+    "reading": "not shown"
+   },
+   "rmse": {
+    "served": 12.45877218651136,
+    "frozen": 11.636904801370902,
+    "refit": 11.694816256766893,
+    "recalibrated": 11.688013779726218,
+    "profile": 11.17020798312712
+   },
+   "loop_vs_frozen": {
+    "median_week": {
+     "point": -6.740824018308977,
+     "lo": -34.82874475733304,
+     "hi": 2.8768666490702755,
+     "n": 35,
+     "reading": "not shown"
+    },
+    "all_hours": {
+     "point": -7.259623966265982,
+     "lo": -22.027645134446043,
+     "hi": 2.047796128358395,
+     "n": 35,
+     "reading": "not shown"
+    }
+   },
+   "refit_vs_loop": {
+    "median_week": {
+     "point": 0.41699320384829264,
+     "lo": -0.7515248514324835,
+     "hi": 5.264148375301236,
+     "n": 35,
+     "reading": "not shown"
+    },
+    "all_hours": {
+     "point": 5.97230708846348,
+     "lo": 0.07373378760095903,
+     "hi": 12.470285993045692,
+     "n": 35,
+     "reading": "better"
+    }
+   },
+   "refit_vs_frozen": {
+    "median_week": {
+     "point": -3.18592695243749,
+     "lo": -23.92312827543115,
+     "hi": 10.708974541971806,
+     "n": 35,
+     "reading": "not shown"
+    },
+    "all_hours": {
+     "point": -0.8537498410693845,
+     "lo": -13.093753763715409,
+     "hi": 7.336493554606544,
+     "n": 35,
+     "reading": "not shown"
+    }
+   },
+   "recalibrated_vs_frozen": {
+    "median_week": {
+     "point": -2.495860712506426,
+     "lo": -15.105044494099552,
+     "hi": 7.232342128652802,
+     "n": 35,
+     "reading": "not shown"
+    },
+    "all_hours": {
+     "point": -0.5730727564206672,
+     "lo": -9.368003660419458,
+     "hi": 4.544138268479836,
+     "n": 35,
+     "reading": "not shown"
+    }
+   },
+   "refit_vs_recalibrated": {
+    "median_week": {
+     "point": -0.3091273372289649,
+     "lo": -7.628385276108407,
+     "hi": 6.26728819430562,
+     "n": 35,
+     "reading": "not shown"
+    },
+    "all_hours": {
+     "point": -0.2790777660025334,
+     "lo": -5.102738965915215,
+     "hi": 3.9697774711653757,
+     "n": 35,
+     "reading": "not shown"
+    }
+   },
+   "loop_vs_profile": {
+    "median_week": {
+     "point": -3.6421629553031076,
+     "lo": -34.89765379375864,
+     "hi": 4.003339439092191,
+     "n": 35,
+     "reading": "not shown"
+    },
+    "all_hours": {
+     "point": -11.661524848563666,
+     "lo": -23.979456427055066,
+     "hi": -1.2620779489538383,
+     "n": 35,
+     "reading": "worse"
+    }
+   },
+   "refit_vs_profile": {
+    "median_week": {
+     "point": -0.15124499728795815,
+     "lo": -22.333986074565694,
+     "hi": 4.89257658645974,
+     "n": 35,
+     "reading": "not shown"
+    },
+    "all_hours": {
+     "point": -4.992755684946482,
+     "lo": -17.221689921271754,
+     "hi": 4.752198764741035,
+     "n": 35,
+     "reading": "not shown"
+    }
+   },
+   "baseline_fixed": {
+    "readings": {
+     "point": -6.740824018308977,
+     "lo": -34.82874475733304,
+     "hi": 2.8768666490702755,
+     "n": 35,
+     "reading": "not shown"
+    },
+    "retrains": 7,
+    "promotions": 5,
+    "weeks_changed": 0
+   },
+   "seconds": {
+    "per_fit": 0.263671875,
+    "loop": 2.109375,
+    "calendar": 9.755859375
+   },
+   "false_alarms": {
+    "weeks": 35,
+    "lag1": 0.43369726919260104,
+    "rates": {
+     "published": 0.14,
+     "blocks_8": 0.203,
+     "level_99": 0.068,
+     "blocks_8_level_99": 0.126
+    }
+   },
+   "intervals": {
+    "published": {
+     "point": -6.740824018308977,
+     "lo": -34.82874475733304,
+     "hi": 2.8768666490702755,
+     "reading": "not shown"
+    },
+    "blocks_8": {
+     "point": -6.740824018308977,
+     "lo": -34.82874475733304,
+     "hi": 2.8768666490702755,
+     "reading": "not shown"
+    },
+    "level_99": {
+     "point": -6.740824018308977,
+     "lo": -36.30056488456397,
+     "hi": 3.181667888426165,
+     "reading": "not shown"
+    },
+    "blocks_8_level_99": {
+     "point": -6.740824018308977,
+     "lo": -36.30056488456397,
+     "hi": 3.181667888426165,
+     "reading": "not shown"
+    }
+   }
+  },
+  "Tokyo": {
+   "group": "nine",
+   "retrains": 7,
+   "promotions": 4,
+   "published": {
+    "point": 3.2322,
+    "lo": 1.3997,
+    "hi": 10.7963,
+    "reading": "better"
+   },
+   "weeks": 47,
+   "acted_weeks": 46,
+   "premium": {
+    "point": 4.656628882277758,
+    "lo": 2.460177212712922,
+    "hi": 8.494739334160151,
+    "n": 46,
+    "reading": "better"
+   },
+   "rmse": {
+    "served": 18.280425007217833,
+    "frozen": 19.607903078587015,
+    "refit": 18.12294698174283,
+    "recalibrated": 18.340539616820752,
+    "profile": 17.03029125424233
+   },
+   "loop_vs_frozen": {
+    "median_week": {
+     "point": 4.656628882277758,
+     "lo": 2.460177212712922,
+     "hi": 8.494739334160151,
+     "n": 46,
+     "reading": "better"
+    },
+    "all_hours": {
+     "point": 6.819052324840724,
+     "lo": -0.1327492755156217,
+     "hi": 10.739200538796347,
+     "n": 46,
+     "reading": "not shown"
+    }
+   },
+   "refit_vs_loop": {
+    "median_week": {
+     "point": 1.1272202256152553,
+     "lo": -0.337577503353792,
+     "hi": 2.253114424023739,
+     "n": 46,
+     "reading": "not shown"
+    },
+    "all_hours": {
+     "point": 0.8249569365528231,
+     "lo": -2.6299067866898547,
+     "hi": 2.9849877983036044,
+     "n": 46,
+     "reading": "not shown"
+    }
+   },
+   "refit_vs_frozen": {
+    "median_week": {
+     "point": 5.170995913103282,
+     "lo": 1.9730337678361964,
+     "hi": 11.661342020013743,
+     "n": 46,
+     "reading": "better"
+    },
+    "all_hours": {
+     "point": 7.587755016232601,
+     "lo": -1.5564674223434196,
+     "hi": 12.193751883935395,
+     "n": 46,
+     "reading": "not shown"
+    }
+   },
+   "recalibrated_vs_frozen": {
+    "median_week": {
+     "point": 4.479060177797933,
+     "lo": 1.2506126023218433,
+     "hi": 9.170751184653781,
+     "n": 46,
+     "reading": "better"
+    },
+    "all_hours": {
+     "point": 6.452220478428172,
+     "lo": -0.7886318624611741,
+     "hi": 10.292271170055498,
+     "n": 46,
+     "reading": "not shown"
+    }
+   },
+   "refit_vs_recalibrated": {
+    "median_week": {
+     "point": 2.3618730954714007,
+     "lo": -1.9426457473760816,
+     "hi": 3.724323040026767,
+     "n": 46,
+     "reading": "not shown"
+    },
+    "all_hours": {
+     "point": 1.2138551482588356,
+     "lo": -2.3840453568254287,
+     "hi": 4.1785155679716235,
+     "n": 46,
+     "reading": "not shown"
+    }
+   },
+   "loop_vs_profile": {
+    "median_week": {
+     "point": -4.400674735838805,
+     "lo": -9.67171794905659,
+     "hi": -2.6107019580216217,
+     "n": 46,
+     "reading": "worse"
+    },
+    "all_hours": {
+     "point": -7.590904089062778,
+     "lo": -11.218047782302655,
+     "hi": -4.571666052117311,
+     "n": 46,
+     "reading": "worse"
+    }
+   },
+   "refit_vs_profile": {
+    "median_week": {
+     "point": -4.201341566410988,
+     "lo": -9.495746508482705,
+     "hi": -2.6321041792844557,
+     "n": 46,
+     "reading": "worse"
+    },
+    "all_hours": {
+     "point": -6.703325462680154,
+     "lo": -12.482182786553242,
+     "hi": -2.9455072081227485,
+     "n": 46,
+     "reading": "worse"
+    }
+   },
+   "baseline_fixed": {
+    "readings": {
+     "point": 4.656628882277758,
+     "lo": 2.460177212712922,
+     "hi": 8.494739334160151,
+     "n": 46,
+     "reading": "better"
+    },
+    "retrains": 7,
+    "promotions": 4,
+    "weeks_changed": 0
+   },
+   "seconds": {
+    "per_fit": 0.255859375,
+    "loop": 2.046875,
+    "calendar": 12.28125
+   },
+   "false_alarms": {
+    "weeks": 46,
+    "lag1": 0.2280829456307215,
+    "rates": {
+     "published": 0.088,
+     "blocks_8": 0.124,
+     "level_99": 0.031,
+     "blocks_8_level_99": 0.055
+    }
+   },
+   "intervals": {
+    "published": {
+     "point": 4.656628882277758,
+     "lo": 2.460177212712922,
+     "hi": 8.494739334160151,
+     "reading": "better"
+    },
+    "blocks_8": {
+     "point": 4.656628882277758,
+     "lo": 2.3053960204347246,
+     "hi": 10.231036723355945,
+     "reading": "better"
+    },
+    "level_99": {
+     "point": 4.656628882277758,
+     "lo": 1.5509039030664584,
+     "hi": 10.231036723355945,
+     "reading": "better"
+    },
+    "blocks_8_level_99": {
+     "point": 4.656628882277758,
+     "lo": 0.0579738965088783,
+     "hi": 10.60956276841547,
+     "reading": "better"
+    }
+   }
+  },
+  "Shanghai": {
+   "group": "nine",
+   "retrains": 8,
+   "promotions": 4,
+   "published": {
+    "point": -2.2848,
+    "lo": -11.6799,
+    "hi": 5.6385,
+    "reading": "not shown"
+   },
+   "weeks": 47,
+   "acted_weeks": 46,
+   "premium": {
+    "point": -2.6912533671827665,
+    "lo": -20.91737421735487,
+    "hi": 4.242704192523316,
+    "n": 46,
+    "reading": "not shown"
+   },
+   "rmse": {
+    "served": 43.03537342741856,
+    "frozen": 44.63558680909946,
+    "refit": 43.47191138586111,
+    "recalibrated": 43.824700370670826,
+    "profile": 42.851316230943304
+   },
+   "loop_vs_frozen": {
+    "median_week": {
+     "point": -2.6912533671827665,
+     "lo": -20.91737421735487,
+     "hi": 4.242704192523316,
+     "n": 46,
+     "reading": "not shown"
+    },
+    "all_hours": {
+     "point": 3.6467738027750274,
+     "lo": -3.3408872509205936,
+     "hi": 7.565860507275955,
+     "n": 46,
+     "reading": "not shown"
+    }
+   },
+   "refit_vs_loop": {
+    "median_week": {
+     "point": 1.6365873442921064,
+     "lo": -1.2700218282057918,
+     "hi": 4.51624315585909,
+     "n": 46,
+     "reading": "not shown"
+    },
+    "all_hours": {
+     "point": -1.0754329464804036,
+     "lo": -6.6676984141929845,
+     "hi": 3.392034334064196,
+     "n": 46,
+     "reading": "not shown"
+    }
+   },
+   "refit_vs_frozen": {
+    "median_week": {
+     "point": -0.35937293414507465,
+     "lo": -9.456145954881423,
+     "hi": 8.384094451835256,
+     "n": 46,
+     "reading": "not shown"
+    },
+    "all_hours": {
+     "point": 2.6105594632532703,
+     "lo": -8.2188808928232,
+     "hi": 9.248603327376856,
+     "n": 46,
+     "reading": "not shown"
+    }
+   },
+   "recalibrated_vs_frozen": {
+    "median_week": {
+     "point": -7.773526787982399,
+     "lo": -35.21578817903486,
+     "hi": 3.571653925447671,
+     "n": 46,
+     "reading": "not shown"
+    },
+    "all_hours": {
+     "point": 1.7940560234563363,
+     "lo": -7.592397229242704,
+     "hi": 6.220786428759504,
+     "n": 46,
+     "reading": "not shown"
+    }
+   },
+   "refit_vs_recalibrated": {
+    "median_week": {
+     "point": 4.306537676698651,
+     "lo": 0.885275622331394,
+     "hi": 11.974180427773662,
+     "n": 46,
+     "reading": "better"
+    },
+    "all_hours": {
+     "point": 0.8314195727215368,
+     "lo": -5.166611602582557,
+     "hi": 6.76570680240436,
+     "n": 46,
+     "reading": "not shown"
+    }
+   },
+   "loop_vs_profile": {
+    "median_week": {
+     "point": -4.647256724752058,
+     "lo": -8.850255796185301,
+     "hi": -3.167889292499204,
+     "n": 46,
+     "reading": "worse"
+    },
+    "all_hours": {
+     "point": -0.5918999802858149,
+     "lo": -5.4770318376472575,
+     "hi": 5.257599144683773,
+     "n": 46,
+     "reading": "not shown"
+    }
+   },
+   "refit_vs_profile": {
+    "median_week": {
+     "point": -2.8580153050380197,
+     "lo": -7.505599432963361,
+     "hi": -0.8552635182027979,
+     "n": 46,
+     "reading": "worse"
+    },
+    "all_hours": {
+     "point": -1.6736984141644262,
+     "lo": -3.800529718756798,
+     "hi": 1.1758562145938798,
+     "n": 46,
+     "reading": "not shown"
+    }
+   },
+   "baseline_fixed": {
+    "readings": {
+     "point": -2.172763610486328,
+     "lo": -10.976270591035341,
+     "hi": 4.019853629234094,
+     "n": 46,
+     "reading": "not shown"
+    },
+    "retrains": 7,
+    "promotions": 3,
+    "weeks_changed": 24
+   },
+   "seconds": {
+    "per_fit": 0.2586805555555556,
+    "loop": 2.328125,
+    "calendar": 12.416666666666668
+   },
+   "false_alarms": {
+    "weeks": 46,
+    "lag1": 0.5168827684178485,
+    "rates": {
+     "published": 0.135,
+     "blocks_8": 0.152,
+     "level_99": 0.068,
+     "blocks_8_level_99": 0.093
+    }
+   },
+   "intervals": {
+    "published": {
+     "point": -2.6912533671827665,
+     "lo": -20.91737421735487,
+     "hi": 4.242704192523316,
+     "reading": "not shown"
+    },
+    "blocks_8": {
+     "point": -2.6912533671827665,
+     "lo": -27.277286244171894,
+     "hi": 5.240654342284201,
+     "reading": "not shown"
+    },
+    "level_99": {
+     "point": -2.6912533671827665,
+     "lo": -28.48574446123717,
+     "hi": 5.600431715277443,
+     "reading": "not shown"
+    },
+    "blocks_8_level_99": {
+     "point": -2.6912533671827665,
+     "lo": -29.707387962320865,
+     "hi": 6.443068455119527,
+     "reading": "not shown"
+    }
+   }
+  },
+  "S\u00e3o Paulo": {
+   "group": "nine",
+   "retrains": 10,
+   "promotions": 1,
+   "published": {
+    "point": -0.0717,
+    "lo": -3.5082,
+    "hi": 2.1682,
+    "reading": "not shown"
+   },
+   "weeks": 31,
+   "acted_weeks": 8,
+   "premium": {
+    "point": -1.2944461827322673,
+    "lo": -8.121963215334983,
+    "hi": 1.4644651479129633,
+    "n": 8,
+    "reading": "not shown"
+   },
+   "rmse": {
+    "served": 12.843960825409532,
+    "frozen": 12.822328142284233,
+    "refit": 12.87994481343542,
+    "recalibrated": 13.02922898156241,
+    "profile": 13.236133426694684
+   },
+   "loop_vs_frozen": {
+    "median_week": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "n": 30,
+     "reading": "not shown"
+    },
+    "all_hours": {
+     "point": -0.1735856162196292,
+     "lo": -1.340476379094847,
+     "hi": 0.5357005928325989,
+     "n": 30,
+     "reading": "not shown"
+    }
+   },
+   "refit_vs_loop": {
+    "median_week": {
+     "point": 0.3137854009440666,
+     "lo": -3.3201273022241296,
+     "hi": 4.501455251374908,
+     "n": 30,
+     "reading": "not shown"
+    },
+    "all_hours": {
+     "point": -0.3839676345595233,
+     "lo": -3.557731684135404,
+     "hi": 2.9511770496601124,
+     "n": 30,
+     "reading": "not shown"
+    }
+   },
+   "refit_vs_frozen": {
+    "median_week": {
+     "point": 1.4403943613136239,
+     "lo": -3.8445823467551765,
+     "hi": 4.501455251374908,
+     "n": 30,
+     "reading": "not shown"
+    },
+    "all_hours": {
+     "point": -0.5582197633636765,
+     "lo": -4.268607860901203,
+     "hi": 2.8245415966714056,
+     "n": 30,
+     "reading": "not shown"
+    }
+   },
+   "recalibrated_vs_frozen": {
+    "median_week": {
+     "point": 0.12173641264786594,
+     "lo": -6.380648273497447,
+     "hi": 2.8552276393630622,
+     "n": 30,
+     "reading": "not shown"
+    },
+    "all_hours": {
+     "point": -1.5703953256296144,
+     "lo": -3.930573468129016,
+     "hi": 0.9255852413240861,
+     "n": 30,
+     "reading": "not shown"
+    }
+   },
+   "refit_vs_recalibrated": {
+    "median_week": {
+     "point": 0.7623869946287609,
+     "lo": -1.2546730289002994,
+     "hi": 5.137455475515839,
+     "n": 30,
+     "reading": "not shown"
+    },
+    "all_hours": {
+     "point": 0.9965261619992116,
+     "lo": -2.533548125858114,
+     "hi": 3.629601272146506,
+     "n": 30,
+     "reading": "not shown"
+    }
+   },
+   "loop_vs_profile": {
+    "median_week": {
+     "point": 3.4189129177461863,
+     "lo": -7.392069243353516,
+     "hi": 8.173059394012238,
+     "n": 30,
+     "reading": "not shown"
+    },
+    "all_hours": {
+     "point": 2.875137922209836,
+     "lo": -2.445615708392097,
+     "hi": 7.344097502606363,
+     "n": 30,
+     "reading": "not shown"
+    }
+   },
+   "refit_vs_profile": {
+    "median_week": {
+     "point": 2.5317996989867364,
+     "lo": -1.9101502479292876,
+     "hi": 4.276271841507251,
+     "n": 30,
+     "reading": "not shown"
+    },
+    "all_hours": {
+     "point": 2.5022098867205522,
+     "lo": -0.7253555475426858,
+     "hi": 5.232929744108427,
+     "n": 30,
+     "reading": "not shown"
+    }
+   },
+   "baseline_fixed": {
+    "readings": {
+     "point": -1.2944461827322673,
+     "lo": -8.121963215334983,
+     "hi": 1.4644651479129633,
+     "n": 8,
+     "reading": "not shown"
+    },
+    "retrains": 10,
+    "promotions": 1,
+    "weeks_changed": 0
+   },
+   "seconds": {
+    "per_fit": 0.25,
+    "loop": 2.75,
+    "calendar": 8.0
+   },
+   "false_alarms": {
+    "weeks": 8,
+    "lag1": 0.04578942608359089,
+    "rates": {
+     "published": 0.212,
+     "blocks_8": 0.435,
+     "level_99": 0.145,
+     "blocks_8_level_99": 0.387
+    }
+   },
+   "intervals": {
+    "published": {
+     "point": -1.2944461827322673,
+     "lo": -8.121963215334983,
+     "hi": 1.4644651479129633,
+     "reading": "not shown"
+    },
+    "blocks_8": {
+     "point": -1.2944461827322673,
+     "lo": -4.837978371738716,
+     "hi": 1.4644651479129633,
+     "reading": "not shown"
+    },
+    "level_99": {
+     "point": -1.2944461827322673,
+     "lo": -8.439313089726541,
+     "hi": 2.1291795313806094,
+     "reading": "not shown"
+    },
+    "blocks_8_level_99": {
+     "point": -1.2944461827322673,
+     "lo": -4.837978371738716,
+     "hi": 1.4644651479129633,
+     "reading": "not shown"
+    }
+   }
+  },
+  "Mexico City": {
+   "group": "nine",
+   "retrains": 2,
+   "promotions": 2,
+   "published": {
+    "point": -3.9446,
+    "lo": -12.1665,
+    "hi": 1.9371,
+    "reading": "not shown"
+   },
+   "weeks": 31,
+   "acted_weeks": 30,
+   "premium": {
+    "point": -4.469600029534959,
+    "lo": -13.798971587863917,
+    "hi": 0.5480617362314533,
+    "n": 30,
+    "reading": "not shown"
+   },
+   "rmse": {
+    "served": 12.755826769028618,
+    "frozen": 12.493575622952553,
+    "refit": 12.593543482746037,
+    "recalibrated": 12.35561981950701,
+    "profile": 11.919790894492431
+   },
+   "loop_vs_frozen": {
+    "median_week": {
+     "point": -4.469600029534959,
+     "lo": -13.798971587863917,
+     "hi": 0.5480617362314533,
+     "n": 30,
+     "reading": "not shown"
+    },
+    "all_hours": {
+     "point": -2.202356725261456,
+     "lo": -8.06033024317757,
+     "hi": 1.4242938223217925,
+     "n": 30,
+     "reading": "not shown"
+    }
+   },
+   "refit_vs_loop": {
+    "median_week": {
+     "point": 0.7003769409228644,
+     "lo": -3.9812811073826726,
+     "hi": 3.8906190876917712,
+     "n": 30,
+     "reading": "not shown"
+    },
+    "all_hours": {
+     "point": 1.1017494574205866,
+     "lo": -2.0614034091401794,
+     "hi": 4.536473744179176,
+     "n": 30,
+     "reading": "not shown"
+    }
+   },
+   "refit_vs_frozen": {
+    "median_week": {
+     "point": -0.5845812886202006,
+     "lo": -7.386453921320513,
+     "hi": 3.4063467487275734,
+     "n": 30,
+     "reading": "not shown"
+    },
+    "all_hours": {
+     "point": -1.0763428145698306,
+     "lo": -8.40400482638548,
+     "hi": 2.906608344809609,
+     "n": 30,
+     "reading": "not shown"
+    }
+   },
+   "recalibrated_vs_frozen": {
+    "median_week": {
+     "point": -0.2763152954852188,
+     "lo": -8.66131061540425,
+     "hi": 2.9487410960465477,
+     "n": 30,
+     "reading": "not shown"
+    },
+    "all_hours": {
+     "point": 0.48062320127811864,
+     "lo": -3.4624925107461766,
+     "hi": 2.653372444563272,
+     "n": 30,
+     "reading": "not shown"
+    }
+   },
+   "refit_vs_recalibrated": {
+    "median_week": {
+     "point": 0.15964476456711285,
+     "lo": -6.0537142534329735,
+     "hi": 3.810488471885276,
+     "n": 30,
+     "reading": "not shown"
+    },
+    "all_hours": {
+     "point": -1.5644852951570476,
+     "lo": -6.3826083019424305,
+     "hi": 2.5031769119750638,
+     "n": 30,
+     "reading": "not shown"
+    }
+   },
+   "loop_vs_profile": {
+    "median_week": {
+     "point": -10.762460436771093,
+     "lo": -17.942741117983285,
+     "hi": -6.893316383516224,
+     "n": 30,
+     "reading": "worse"
+    },
+    "all_hours": {
+     "point": -7.3824510137582955,
+     "lo": -14.318723119100456,
+     "hi": -3.0719644872773033,
+     "n": 30,
+     "reading": "worse"
+    }
+   },
+   "refit_vs_profile": {
+    "median_week": {
+     "point": -8.790962071528096,
+     "lo": -22.21370750194862,
+     "hi": -0.8631474683324702,
+     "n": 30,
+     "reading": "worse"
+    },
+    "all_hours": {
+     "point": -6.1993654423492695,
+     "lo": -14.260860418993362,
+     "hi": -1.350422833747283,
+     "n": 30,
+     "reading": "worse"
+    }
+   },
+   "baseline_fixed": {
+    "readings": {
+     "point": -7.796208567739549,
+     "lo": -19.095519081443,
+     "hi": 2.8822706859266245,
+     "n": 25,
+     "reading": "not shown"
+    },
+    "retrains": 3,
+    "promotions": 1,
+    "weeks_changed": 5
+   },
+   "seconds": {
+    "per_fit": 0.25,
+    "loop": 0.75,
+    "calendar": 8.0
+   },
+   "false_alarms": {
+    "weeks": 30,
+    "lag1": 0.035672845278358956,
+    "rates": {
+     "published": 0.078,
+     "blocks_8": 0.167,
+     "level_99": 0.031,
+     "blocks_8_level_99": 0.105
+    }
+   },
+   "intervals": {
+    "published": {
+     "point": -4.469600029534959,
+     "lo": -13.798971587863917,
+     "hi": 0.5480617362314533,
+     "reading": "not shown"
+    },
+    "blocks_8": {
+     "point": -4.469600029534959,
+     "lo": -13.37918030255536,
+     "hi": 0.5480617362314533,
+     "reading": "not shown"
+    },
+    "level_99": {
+     "point": -4.469600029534959,
+     "lo": -18.647807877956456,
+     "hi": 2.8822706859266245,
+     "reading": "not shown"
+    },
+    "blocks_8_level_99": {
+     "point": -4.469600029534959,
+     "lo": -13.798971587863917,
+     "hi": 1.7151662110790333,
+     "reading": "not shown"
+    }
+   }
+  },
+  "Cairo": {
+   "group": "nine",
+   "retrains": 15,
+   "promotions": 5,
+   "published": {
+    "point": 6.3795,
+    "lo": -49.5735,
+    "hi": 16.1811,
+    "reading": "not shown"
+   },
+   "weeks": 34,
+   "acted_weeks": 31,
+   "premium": {
+    "point": 5.867778681274915,
+    "lo": -53.55307603448611,
+    "hi": 13.927723836970197,
+    "n": 31,
+    "reading": "not shown"
+   },
+   "rmse": {
+    "served": 15.095164892921307,
+    "frozen": 16.753126562716613,
+    "refit": 14.815922258299576,
+    "recalibrated": 16.5414984774161,
+    "profile": 14.14766536934805
+   },
+   "loop_vs_frozen": {
+    "median_week": {
+     "point": 4.854643824530402,
+     "lo": -37.01017492717342,
+     "hi": 13.927723836970197,
+     "n": 33,
+     "reading": "not shown"
+    },
+    "all_hours": {
+     "point": 9.97572987028118,
+     "lo": -1.7959425869330612,
+     "hi": 16.125250229299777,
+     "n": 33,
+     "reading": "not shown"
+    }
+   },
+   "refit_vs_loop": {
+    "median_week": {
+     "point": 0.8239452416889503,
+     "lo": -0.08300022410574481,
+     "hi": 3.8325703546007728,
+     "n": 33,
+     "reading": "not shown"
+    },
+    "all_hours": {
+     "point": 1.9241219255891173,
+     "lo": -1.6121992163667898,
+     "hi": 4.524713171763925,
+     "n": 33,
+     "reading": "not shown"
+    }
+   },
+   "refit_vs_frozen": {
+    "median_week": {
+     "point": 6.5635140755624715,
+     "lo": -53.55307603448611,
+     "hi": 19.810056663369167,
+     "n": 33,
+     "reading": "not shown"
+    },
+    "all_hours": {
+     "point": 11.70790659019868,
+     "lo": -1.2302097927149722,
+     "hi": 17.669406516165626,
+     "n": 33,
+     "reading": "not shown"
+    }
+   },
+   "recalibrated_vs_frozen": {
+    "median_week": {
+     "point": 3.3850585073301187,
+     "lo": -130.57288909464964,
+     "hi": 10.476138056110763,
+     "n": 33,
+     "reading": "not shown"
+    },
+    "all_hours": {
+     "point": 1.286611803599469,
+     "lo": -19.09846447073111,
+     "hi": 9.857689170681889,
+     "n": 33,
+     "reading": "not shown"
+    }
+   },
+   "refit_vs_recalibrated": {
+    "median_week": {
+     "point": 9.86481154735065,
+     "lo": 3.036763279363164,
+     "hi": 16.40203155927723,
+     "n": 33,
+     "reading": "better"
+    },
+    "all_hours": {
+     "point": 10.557123989974848,
+     "lo": 5.007517114636761,
+     "hi": 17.04264453251121,
+     "n": 33,
+     "reading": "better"
+    }
+   },
+   "loop_vs_profile": {
+    "median_week": {
+     "point": -11.287997191485545,
+     "lo": -19.104283590393223,
+     "hi": -0.21635644985456004,
+     "n": 33,
+     "reading": "worse"
+    },
+    "all_hours": {
+     "point": -6.7472236888429515,
+     "lo": -16.66044027819227,
+     "hi": 3.7993869674796383,
+     "n": 33,
+     "reading": "not shown"
+    }
+   },
+   "refit_vs_profile": {
+    "median_week": {
+     "point": -9.428067902284521,
+     "lo": -15.737911662002645,
+     "hi": -0.7962476996983048,
+     "n": 33,
+     "reading": "worse"
+    },
+    "all_hours": {
+     "point": -4.693276952888259,
+     "lo": -13.867644195767781,
+     "hi": 4.5757730993695995,
+     "n": 33,
+     "reading": "not shown"
+    }
+   },
+   "baseline_fixed": {
+    "readings": {
+     "point": 5.867778681274915,
+     "lo": -53.55307603448611,
+     "hi": 13.927723836970197,
+     "n": 31,
+     "reading": "not shown"
+    },
+    "retrains": 15,
+    "promotions": 5,
+    "weeks_changed": 0
+   },
+   "seconds": {
+    "per_fit": 0.2529296875,
+    "loop": 4.046875,
+    "calendar": 8.8525390625
+   },
+   "false_alarms": {
+    "weeks": 31,
+    "lag1": 0.7066309958994256,
+    "rates": {
+     "published": 0.263,
+     "blocks_8": 0.305,
+     "level_99": 0.158,
+     "blocks_8_level_99": 0.209
+    }
+   },
+   "intervals": {
+    "published": {
+     "point": 5.867778681274915,
+     "lo": -53.55307603448611,
+     "hi": 13.927723836970197,
+     "reading": "not shown"
+    },
+    "blocks_8": {
+     "point": 5.867778681274915,
+     "lo": -60.03537167198889,
+     "hi": 14.807314467439337,
+     "reading": "not shown"
+    },
+    "level_99": {
+     "point": 5.867778681274915,
+     "lo": -60.03537167198889,
+     "hi": 14.807314467439337,
+     "reading": "not shown"
+    },
+    "blocks_8_level_99": {
+     "point": 5.867778681274915,
+     "lo": -65.08232519263255,
+     "hi": 18.332156950355305,
+     "reading": "not shown"
+    }
+   }
+  },
+  "Dhaka": {
+   "group": "nine",
+   "retrains": 13,
+   "promotions": 8,
+   "published": {
+    "point": 25.5911,
+    "lo": 4.5887,
+    "hi": 47.8696,
+    "reading": "better"
+   },
+   "weeks": 43,
+   "acted_weeks": 41,
+   "premium": {
+    "point": 23.465641822135698,
+    "lo": 0.19735231213003912,
+    "hi": 45.10549208194301,
+    "n": 41,
+    "reading": "better"
+   },
+   "rmse": {
+    "served": 27.842449815290635,
+    "frozen": 45.00880502237119,
+    "refit": 26.891719422898948,
+    "recalibrated": 38.36038070507951,
+    "profile": 25.894221567110872
+   },
+   "loop_vs_frozen": {
+    "median_week": {
+     "point": 22.856102090884324,
+     "lo": 0.09867615606502511,
+     "hi": 43.087416198893315,
+     "n": 42,
+     "reading": "better"
+    },
+    "all_hours": {
+     "point": 38.18102338826872,
+     "lo": 25.05983610625796,
+     "hi": 47.44842407417992,
+     "n": 42,
+     "reading": "better"
+    }
+   },
+   "refit_vs_loop": {
+    "median_week": {
+     "point": 1.346122169845676,
+     "lo": 0.0,
+     "hi": 5.77008613979072,
+     "n": 42,
+     "reading": "not shown"
+    },
+    "all_hours": {
+     "point": 3.505905048599278,
+     "lo": -0.29562000067619326,
+     "hi": 7.53611430860774,
+     "n": 42,
+     "reading": "not shown"
+    }
+   },
+   "refit_vs_frozen": {
+    "median_week": {
+     "point": 23.596764301682693,
+     "lo": 13.069320898799974,
+     "hi": 44.79392742002759,
+     "n": 42,
+     "reading": "better"
+    },
+    "all_hours": {
+     "point": 40.348338010291805,
+     "lo": 28.318056003441043,
+     "hi": 49.16378168939952,
+     "n": 42,
+     "reading": "better"
+    }
+   },
+   "recalibrated_vs_frozen": {
+    "median_week": {
+     "point": 9.283272155782429,
+     "lo": -6.348714194470951,
+     "hi": 19.1894252265558,
+     "n": 42,
+     "reading": "not shown"
+    },
+    "all_hours": {
+     "point": 14.794162155231572,
+     "lo": 0.670830815218671,
+     "hi": 25.09274027736834,
+     "n": 42,
+     "reading": "better"
+    }
+   },
+   "refit_vs_recalibrated": {
+    "median_week": {
+     "point": 32.28400589058309,
+     "lo": 10.16505062567038,
+     "hi": 39.016202808537926,
+     "n": 42,
+     "reading": "better"
+    },
+    "all_hours": {
+     "point": 29.991109179180786,
+     "lo": 20.43660925458104,
+     "hi": 36.70916641164922,
+     "n": 42,
+     "reading": "better"
+    }
+   },
+   "loop_vs_profile": {
+    "median_week": {
+     "point": -5.024889189945192,
+     "lo": -21.290164904185893,
+     "hi": -1.4454479584485647,
+     "n": 42,
+     "reading": "worse"
+    },
+    "all_hours": {
+     "point": -7.614665637493778,
+     "lo": -18.164103582174597,
+     "hi": -0.04510853788605369,
+     "n": 42,
+     "reading": "worse"
+    }
+   },
+   "refit_vs_profile": {
+    "median_week": {
+     "point": -5.598345934638371,
+     "lo": -16.077212540206443,
+     "hi": -1.5691742791973606,
+     "n": 42,
+     "reading": "worse"
+    },
+    "all_hours": {
+     "point": -3.841797641875666,
+     "lo": -12.974446645243845,
+     "hi": 3.202516462418145,
+     "n": 42,
+     "reading": "not shown"
+    }
+   },
+   "baseline_fixed": {
+    "readings": {
+     "point": 23.465641822135698,
+     "lo": 0.19735231213003912,
+     "hi": 45.10549208194301,
+     "n": 41,
+     "reading": "better"
+    },
+    "retrains": 12,
+    "promotions": 8,
+    "weeks_changed": 0
+   },
+   "seconds": {
+    "per_fit": 0.25,
+    "loop": 3.5,
+    "calendar": 11.0
+   },
+   "false_alarms": {
+    "weeks": 41,
+    "lag1": 0.6552220108521063,
+    "rates": {
+     "published": 0.189,
+     "blocks_8": 0.209,
+     "level_99": 0.102,
+     "blocks_8_level_99": 0.127
+    }
+   },
+   "intervals": {
+    "published": {
+     "point": 23.465641822135698,
+     "lo": 0.19735231213003912,
+     "hi": 45.10549208194301,
+     "reading": "better"
+    },
+    "blocks_8": {
+     "point": 23.465641822135698,
+     "lo": 0.19735231213003912,
+     "hi": 47.283685270559225,
+     "reading": "better"
+    },
+    "level_99": {
+     "point": 23.465641822135698,
+     "lo": -0.49380125051801116,
+     "hi": 46.704636257499224,
+     "reading": "not shown"
+    },
+    "blocks_8_level_99": {
+     "point": 23.465641822135698,
+     "lo": -2.6242238919647054,
+     "hi": 55.23384027204917,
+     "reading": "not shown"
+    }
+   }
+  },
+  "Karachi": {
+   "group": "nine",
+   "retrains": 3,
+   "promotions": 2,
+   "published": {
+    "point": 22.1331,
+    "lo": 8.1242,
+    "hi": 34.1742,
+    "reading": "better"
+   },
+   "weeks": 38,
+   "acted_weeks": 37,
+   "premium": {
+    "point": 22.305908288257115,
+    "lo": 6.712533759912942,
+    "hi": 34.60532846526662,
+    "n": 37,
+    "reading": "better"
+   },
+   "rmse": {
+    "served": 13.47818849575493,
+    "frozen": 18.719521507523208,
+    "refit": 13.345833038478478,
+    "recalibrated": 14.013235927650276,
+    "profile": 12.570729887353147
+   },
+   "loop_vs_frozen": {
+    "median_week": {
+     "point": 22.305908288257115,
+     "lo": 6.712533759912942,
+     "hi": 34.60532846526662,
+     "n": 37,
+     "reading": "better"
+    },
+    "all_hours": {
+     "point": 28.33565679143817,
+     "lo": 21.009395096773158,
+     "hi": 33.396262575266974,
+     "n": 37,
+     "reading": "better"
+    }
+   },
+   "refit_vs_loop": {
+    "median_week": {
+     "point": 1.941054705972134,
+     "lo": -17.34476997362202,
+     "hi": 9.83607420285515,
+     "n": 37,
+     "reading": "not shown"
+    },
+    "all_hours": {
+     "point": 1.033147904282694,
+     "lo": -8.449505753203761,
+     "hi": 8.474651356985959,
+     "n": 37,
+     "reading": "not shown"
+    }
+   },
+   "refit_vs_frozen": {
+    "median_week": {
+     "point": 8.937318432679364,
+     "lo": -1.1179356538338459,
+     "hi": 35.472136620332066,
+     "n": 37,
+     "reading": "not shown"
+    },
+    "all_hours": {
+     "point": 29.076055451415385,
+     "lo": 16.51993698290432,
+     "hi": 37.59431470948854,
+     "n": 37,
+     "reading": "better"
+    }
+   },
+   "recalibrated_vs_frozen": {
+    "median_week": {
+     "point": 16.030737243216763,
+     "lo": 4.275315608193441,
+     "hi": 35.64122793532918,
+     "n": 37,
+     "reading": "better"
+    },
+    "all_hours": {
+     "point": 25.485187090525095,
+     "lo": 12.554123577275488,
+     "hi": 35.234405657550646,
+     "n": 37,
+     "reading": "better"
+    }
+   },
+   "refit_vs_recalibrated": {
+    "median_week": {
+     "point": 2.633843239845013,
+     "lo": -5.634128016502404,
+     "hi": 6.4096772106416955,
+     "n": 37,
+     "reading": "not shown"
+    },
+    "all_hours": {
+     "point": 4.818999364935239,
+     "lo": -4.081237271900656,
+     "hi": 9.98711554721446,
+     "n": 37,
+     "reading": "not shown"
+    }
+   },
+   "loop_vs_profile": {
+    "median_week": {
+     "point": -10.225522916228869,
+     "lo": -19.960176018923946,
+     "hi": 10.480185723350655,
+     "n": 37,
+     "reading": "not shown"
+    },
+    "all_hours": {
+     "point": -7.289412809293738,
+     "lo": -17.303112264449364,
+     "hi": 3.17245497703576,
+     "n": 37,
+     "reading": "not shown"
+    }
+   },
+   "refit_vs_profile": {
+    "median_week": {
+     "point": -6.999378730647399,
+     "lo": -10.435063334615101,
+     "hi": -2.654190067768303,
+     "n": 37,
+     "reading": "worse"
+    },
+    "all_hours": {
+     "point": -6.180954489337309,
+     "lo": -12.891850630678594,
+     "hi": -1.0404805700749733,
+     "n": 37,
+     "reading": "worse"
+    }
+   },
+   "baseline_fixed": {
+    "readings": {
+     "point": 22.305908288257115,
+     "lo": 6.712533759912942,
+     "hi": 34.60532846526662,
+     "n": 37,
+     "reading": "better"
+    },
+    "retrains": 3,
+    "promotions": 2,
+    "weeks_changed": 0
+   },
+   "seconds": {
+    "per_fit": 0.25,
+    "loop": 1.0,
+    "calendar": 9.75
+   },
+   "false_alarms": {
+    "weeks": 37,
+    "lag1": 0.5104409541607019,
+    "rates": {
+     "published": 0.162,
+     "blocks_8": 0.191,
+     "level_99": 0.067,
+     "blocks_8_level_99": 0.097
+    }
+   },
+   "intervals": {
+    "published": {
+     "point": 22.305908288257115,
+     "lo": 6.712533759912942,
+     "hi": 34.60532846526662,
+     "reading": "better"
+    },
+    "blocks_8": {
+     "point": 22.305908288257115,
+     "lo": -1.0598599671874709,
+     "hi": 34.60532846526662,
+     "reading": "not shown"
+    },
+    "level_99": {
+     "point": 22.305908288257115,
+     "lo": -3.766836522495498,
+     "hi": 35.32517227509001,
+     "reading": "not shown"
+    },
+    "blocks_8_level_99": {
+     "point": 22.305908288257115,
+     "lo": -7.109849459389794,
+     "hi": 35.32517227509001,
+     "reading": "not shown"
+    }
+   }
+  },
+  "Buenos Aires": {
+   "group": "nine",
+   "retrains": 7,
+   "promotions": 4,
+   "published": {
+    "point": -1.6007,
+    "lo": -10.8489,
+    "hi": 1.5453,
+    "reading": "not shown"
+   },
+   "weeks": 35,
+   "acted_weeks": 34,
+   "premium": {
+    "point": -4.141919939439398,
+    "lo": -10.75182037366229,
+    "hi": 0.37900979487975883,
+    "n": 34,
+    "reading": "not shown"
+   },
+   "rmse": {
+    "served": 7.059535869170965,
+    "frozen": 7.096422029911275,
+    "refit": 6.894825491035849,
+    "recalibrated": 6.863697746505101,
+    "profile": 6.998816263830633
+   },
+   "loop_vs_frozen": {
+    "median_week": {
+     "point": -4.141919939439398,
+     "lo": -10.75182037366229,
+     "hi": 0.37900979487975883,
+     "n": 34,
+     "reading": "not shown"
+    },
+    "all_hours": {
+     "point": 0.5282262724716436,
+     "lo": -4.757035986558752,
+     "hi": 3.60564050060387,
+     "n": 34,
+     "reading": "not shown"
+    }
+   },
+   "refit_vs_loop": {
+    "median_week": {
+     "point": 3.671877371264276,
+     "lo": 0.5114668218197838,
+     "hi": 9.075617872587804,
+     "n": 34,
+     "reading": "better"
+    },
+    "all_hours": {
+     "point": 2.291689451877621,
+     "lo": 0.605778853171087,
+     "hi": 4.801517486628916,
+     "n": 34,
+     "reading": "better"
+    }
+   },
+   "refit_vs_frozen": {
+    "median_week": {
+     "point": 0.5300314227372205,
+     "lo": -1.410671917488739,
+     "hi": 2.1076334494991356,
+     "n": 34,
+     "reading": "not shown"
+    },
+    "all_hours": {
+     "point": 2.8078104185809916,
+     "lo": -0.8633504211409898,
+     "hi": 5.2408098269712236,
+     "n": 34,
+     "reading": "not shown"
+    }
+   },
+   "recalibrated_vs_frozen": {
+    "median_week": {
+     "point": 0.5328044811142907,
+     "lo": -2.3048694593189145,
+     "hi": 2.107508003228209,
+     "n": 34,
+     "reading": "not shown"
+    },
+    "all_hours": {
+     "point": 3.136827533687714,
+     "lo": -1.1690187243242993,
+     "hi": 5.2457272177357295,
+     "n": 34,
+     "reading": "not shown"
+    }
+   },
+   "refit_vs_recalibrated": {
+    "median_week": {
+     "point": 0.8924155563951652,
+     "lo": -1.6319765599904557,
+     "hi": 4.244724376436193,
+     "n": 34,
+     "reading": "not shown"
+    },
+    "all_hours": {
+     "point": -0.33967204121994055,
+     "lo": -1.6003385290327,
+     "hi": 1.6448590403502994,
+     "n": 34,
+     "reading": "not shown"
+    }
+   },
+   "loop_vs_profile": {
+    "median_week": {
+     "point": -2.7764382786043873,
+     "lo": -13.65192613798194,
+     "hi": 1.012503024080269,
+     "n": 34,
+     "reading": "not shown"
+    },
+    "all_hours": {
+     "point": -1.1724647020333823,
+     "lo": -5.192713909393392,
+     "hi": 2.857742753580878,
+     "n": 34,
+     "reading": "not shown"
+    }
+   },
+   "refit_vs_profile": {
+    "median_week": {
+     "point": -0.17817680434619731,
+     "lo": -2.571139685680346,
+     "hi": 2.796367476806405,
+     "n": 34,
+     "reading": "not shown"
+    },
+    "all_hours": {
+     "point": 1.1460939997477326,
+     "lo": -1.08280090788684,
+     "hi": 4.252812699555597,
+     "n": 34,
+     "reading": "not shown"
+    }
+   },
+   "baseline_fixed": {
+    "readings": {
+     "point": -4.141919939439398,
+     "lo": -10.75182037366229,
+     "hi": 0.37900979487975883,
+     "n": 34,
+     "reading": "not shown"
+    },
+    "retrains": 7,
+    "promotions": 4,
+    "weeks_changed": 0
+   },
+   "seconds": {
+    "per_fit": 0.244140625,
+    "loop": 1.953125,
+    "calendar": 8.7890625
+   },
+   "false_alarms": {
+    "weeks": 34,
+    "lag1": 0.20763076494314237,
+    "rates": {
+     "published": 0.09,
+     "blocks_8": 0.158,
+     "level_99": 0.033,
+     "blocks_8_level_99": 0.078
+    }
+   },
+   "intervals": {
+    "published": {
+     "point": -4.141919939439398,
+     "lo": -10.75182037366229,
+     "hi": 0.37900979487975883,
+     "reading": "not shown"
+    },
+    "blocks_8": {
+     "point": -4.141919939439398,
+     "lo": -11.714135783563151,
+     "hi": -0.9518920860805968,
+     "reading": "worse"
+    },
+    "level_99": {
+     "point": -4.141919939439398,
+     "lo": -11.518603574922736,
+     "hi": 2.792984760322459,
+     "reading": "not shown"
+    },
+    "blocks_8_level_99": {
+     "point": -4.141919939439398,
+     "lo": -12.766227831721455,
+     "hi": 0.370705856503839,
+     "reading": "not shown"
+    }
+   }
+  },
+  "Istanbul": {
+   "group": "nine",
+   "retrains": 15,
+   "promotions": 9,
+   "published": {
+    "point": 21.3739,
+    "lo": -7.918,
+    "hi": 26.6479,
+    "reading": "not shown"
+   },
+   "weeks": 44,
+   "acted_weeks": 39,
+   "premium": {
+    "point": 13.944848770306372,
+    "lo": -10.908786359583411,
+    "hi": 26.80531587249132,
+    "n": 39,
+    "reading": "not shown"
+   },
+   "rmse": {
+    "served": 22.390204113607954,
+    "frozen": 27.83604554530271,
+    "refit": 21.546552784724362,
+    "recalibrated": 24.16844063050992,
+    "profile": 19.479469023627423
+   },
+   "loop_vs_frozen": {
+    "median_week": {
+     "point": 4.136212546808126,
+     "lo": -10.88279454059846,
+     "hi": 24.48782152373231,
+     "n": 43,
+     "reading": "not shown"
+    },
+    "all_hours": {
+     "point": 19.57366532579192,
+     "lo": 11.38504428956261,
+     "hi": 24.610471109026133,
+     "n": 43,
+     "reading": "better"
+    }
+   },
+   "refit_vs_loop": {
+    "median_week": {
+     "point": 3.0639376601127255,
+     "lo": 1.0464402656028327,
+     "hi": 6.31571448430136,
+     "n": 43,
+     "reading": "better"
+    },
+    "all_hours": {
+     "point": 3.767373064765933,
+     "lo": 2.328398681979949,
+     "hi": 5.906952565105537,
+     "n": 43,
+     "reading": "better"
+    }
+   },
+   "refit_vs_frozen": {
+    "median_week": {
+     "point": 13.944848770306372,
+     "lo": -9.119096962311213,
+     "hi": 30.213897755700682,
+     "n": 43,
+     "reading": "not shown"
+    },
+    "all_hours": {
+     "point": 22.603625395286542,
+     "lo": 15.688417870869092,
+     "hi": 27.25536222541611,
+     "n": 43,
+     "reading": "better"
+    }
+   },
+   "recalibrated_vs_frozen": {
+    "median_week": {
+     "point": 8.04992744296803,
+     "lo": -8.869496254115905,
+     "hi": 16.523909568593055,
+     "n": 43,
+     "reading": "not shown"
+    },
+    "all_hours": {
+     "point": 13.179652784685192,
+     "lo": 6.1301358733584035,
+     "hi": 19.47273681497093,
+     "n": 43,
+     "reading": "better"
+    }
+   },
+   "refit_vs_recalibrated": {
+    "median_week": {
+     "point": 9.46811084400353,
+     "lo": 4.991399531326812,
+     "hi": 14.475430398177236,
+     "n": 43,
+     "reading": "better"
+    },
+    "all_hours": {
+     "point": 10.854566830088642,
+     "lo": 5.54551642107456,
+     "hi": 14.920635490543939,
+     "n": 43,
+     "reading": "better"
+    }
+   },
+   "loop_vs_profile": {
+    "median_week": {
+     "point": -22.074838723470023,
+     "lo": -29.391044544650956,
+     "hi": -10.30951330044989,
+     "n": 43,
+     "reading": "worse"
+    },
+    "all_hours": {
+     "point": -14.973079994103845,
+     "lo": -22.88650233915736,
+     "hi": -9.056228318996467,
+     "n": 43,
+     "reading": "worse"
+    }
+   },
+   "refit_vs_profile": {
+    "median_week": {
+     "point": -14.14609259698556,
+     "lo": -21.59674235751554,
+     "hi": -3.3426793913710284,
+     "n": 43,
+     "reading": "worse"
+    },
+    "all_hours": {
+     "point": -10.641615146674187,
+     "lo": -16.750226873290543,
+     "hi": -5.329640637346594,
+     "n": 43,
+     "reading": "worse"
+    }
+   },
+   "baseline_fixed": {
+    "readings": {
+     "point": 13.944848770306372,
+     "lo": -10.908786359583411,
+     "hi": 26.80531587249132,
+     "n": 39,
+     "reading": "not shown"
+    },
+    "retrains": 14,
+    "promotions": 9,
+    "weeks_changed": 0
+   },
+   "seconds": {
+    "per_fit": 0.2421875,
+    "loop": 3.875,
+    "calendar": 10.8984375
+   },
+   "false_alarms": {
+    "weeks": 39,
+    "lag1": 0.4783761031071216,
+    "rates": {
+     "published": 0.138,
+     "blocks_8": 0.167,
+     "level_99": 0.056,
+     "blocks_8_level_99": 0.104
+    }
+   },
+   "intervals": {
+    "published": {
+     "point": 13.944848770306372,
+     "lo": -10.908786359583411,
+     "hi": 26.80531587249132,
+     "reading": "not shown"
+    },
+    "blocks_8": {
+     "point": 13.944848770306372,
+     "lo": -20.471894982990758,
+     "hi": 26.80531587249132,
+     "reading": "not shown"
+    },
+    "level_99": {
+     "point": 13.944848770306372,
+     "lo": -21.27650758923869,
+     "hi": 27.780373394317348,
+     "reading": "not shown"
+    },
+    "blocks_8_level_99": {
+     "point": 13.944848770306372,
+     "lo": -24.203788774927617,
+     "hi": 27.49305150933893,
+     "reading": "not shown"
+    }
+   }
+  }
+ },
+ "counts": {
+  "published": {
+   "better": 7,
+   "worse": 0
+  },
+  "premium": {
+   "better": 7,
+   "worse": 0
+  },
+  "reading_changed": 0,
+  "smaller": 12,
+  "baseline_fixed_changed_reading": 0,
+  "loop_vs_frozen_median_week": {
+   "better": 6,
+   "worse": 0
+  },
+  "loop_vs_frozen_all_hours": {
+   "better": 7,
+   "worse": 0
+  },
+  "refit_vs_loop_median_week": {
+   "better": 2,
+   "worse": 0
+  },
+  "refit_vs_loop_all_hours": {
+   "better": 4,
+   "worse": 0
+  },
+  "refit_vs_frozen_median_week": {
+   "better": 5,
+   "worse": 0
+  },
+  "refit_vs_frozen_all_hours": {
+   "better": 7,
+   "worse": 0
+  },
+  "recalibrated_vs_frozen_median_week": {
+   "better": 6,
+   "worse": 0
+  },
+  "recalibrated_vs_frozen_all_hours": {
+   "better": 8,
+   "worse": 0
+  },
+  "refit_vs_recalibrated_median_week": {
+   "better": 7,
+   "worse": 0
+  },
+  "refit_vs_recalibrated_all_hours": {
+   "better": 5,
+   "worse": 0
+  },
+  "loop_vs_profile_median_week": {
+   "better": 1,
+   "worse": 9
+  },
+  "loop_vs_profile_all_hours": {
+   "better": 1,
+   "worse": 6
+  },
+  "refit_vs_profile_median_week": {
+   "better": 2,
+   "worse": 10
+  },
+  "refit_vs_profile_all_hours": {
+   "better": 1,
+   "worse": 6
+  }
+ },
+ "exam": {
+  "six": {
+   "short": {
+    "n": 28,
+    "harmful": 5,
+    "exam_margin": {
+     "point": 12.657438646677013,
+     "lo": 10.227772984908919,
+     "hi": 15.496068324216822
+    },
+    "delivered_margin": {
+     "point": 6.793029676159508,
+     "lo": 2.0548951945789087,
+     "hi": 11.224875230229294
+    }
+   },
+   "long": {
+    "n": 2,
+    "harmful": 2,
+    "exam_margin": {
+     "point": 15.062418217116019,
+     "lo": null,
+     "hi": null
+    },
+    "delivered_margin": {
+     "point": -11.325647993981702,
+     "lo": null,
+     "hi": null
+    }
+   }
+  },
+  "all": {
+   "short": {
+    "n": 61,
+    "harmful": 13,
+    "exam_margin": {
+     "point": 12.688816212984566,
+     "lo": 10.630948598768699,
+     "hi": 15.012292269626423
+    },
+    "delivered_margin": {
+     "point": 6.772703129995902,
+     "lo": 4.118537948603815,
+     "hi": 9.464285932041355
+    }
+   },
+   "long": {
+    "n": 7,
+    "harmful": 6,
+    "exam_margin": {
+     "point": 11.782744790975086,
+     "lo": 9.191359035069642,
+     "hi": 14.079252434259896
+    },
+    "delivered_margin": {
+     "point": -8.188498927704247,
+     "lo": -13.99398343218797,
+     "hi": -3.025796848947333
+    }
+   }
+  }
+ },
+ "seconds": {
+  "loop": 41.875,
+  "calendar": 141.457757932172
+ },
+ "seconds_per_fit": 0.25374698941105195,
+ "fits": {
+  "loop": 165,
+  "calendar": 558
+ },
+ "false_alarms": {
+  "published": {
+   "median_pct": 14.6,
+   "min_pct": 7.8,
+   "max_pct": 33.2,
+   "pays": 7,
+   "harms": 0
+  },
+  "blocks_8": {
+   "median_pct": 19.1,
+   "min_pct": 12.4,
+   "max_pct": 54.7,
+   "pays": 6,
+   "harms": 1
+  },
+  "level_99": {
+   "median_pct": 6.800000000000001,
+   "min_pct": 2.8000000000000003,
+   "max_pct": 23.599999999999998,
+   "pays": 5,
+   "harms": 0
+  },
+  "blocks_8_level_99": {
+   "median_pct": 11.1,
+   "min_pct": 5.5,
+   "max_pct": 47.599999999999994,
+   "pays": 5,
+   "harms": 0
+  }
+ },
+ "lower_rmse_than_loop": {
+  "frozen": 3,
+  "refit": 13,
+  "recalibrated": 3,
+  "profile": 13
+ }
+}

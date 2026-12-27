@@ -85,6 +85,12 @@ figure. The last row is the loop itself being changed.
   data cached here, points the same way: across eleven cities, most of the advantage of weekly refits
   was gone once the first model's own season came back. It covers one returning season of ten weeks.
   The pages now say the gain is measured against a first model that never saw the season.
+- **A correction was proposed; no published figure changed** (2026-12-27,
+  [the proposal](proposals/2026-12-27-correction.md)). The season check now runs here
+  (`scripts/season_check.py`) and agrees. The premium was found to credit a new model with its own exam
+  week; on the weeks really served Delhi reads +22.1% [+8.5, +36.3] and Santiago +13.5% [+7.5, +40.8].
+  The daily profile was found to beat the loop in 13 of fifteen cities, the training the loop saves to
+  be 100 processor-seconds, and the 95% intervals to clear zero about 15% of the time with no effect.
 
 ## The half that should have been withdrawn
 

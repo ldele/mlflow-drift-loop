@@ -733,3 +733,68 @@ def test_every_experiment_can_still_replay_the_loop_as_first_shipped(script):
     source = (Path(__file__).resolve().parents[1] / "scripts" / script).read_text(encoding="utf-8")
     assert "LOOP_BASE.update(FIRST_SHIPPED)" in source, f"{script} cannot replay the first loop"
     assert '"first_shipped"' in source, f"{script} would overwrite the current outputs"
+
+
+# --------------------------------------------------------------------------- #
+# The corrections of 2026-12-27                                                #
+# --------------------------------------------------------------------------- #
+
+
+def test_one_missing_label_does_not_silence_the_alarm():
+    """A NaN error is never above a threshold, so the alarm would go quiet, not loud."""
+    from driftloop.model import error_metrics, rmse
+
+    df = SyntheticSource().get_data(pd.Timestamp("2025-04-01"), pd.Timestamp("2025-07-01"))
+    trained = train(df)
+    holed = df.copy()
+    holed.loc[holed.index[5], TARGET] = float("nan")
+    whole = df.drop(index=df.index[5])
+
+    assert rmse(trained.pipeline, holed) == pytest.approx(rmse(trained.pipeline, whole))
+    assert error_metrics(trained.pipeline, holed) == error_metrics(trained.pipeline, whole)
+
+
+def test_the_registry_keeps_a_model_and_its_baseline_exactly(isolated_mlflow):
+    """The alarm divides by the baseline, so the tag has to be the number, not a rounding."""
+    from mlflow.tracking import MlflowClient
+
+    from driftloop.model import effective_coefficients
+    from driftloop.tracking import load_champion
+
+    src = SyntheticSource()
+    window = src.get_data(pd.Timestamp("2025-04-01"), pd.Timestamp("2025-07-01"))
+    trained = train(window)
+    bootstrap_champion(src, pd.Timestamp("2025-04-01"), pd.Timestamp("2025-07-01"), isolated_mlflow)
+
+    champion = load_champion(isolated_mlflow.registered_model_name)
+    assert champion.baseline_rmse == trained.baseline_rmse
+    tags = MlflowClient().get_model_version(isolated_mlflow.registered_model_name, "1").tags
+    for name, value in effective_coefficients(trained.pipeline).items():
+        assert float(tags[f"coef_{name}"]) == value
+
+
+def test_tuning_the_baseline_apart_moves_the_bar_and_not_the_model(isolated_mlflow):
+    from dataclasses import replace
+
+    from driftloop.benchmark import LOOP_ALPHA_GRID, tune_alpha
+    from driftloop.loop import fit_for
+    from driftloop.model import VAL_FRACTION, build_pipeline, rmse
+
+    df = SyntheticSource().get_data(pd.Timestamp("2025-04-01"), pd.Timestamp("2025-07-01"))
+    cfg = replace(isolated_mlflow, tune_alpha=True)
+    shipped, apart = fit_for(df, cfg), fit_for(df, replace(cfg, baseline_tunes_apart=True))
+
+    split = int(len(df) * (1 - VAL_FRACTION))
+    head, tail = df.iloc[:split], df.iloc[split:]
+    alpha = tune_alpha(head, grid=LOOP_ALPHA_GRID).best
+    honest = build_pipeline(alpha).fit(head[FEATURES], head[TARGET])
+
+    assert apart.baseline_rmse == pytest.approx(rmse(honest, tail))
+    assert apart.alpha == shipped.alpha
+    assert (apart.pipeline.predict(df[FEATURES]) == shipped.pipeline.predict(df[FEATURES])).all()
+
+
+def test_the_baseline_fix_is_off_until_the_owner_adopts_it():
+    from driftloop.config import PROFILES
+
+    assert not any(p.loop.baseline_tunes_apart for p in PROFILES.values())

@@ -87,6 +87,16 @@ outputs/split/*
 !outputs/split/scores.json
 !outputs/split/described.json
 
+# What the corrections of 2026-12-27 change (scripts/correction.py) and whether the test
+# bed drifts or only changes season (scripts/season_check.py). Committed because the docs
+# quote them.
+!outputs/correction/
+outputs/correction/*
+!outputs/correction/weeks.csv
+!outputs/correction/promotions.csv
+!outputs/correction/summary.json
+!outputs/correction/season.json
+
 # Static site: the shell (index.html, app.js) is committed; the data files
 # (data.json, one raw-data CSV per city) are generated at build time and
 # published. The glob covers cities added later without another edit here.

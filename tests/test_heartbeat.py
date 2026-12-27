@@ -225,3 +225,15 @@ def test_the_dead_mans_switch_pings_only_after_a_recorded_fresh_cycle():
     assert steps[ping]["env"]["HEARTBEAT_PING_URL"] == "${{ secrets.HEARTBEAT_PING_URL }}"
     assert 'if [ -z "$HEARTBEAT_PING_URL" ]' in steps[ping]["run"]
     assert steps[-1]["if"] == "failure()", "the issue step stays last, after the ping"
+
+
+def test_a_cycle_that_crashed_is_not_a_sign_of_life(store):
+    """It carries the cycle tag, because the loop tags a run before it fills it in."""
+    mlflow.create_experiment(store)
+    good = _log(store, "monitor")
+    experiment = mlflow.get_experiment_by_name(store).experiment_id
+    with pytest.raises(RuntimeError):
+        with mlflow.start_run(experiment_id=experiment):
+            mlflow.set_tags({"cycle_type": "monitor"})
+            raise RuntimeError("the cycle died here")
+    assert last_logged(store) == good

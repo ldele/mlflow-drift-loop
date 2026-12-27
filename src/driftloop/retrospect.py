@@ -17,9 +17,10 @@ never served:
 
 None of this needs refitting. ``log_and_register`` writes every version's
 coefficients as tags in original feature units, so a version is reconstructable
-from the registry alone as ``intercept + sum(coef_i * x_i)``. That is exact to
-the six decimals the tags are written with, which ``tests/test_retrospect.py``
-asserts against the loop's own logged RMSE.
+from the registry alone as ``intercept + sum(coef_i * x_i)``. Tags written before
+2026-12-27 carry six decimals and rebuild a model to that precision; tags written
+since carry every digit. ``tests/test_retrospect.py`` asserts the rebuilt model
+against the loop's own logged RMSE.
 
 ## The skill baseline
 

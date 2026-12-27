@@ -1,0 +1,168 @@
+{
+ "reading": {
+  "cities": 11,
+  "needed": 8,
+  "premise": 10,
+  "season": 9,
+  "change": 2,
+  "call": "season",
+  "median_away": 16.070083243609346,
+  "median_returned": -8.478690740433503
+ },
+ "cities": {
+  "Delhi": {
+   "away": {
+    "weeks": 17,
+    "last_year": 78.55188765553777,
+    "refit": 55.33362262274783,
+    "refit_lower_pct": 29.557870250815157
+   },
+   "returned": {
+    "weeks": 10,
+    "last_year": 55.08036708935294,
+    "refit": 54.3712549438168,
+    "refit_lower_pct": 1.2874136157912663
+   }
+  },
+  "Krak\u00f3w": {
+   "away": {
+    "weeks": 17,
+    "last_year": 51.637775094775385,
+    "refit": 36.74875157495538,
+    "refit_lower_pct": 28.83358838077912
+   },
+   "returned": {
+    "weeks": 10,
+    "last_year": 4.726016169362886,
+    "refit": 16.175477455243165,
+    "refit_lower_pct": -242.2645390022815
+   }
+  },
+  "Tokyo": {
+   "away": {
+    "weeks": 17,
+    "last_year": 25.935521382319248,
+    "refit": 24.215469170251193,
+    "refit_lower_pct": 6.632032519078823
+   },
+   "returned": {
+    "weeks": 10,
+    "last_year": 10.857385364698622,
+    "refit": 12.714696605114721,
+    "refit_lower_pct": -17.106431963397984
+   }
+  },
+  "Shanghai": {
+   "away": {
+    "weeks": 17,
+    "last_year": 65.93122179183601,
+    "refit": 61.849170450369996,
+    "refit_lower_pct": 6.191378273489656
+   },
+   "returned": {
+    "weeks": 10,
+    "last_year": 19.0719857772902,
+    "refit": 19.89686715994789,
+    "refit_lower_pct": -4.325094367676763
+   }
+  },
+  "S\u00e3o Paulo": {
+   "away": {
+    "weeks": 17,
+    "last_year": 9.784976354386291,
+    "refit": 9.607174314450829,
+    "refit_lower_pct": 1.81709217780337
+   },
+   "returned": {
+    "weeks": 10,
+    "last_year": 17.59794315595007,
+    "refit": 17.71122683807456,
+    "refit_lower_pct": -0.6437325153319851
+   }
+  },
+  "Mexico City": {
+   "away": {
+    "weeks": 17,
+    "last_year": 17.516533551403377,
+    "refit": 13.743223117512093,
+    "refit_lower_pct": 21.54142212452176
+   },
+   "returned": {
+    "weeks": 10,
+    "last_year": 19.30602394599486,
+    "refit": 11.096615366647251,
+    "refit_lower_pct": 42.52252355177822
+   }
+  },
+  "Cairo": {
+   "away": {
+    "weeks": 17,
+    "last_year": 19.02176278657049,
+    "refit": 16.940843003111176,
+    "refit_lower_pct": 10.939678970912514
+   },
+   "returned": {
+    "weeks": 10,
+    "last_year": 5.891507203085868,
+    "refit": 8.653771684643772,
+    "refit_lower_pct": -46.88553177209185
+   }
+  },
+  "Dhaka": {
+   "away": {
+    "weeks": 17,
+    "last_year": 51.62440056909049,
+    "refit": 32.05247479754158,
+    "refit_lower_pct": 37.91216083052667
+   },
+   "returned": {
+    "weeks": 10,
+    "last_year": 21.57658785361884,
+    "refit": 18.614334199768788,
+    "refit_lower_pct": 13.729018109567404
+   }
+  },
+  "Karachi": {
+   "away": {
+    "weeks": 17,
+    "last_year": 21.95271935506639,
+    "refit": 14.746973093189938,
+    "refit_lower_pct": 32.82393468130162
+   },
+   "returned": {
+    "weeks": 10,
+    "last_year": 7.502871208957184,
+    "refit": 8.452107629116579,
+    "refit_lower_pct": -12.651642201003854
+   }
+  },
+  "Buenos Aires": {
+   "away": {
+    "weeks": 17,
+    "last_year": 4.705067620570865,
+    "refit": 3.9489593372770173,
+    "refit_lower_pct": 16.070083243609346
+   },
+   "returned": {
+    "weeks": 10,
+    "last_year": 9.955276455477017,
+    "refit": 10.799353558492104,
+    "refit_lower_pct": -8.478690740433503
+   }
+  },
+  "Istanbul": {
+   "away": {
+    "weeks": 17,
+    "last_year": 33.70797671603032,
+    "refit": 28.900898224573833,
+    "refit_lower_pct": 14.26095233170852
+   },
+   "returned": {
+    "weeks": 10,
+    "last_year": 9.762009223457472,
+    "refit": 14.207974212662057,
+    "refit_lower_pct": -45.543544238016295
+   }
+  }
+ }
+}

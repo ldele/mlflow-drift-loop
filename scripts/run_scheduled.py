@@ -73,7 +73,8 @@ def last_recorded_cycle(cfg) -> pd.Timestamp | None:
     """
     runs = mlflow.search_runs(
         experiment_names=[cfg.experiment_name],
-        filter_string="tags.cycle_type = 'monitor'",
+        # A cycle that failed part-way was tagged but not finished: it is still to do.
+        filter_string="tags.cycle_type = 'monitor' AND attributes.status = 'FINISHED'",
         order_by=["attributes.start_time DESC"],
         max_results=1,
     )

@@ -35,7 +35,9 @@ API serves the Copernicus Atmosphere Monitoring Service (CAMS): the European
 domain for Kraków, the global domain for the other five cities. No station
 reading enters the project. So the loop learns to predict another model's account
 of the air, and a change in how CAMS produces that account would move the target
-just as a change in the air would. Nothing here separates the two.
+just as a change in the air would. Nothing here separates the two. One such change
+falls inside the data: the global system was
+[upgraded](https://atmosphere.copernicus.eu/cams-global-system-gets-upgrade) on 2026-05-12.
 
 The inputs are the weather forecast for the target hour as it stood a week
 earlier, from Open-Meteo's archive of previous model runs. That archive holds
@@ -267,7 +269,9 @@ compared, and it does not move when a model is promoted.
 
 The profile sees recent PM2.5 and the model never does, so this is a hard bar and
 not a like-for-like one. That is intended: the profile is something that could be
-deployed in the model's place.
+deployed in the model's place. Over the fifteen replays it would have been the better
+choice in 13<!--fig:correction.count.lower_rmse.profile-->
+([the correction](proposals/2026-12-27-correction.md#3-simpler-alternatives-on-the-same-weeks)).
 
 R² is the same formula with the window's own mean as the reference. In a calm
 fortnight that mean is hard to beat, so R² goes sharply negative on a small
@@ -279,6 +283,8 @@ absolute error. It reflects the window more than the model.
   everything it averages was known when that forecast was issued.
 - A promotion's delivered margin starts at the run after the promotion. The
   monitor window at the promotion itself overlaps the challenger's training data.
+  The next one still holds the exam week. [`served.py`](../src/driftloop/served.py)
+  leaves that out too, by scoring only the days between two runs.
 - A run that promotes monitors with the outgoing champion and is then tagged with
   the winner. `retrospect` keeps both, `serving_version` for what was in service
   and `champion_version` for when a model started.
@@ -347,6 +353,13 @@ reported as infinite and the values are listed.
 No p-values are reported: an interval says how big an effect is and whether it
 could be nothing. The seed and the number of resamples are fixed, so a rerun
 gives the same interval.
+
+**They are narrower than they claim.** On made-up series with no effect, as long and as
+correlated as each city's, a 95% interval cleared zero
+14.6%<!--fig:correction.interval.published.median_pct--> of the time in the median city and
+33.2%<!--fig:correction.interval.published.max_pct--> in the worst. A 99% interval did so
+6.8%<!--fig:correction.interval.level_99.median_pct--> of the time
+([the correction](proposals/2026-12-27-correction.md#5-the-intervals-promise-more-than-they-keep)).
 
 These intervals are still small-sample intervals. A city's replay holds about 2
 to 10 independent observations, which is why

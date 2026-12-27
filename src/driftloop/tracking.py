@@ -99,7 +99,9 @@ def _version_tags(trained: TrainedModel) -> dict[str, str]:
     tags = {
         "train_start": trained.train_start.isoformat(),
         "train_end": trained.train_end.isoformat(),
-        "baseline_rmse": f"{trained.baseline_rmse:.6f}",
+        # repr, not six decimals: the retrain alarm divides by this number, and a
+        # version rebuilt from its tags should be the version that was fitted.
+        "baseline_rmse": repr(float(trained.baseline_rmse)),
         "n_rows": str(trained.n_rows),
     }
     # Which penalty this version chose, when the loop chooses one per retrain.
@@ -116,7 +118,7 @@ def _version_tags(trained: TrainedModel) -> dict[str, str]:
     # make an unscoreable version look scoreable.
     if is_linear(trained.pipeline):
         for name, value in effective_coefficients(trained.pipeline).items():
-            tags[f"coef_{name}"] = f"{value:.6f}"
+            tags[f"coef_{name}"] = repr(float(value))
     return tags
 
 

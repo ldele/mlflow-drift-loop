@@ -40,6 +40,7 @@ from driftloop.benchmark import tune_alpha as tune_ridge_alpha
 from driftloop.model import (
     DEFAULT_ALPHA,
     RIDGE,
+    VAL_FRACTION,
     TrainedModel,
     error_metrics,
     predictions_frame,
@@ -133,10 +134,14 @@ def fit_for(df: pd.DataFrame, cfg: LoopConfig) -> TrainedModel:
     already has on the day it retrains. Tuning on anything later would choose
     hyper-parameters knowing the weather they are about to be scored against.
     """
-    alpha = DEFAULT_ALPHA
+    alpha, baseline_alpha = DEFAULT_ALPHA, None
     if cfg.tune_alpha and cfg.model_kind == RIDGE:
         alpha = tune_ridge_alpha(df, grid=LOOP_ALPHA_GRID).best
-    return train(df, alpha=alpha, kind=cfg.model_kind, params=cfg.model_params)
+        if cfg.baseline_tunes_apart:
+            head = df.iloc[: int(len(df) * (1 - VAL_FRACTION))]
+            baseline_alpha = tune_ridge_alpha(head, grid=LOOP_ALPHA_GRID).best
+    return train(df, alpha=alpha, kind=cfg.model_kind, params=cfg.model_params,
+                 baseline_alpha=baseline_alpha)
 
 
 def bootstrap_champion(

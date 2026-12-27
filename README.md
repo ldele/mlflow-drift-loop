@@ -12,6 +12,8 @@ It is also a measured account of how well such a loop works, including where it
 does not. The test bed is a hard forecasting job: how dirty a city's air will be
 a week from now, from nothing but the weather forecast. Six cities are replayed
 week by week through a year, and one ran live every Monday until 2026-11-23.
+What moves here is mostly the season: each first model saw only clean weeks, and when
+its own season came round again it usually worked again (finding 1).
 
 **[See it running →](https://ldele.github.io/mlflow-drift-loop/)**
 
@@ -47,7 +49,9 @@ the same first model never retrained, week by week, with a 95% interval
    way Delhi still reads +13.4% [+8.0, +27.0]<!--fig:ablation.delhi.gbm_tuned-->, so the
    gain does not rest on the model being a straight line. It may still be the season: every
    first model is fitted on 8 to 11 clean weeks, the tree included, and never sees the dirty
-   season it then runs into. Nothing here separates that from a lasting change. On nine cities outside the
+   season it then runs into. A [check added on 2026-12-27](docs/proposals/2026-12-27-correction.md)
+   says it mostly is: a year later, when the first season returned, a weekly refit was no longer ahead of
+   last year's model in 9<!--fig:season.season--> of 11<!--fig:season.cities--> cities. On nine cities outside the
    six it paid in 3<!--fig:heldout.p1.pays-->, harmed none, and the seasonal swing measured
    the year before did not say which, against a
    [prediction written first](docs/registrations/2026-11-11-premium-on-held-out-cities.md).
@@ -59,8 +63,9 @@ the same first model never retrained, week by week, with a 95% interval
    counted over the weeks the two forecasts differ. Over every week, including those where both
    served the same model, Istanbul reads +2.0% [0.0, +4.9]<!--fig:calendar.istanbul.refit_vs_shipped.all_weeks-->
    and no city clears zero. So the gains above belong to retraining, and the alarms and the exam are not shown to add to
-   them. What the loop still saves is compute: 2 to 21 models per city where the calendar trains
-   19 to 48. Tested against a
+   them. The loop trains fewer models, 2 to 21 per city against 19 to 48, but a fit takes about
+   0.25<!--fig:correction.seconds.per_fit--> seconds, so all fifteen cities together save
+   100<!--fig:correction.seconds.saved--> seconds of processor time. Tested against a
    [prediction written first](docs/registrations/2026-11-15-calendar-retraining-baseline.md).
 
 3. **Most of a week's error is out of any retrain's reach.** Each week's error was split
@@ -103,10 +108,15 @@ the same first model never retrained, week by week, with a 95% interval
    28<!--fig:gate.short.n--> promotions that served under twenty weeks the exam promised
    +12.7%<!--fig:gate.short.exam--> and the winners delivered
    **+8.0% [+5.1, +11.0]**<!--fig:gate.short.delivered-->. The 2<!--fig:gate.long.n--> that served
-   longer both ended up worse than the model they replaced.
+   longer both ended up worse than the model they replaced. The delivered figure counts the exam week
+   itself; on the weeks each winner really served it is
+   +6.8% [+2.1, +11.2]<!--fig:correction.exam.six.short.delivered-->.
 
 The model itself is weak, and that belongs up front: an hour's pollution from a
-week-old weather forecast is hard to guess. The subject is the loop around it.
+week-old weather forecast is hard to guess. The plain daily profile, the average of the last
+30 days for that hour, had a lower error than the loop in
+13<!--fig:correction.count.lower_rmse.profile--> of fifteen cities. It sees recent pollution and
+the model, by design, does not. The subject is the loop around the model.
 
 ## Six cities
 
@@ -168,7 +178,10 @@ show in either run. The workings are in
 ## How the numbers are kept honest
 
 - **Every figure carries an interval.** A moving-block bootstrap, because weekly
-  windows overlap and are not independent ([stats.py](src/driftloop/stats.py)).
+  windows overlap and are not independent ([stats.py](src/driftloop/stats.py)). They are still too
+  narrow: on made-up data with no effect they cleared zero about
+  15%<!--fig:correction.interval.published.median_pct--> of the time in the median city, not 5%
+  ([how it was checked](docs/proposals/2026-12-27-correction.md#5-the-intervals-promise-more-than-they-keep)).
 - **Every figure on these pages is checked.** Each carries a key into
   `outputs/figures.json`, in a comment that does not render, and CI fails when a
   page disagrees with the outputs.
@@ -224,6 +237,8 @@ python scripts/rebaseline.py                # the first loop against the loop as
 python scripts/held_out_cities.py           # the second alarm on nine cities outside the six
 python scripts/held_out_premium.py          # what retraining is worth on the same nine
 python scripts/calendar_baseline.py         # the loop against retraining every week, on all fifteen
+python scripts/correction.py                # the premium on weeks really served, simpler rivals, cost, intervals
+python scripts/season_check.py              # does last year's model work again when its season returns?
 ```
 
 ## Where things are

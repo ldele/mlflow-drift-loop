@@ -110,7 +110,9 @@ def last_logged(experiment_name: str) -> pd.Timestamp | None:
     """When the newest cycle in the current tracking store was logged, in UTC.
 
     Reads whatever store ``mlflow`` currently points at and creates nothing:
-    a missing experiment is reported as no cycles, not quietly made.
+    a missing experiment is reported as no cycles, not quietly made. Only runs
+    that finished count: a cycle that tags itself and then raises leaves a
+    failed run behind, and a loop that crashes every week is not alive.
     """
     if MlflowClient().get_experiment_by_name(experiment_name) is None:
         return None
@@ -119,7 +121,7 @@ def last_logged(experiment_name: str) -> pd.Timestamp | None:
     for cycle_type in CYCLE_TYPES:
         runs = mlflow.search_runs(
             experiment_names=[experiment_name],
-            filter_string=f"tags.cycle_type = '{cycle_type}'",
+            filter_string=f"tags.cycle_type = '{cycle_type}' AND attributes.status = 'FINISHED'",
             order_by=["attributes.start_time DESC"],
             max_results=1,
         )

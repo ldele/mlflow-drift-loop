@@ -95,6 +95,12 @@ class LoopConfig:
     # off (`FIRST_SHIPPED`), so they keep describing the loop they were run on.
     # Ridge only: the tree's hyper-parameters come from `model_params`.
     tune_alpha: bool = False
+    # Whether the baseline RMSE is scored by a model whose penalty was tuned on
+    # the rows before the tail that scores it. Off, the penalty is chosen on the
+    # whole window, tail included, so the retrain alarm's denominator is slightly
+    # flattered. Off everywhere: the published figures were produced that way, and
+    # scripts/correction.py measures what switching it on changes.
+    baseline_tunes_apart: bool = False
 
     # Rolling window used to monitor the champion and to measure data drift.
     monitor_days: int = 14

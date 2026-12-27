@@ -15,11 +15,15 @@ from __future__ import annotations
 import sys
 from pathlib import Path
 
+import mlflow
 import pandas as pd
+import pytest
 
 sys.path[:0] = [str(Path(__file__).resolve().parents[1] / "scripts")]
 
-from run_scheduled import STEP_DAYS, missed_cycles  # noqa: E402
+from run_scheduled import STEP_DAYS, last_recorded_cycle, missed_cycles  # noqa: E402
+
+from driftloop.config import LoopConfig  # noqa: E402
 
 
 def test_a_loop_that_ran_last_week_has_nothing_to_catch_up():
@@ -53,3 +57,21 @@ def test_a_long_outage_is_truncated_from_the_oldest_end_forward():
 def test_a_backend_with_no_cycles_yet_catches_up_nothing():
     """A fresh deployment bootstraps and starts from there; there is no history to replay."""
     assert missed_cycles(None, pd.Timestamp("2026-09-07"), 12) == []
+
+
+def test_a_cycle_that_crashed_is_still_to_do(tmp_path):
+    """Counted as done, its week would never be examined: the outage again, one week long."""
+    mlflow.set_tracking_uri(f"sqlite:///{(tmp_path / 'sched.db').as_posix()}")
+    experiment = mlflow.create_experiment("sched")
+    try:
+        with mlflow.start_run(experiment_id=experiment):
+            mlflow.set_tags({"cycle_type": "monitor"})
+            mlflow.log_param("as_of", "2026-09-07T00:00:00")
+        with pytest.raises(RuntimeError), mlflow.start_run(experiment_id=experiment):
+            mlflow.set_tags({"cycle_type": "monitor"})
+            mlflow.log_param("as_of", "2026-09-14T00:00:00")
+            raise RuntimeError("the cycle died here")
+        found = last_recorded_cycle(LoopConfig(experiment_name="sched"))
+    finally:
+        mlflow.set_tracking_uri("")
+    assert found == pd.Timestamp("2026-09-07")

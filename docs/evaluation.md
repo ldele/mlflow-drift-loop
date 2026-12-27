@@ -695,6 +695,14 @@ the published grid is left exactly as it was.
   +5.7% [−14.8, +26.8]<!--fig:krakow.acted--> and Los Angeles −3.5% [−25.6, +3.0]<!--fig:la.acted-->.
 - **Six cities, chosen for contrast and not sampled.** Only the second alarm has been tested
   outside them. The premiums, the exam's calibration and the other four fixes have not.
+- **What it calls drift is mostly the season.** When the first season returned a year later, a weekly
+  refit was no longer ahead of last year's model in 9<!--fig:season.season--> of
+  11<!--fig:season.cities--> cities
+  ([the correction](proposals/2026-12-27-correction.md#2-the-test-bed-changes-season-more-than-it-drifts)).
+- **The premium counts a new model's exam week as service.** Scored on the weeks really served, it is
+  smaller in 12<!--fig:correction.count.smaller--> of fifteen cities, and no city changes reading.
+- **The intervals are too narrow.** On made-up data with no effect a 95% interval cleared zero
+  14.6%<!--fig:correction.interval.published.median_pct--> of the time in the median city.
 - **The design is small.** A city's replay holds about 2 to 10 independent observations, and
   no interval is corrected for the others read beside it. "Nothing measurable" means not
   detectable at this size.
@@ -720,8 +728,10 @@ the published grid is left exactly as it was.
   fifteen cities and worse in none, over the weeks the two forecasts differed
   ([above](#the-loop-against-retraining-on-a-calendar)). Counted over every week, the gain is at
   most 2.0%<!--fig:calendar.istanbul.refit_vs_shipped.all_weeks--> in any city and clears zero
-  in none. The alarms and the exam save compute, and are not shown to
-  add accuracy.
+  in none. The alarms and the exam save compute, 100<!--fig:correction.seconds.saved-->
+  processor-seconds over all fifteen cities, and are not shown to add accuracy.
+- **A plain daily profile beats it.** The mean of the last 30 days for that hour had a lower error in
+  13<!--fig:correction.count.lower_rmse.profile--> of fifteen cities.
 - **Most of its error is beyond any retrain.** A mean
   58% [51, 65]<!--fig:split.mean.unexplained--> of a week's error is explained neither by a
   better weather forecast nor by a refit through the week. Of the part a refit could fix, the

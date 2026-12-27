@@ -359,6 +359,55 @@ def _split(cities: list[dict[str, str]], scores: dict, described: dict,
         figures[f"split.p3.{group}.rho"] = block["rho"]
 
 
+# What the corrections of 2026-12-27 change (scripts/correction.py), and the season check
+# (scripts/season_check.py), keyed under ``correction.`` with the same slugs.
+CORRECTION_DIR = "correction"
+
+
+def _bounded(figures: dict[str, float], key: str, block: dict) -> None:
+    """A figure with its interval, or alone when too few observations gave it none."""
+    _put(figures, key, block["point"], block["lo"], block["hi"])
+
+
+def _correction(summary: dict, season: dict, figures: dict[str, float]) -> None:
+    for name, city in summary["cities"].items():
+        key = f"correction.{_calendar_slug(name)}"
+        _bounded(figures, f"{key}.premium", city["premium"])
+        _bounded(figures, f"{key}.premium_99", city["intervals"]["level_99"])
+        for pair in ("loop_vs_frozen", "refit_vs_loop", "loop_vs_profile"):
+            _bounded(figures, f"{key}.{pair}", city[pair]["all_hours"])
+        for arm, value in city["rmse"].items():
+            figures[f"{key}.rmse.{arm}"] = value
+        figures[f"{key}.false_alarms"] = 100 * city["false_alarms"]["rates"]["published"]
+        figures[f"{key}.weeks_changed"] = city["baseline_fixed"]["weeks_changed"]
+    for name, block in summary["counts"].items():
+        for part, value in (block.items() if isinstance(block, dict) else [(None, block)]):
+            figures[f"correction.count.{name}" + (f".{part}" if part else "")] = value
+    for name, value in summary["lower_rmse_than_loop"].items():
+        figures[f"correction.count.lower_rmse.{name}"] = value
+    for name, block in summary["false_alarms"].items():
+        for part, value in block.items():
+            figures[f"correction.interval.{name}.{part}"] = value
+    for group, spans in summary["exam"].items():
+        for span, block in spans.items():
+            key = f"correction.exam.{group}.{span}"
+            figures[f"{key}.n"], figures[f"{key}.harmful"] = block["n"], block["harmful"]
+            _bounded(figures, f"{key}.exam", block["exam_margin"])
+            _bounded(figures, f"{key}.delivered", block["delivered_margin"])
+    for arm in ("loop", "calendar"):
+        figures[f"correction.seconds.{arm}"] = summary["seconds"][arm]
+        figures[f"correction.fits.{arm}"] = summary["fits"][arm]
+    figures["correction.seconds.saved"] = summary["seconds"]["calendar"] - summary["seconds"]["loop"]
+    figures["correction.seconds.per_fit"] = summary["seconds_per_fit"]
+
+    for name, value in season["reading"].items():
+        if name != "call":
+            figures[f"season.{name}"] = value
+    for name, city in season["cities"].items():
+        for part in ("away", "returned"):
+            figures[f"season.{_calendar_slug(name)}.{part}"] = city[part]["refit_lower_pct"]
+
+
 def _loop(outputs: Path) -> dict[str, float]:
     """Every figure one loop's outputs hold, under its bare key."""
     figures: dict[str, float] = {}
@@ -401,6 +450,11 @@ def collect(outputs: Path) -> dict[str, float]:
         _rows(outputs / SPLIT_DIR / "cities.csv"),
         json.loads((outputs / SPLIT_DIR / "scores.json").read_text(encoding="utf-8")),
         json.loads((outputs / SPLIT_DIR / "described.json").read_text(encoding="utf-8")),
+        figures,
+    )
+    _correction(
+        json.loads((outputs / CORRECTION_DIR / "summary.json").read_text(encoding="utf-8")),
+        json.loads((outputs / CORRECTION_DIR / "season.json").read_text(encoding="utf-8")),
         figures,
     )
     return {

@@ -156,6 +156,19 @@ def test_the_calendar_test_is_keyed_for_all_fifteen_cities(committed):
         assert committed[f"calendar.{pair}.better"] + committed[f"calendar.{pair}.worse"] <= 15
 
 
+def test_the_correction_is_keyed_beside_what_it_corrects(committed):
+    """Each city's premium on served weeks sits beside its published one, and the counts
+    the proposal leads with come from the same file."""
+    for city in ("delhi", "santiago", "krakow", "joburg", "melbourne", "la"):
+        assert f"{city}.acted" in committed
+        assert committed[f"correction.{city}.premium.lo"] <= committed[f"correction.{city}.premium"]
+        assert f"correction.{city}.rmse.profile" in committed
+    assert committed["correction.fits.loop"] < committed["correction.fits.calendar"]
+    assert committed["season.premise"] >= committed["season.needed"], "the check was readable"
+    # Two promotions carry no interval, and none may be written for them.
+    assert "correction.exam.six.long.delivered.lo" not in committed
+
+
 def test_the_split_is_keyed_for_all_fifteen_cities(committed):
     cities = ("delhi", "santiago", "krakow", "joburg", "melbourne", "la", "tokyo", "shanghai",
               "sao_paulo", "mexico_city", "cairo", "dhaka", "karachi", "buenos_aires", "istanbul")

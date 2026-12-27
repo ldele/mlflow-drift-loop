@@ -35,6 +35,8 @@ GBM = "gbm"
 # that no sweep on this data agrees with. Named rather than repeated, so the loop
 # and the sweeps cannot drift apart on what "the default" was.
 DEFAULT_ALPHA = 1.0
+# The tail of every training window that scores the baseline.
+VAL_FRACTION = 0.2
 
 
 @dataclass
@@ -122,7 +124,18 @@ def fitted_features(model: Pipeline) -> list[str]:
     return [str(n) for n in names] if names is not None else list(FEATURES)
 
 
+def _labelled(df: pd.DataFrame) -> pd.DataFrame:
+    """The rows whose target is known.
+
+    Both sources already drop incomplete rows, so this changes no replay. Without
+    it one missing hour from a new source turns a window's error into NaN, NaN is
+    never above a threshold, and the retrain alarm goes quiet without a word.
+    """
+    return df[df[TARGET].notna()]
+
+
 def rmse(model: Pipeline, df: pd.DataFrame) -> float:
+    df = _labelled(df)
     if df.empty:
         return float("nan")
     pred = model.predict(df[fitted_features(model)])
@@ -142,7 +155,8 @@ def squared_errors(model: Pipeline, df: pd.DataFrame) -> np.ndarray:
 
 
 def error_metrics(model: Pipeline, df: pd.DataFrame) -> dict[str, float]:
-    """RMSE, MAE, R^2 and the row count for one window."""
+    """RMSE, MAE, R^2 and the row count for one window, over its labelled rows."""
+    df = _labelled(df)
     if df.empty:
         return {"rmse": float("nan"), "mae": float("nan"), "r2": float("nan"), "n": 0}
     actual = df[TARGET].to_numpy()
@@ -189,15 +203,20 @@ def effective_coefficients(pipeline: Pipeline) -> dict[str, float]:
 def train(
     df: pd.DataFrame,
     alpha: float = 1.0,
-    val_fraction: float = 0.2,
+    val_fraction: float = VAL_FRACTION,
     kind: str = RIDGE,
     params: dict | None = None,
+    baseline_alpha: float | None = None,
 ) -> TrainedModel:
     """Fit on a training window and record an honest baseline RMSE.
 
     The baseline comes from a chronological tail split (not a random split):
     the model is scored on data that comes *after* what it fit, which is the
     same shape as how it will be scored in production.
+
+    ``baseline_alpha`` is the penalty of the model that scores the tail, when it
+    differs from the one that serves. ``loop.fit_for`` passes the penalty tuned
+    on the rows before the tail, so the tail has no say in the number it gives.
     """
     if len(df) < 50:
         raise ValueError(f"not enough rows to train: {len(df)}")
@@ -205,7 +224,8 @@ def train(
     split = int(len(df) * (1 - val_fraction))
     fit_df, val_df = df.iloc[:split], df.iloc[split:]
 
-    warmup = build_pipeline(alpha, kind, params).fit(fit_df[FEATURES], fit_df[TARGET])
+    warmup_alpha = alpha if baseline_alpha is None else baseline_alpha
+    warmup = build_pipeline(warmup_alpha, kind, params).fit(fit_df[FEATURES], fit_df[TARGET])
     baseline = rmse(warmup, val_df)
 
     # Refit on the full window so the deployed model uses all available data.
