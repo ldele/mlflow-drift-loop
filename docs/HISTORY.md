@@ -25,9 +25,10 @@ never retraining. From 2026-08-04 it is the paired week-by-week figure.
 | 08-12 | `541db47` | +36.3% [+17.4, +47.6] | −3.5% [−9.7, +1.2] | — | ablation arm: a tree at library defaults |
 | 08-16 | `d22977b` | +9.7% [+8.0, +26.0] | −6.9% [−13.2, +2.8] | — | ablation arm: both model classes tuned |
 | 11-10 | this change | +22.8% [+11.8, +36.4] | −3.5% [−25.6, +3.0] | +5.7% [−14.8, +26.8] | the loop itself: penalty tuned at every fit, second retrain alarm on |
+| 12-27 | this change | +22.1% [+7.7, +37.8] | −6.7% [−36.3, +3.2] | +5.8% [−75.9, +26.6] | the same loop scored on the weeks each model served, with a 99% interval |
 
 The rows dated 08-12 and 08-16 are arms of an ablation, not replacements for the shipped
-figure. The last row is the loop itself being changed.
+figure. The row dated 11-10 is the loop itself being changed; the last is only its scoring.
 
 ## What each correction was
 
@@ -85,10 +86,10 @@ figure. The last row is the loop itself being changed.
   data cached here, points the same way: across eleven cities, most of the advantage of weekly refits
   was gone once the first model's own season came back. It covers one returning season of ten weeks.
   The pages now say the gain is measured against a first model that never saw the season.
-- **A correction was proposed; no published figure changed** (2026-12-27,
-  [the proposal](proposals/2026-12-27-correction.md)). The season check now runs here
+- **The headline was re-scored** (2026-12-27, [the proposal](proposals/2026-12-27-correction.md), D7 and
+  D8). Registered results were left as scored. The season check now runs here
   (`scripts/season_check.py`) and agrees. The premium was found to credit a new model with its own exam
-  week; on the weeks really served Delhi reads +22.1% [+8.5, +36.3] and Santiago +13.5% [+7.5, +40.8].
+  week; on the weeks really served Delhi reads +22.1% and Santiago +13.5%, down from +17.5%.
   The daily profile was found to beat the loop in 13 of fifteen cities, the training the loop saves to
   be 100 processor-seconds, and the 95% intervals to clear zero about 15% of the time with no effect.
 

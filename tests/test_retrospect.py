@@ -279,6 +279,43 @@ def test_gate_calibration_excludes_the_promotion_window_itself(source):
     assert gate["delivered_margin"] == pytest.approx(expected)
 
 
+def test_the_headline_never_counts_a_new_model_s_exam_week(source):
+    """The first monitor window after a promotion is half exam week; the week served is not."""
+    from driftloop.retrospect import SERVED_DAYS, retraining_uncertainty, retraining_value, served_weeks
+
+    early = train(source.get_data(pd.Timestamp("2025-01-01"), pd.Timestamp("2025-03-01")))
+    late = train(source.get_data(pd.Timestamp("2025-05-01"), pd.Timestamp("2025-07-01")))
+    models = {1: _as_registered(early, 1), 2: _as_registered(late, 2)}
+    as_of = pd.date_range("2025-07-15", periods=8, freq="7D")
+    runs = pd.DataFrame(
+        {
+            "as_of": as_of,
+            "champion_version": [1, 1] + [2] * 6,
+            "tags.promotion_decision": ["none", "none", "promoted"] + ["none"] * 5,
+            "metrics.champion_rmse_holdout": [np.nan, np.nan, 10.0] + [np.nan] * 5,
+            "metrics.challenger_rmse": [np.nan, np.nan, 8.0] + [np.nan] * 5,
+        }
+    )
+    result = build(source, runs, models, 14, 0, 0.05)
+    served, frozen = served_weeks(result)
+
+    expected = []
+    for end in as_of[3:]:
+        week = source.get_data(end - pd.Timedelta(SERVED_DAYS, unit="D"), end)
+        assert week[TIMESTAMP].min() >= as_of[2], "no hour from before the promotion"
+        expected.append([
+            np.sqrt(np.mean((week[TARGET] - models[v].predict(week)) ** 2)) for v in (2, 1)
+        ])
+    assert np.allclose(np.column_stack([served, frozen]), expected)
+
+    value = retraining_value(result)
+    interval = retraining_uncertainty(result, resamples=200)["when_it_served"]
+    assert value["served_windows"] == 5
+    assert interval.point == pytest.approx(value["when_it_served"])
+    (gate,) = result.gate
+    assert gate["delivered_served"] == pytest.approx(1 - np.median(served) / np.median(frozen))
+
+
 def _rolling_means(window: pd.DataFrame, feature: str, window_days: int) -> np.ndarray:
     """The quantity the chart's line plots: a ``window_days`` mean of one feature."""
     series = window.set_index(TIMESTAMP).sort_index()[feature].astype(float)

@@ -168,14 +168,14 @@ def _story_facts(runs: pd.DataFrame, retr: pd.DataFrame, prom: pd.DataFrame,
 
     # The paired reading, which is what a story should quote when the unpaired
     # one is dragged to zero by windows in which nothing had been retrained yet.
-    if retraining and "when_it_acted" in retraining:
-        facts["retrain_acted"] = _pct(retraining["when_it_acted"])
-        facts["acted_weeks"] = str(retraining.get("acted_windows", ""))
-        facts["win_rate"] = f"{retraining.get('win_rate', 0):.0f}%"
+    if retraining and "when_it_served" in retraining:
+        facts["retrain_acted"] = _pct(retraining["when_it_served"])
+        facts["acted_weeks"] = str(retraining.get("served_windows", ""))
+        facts["win_rate"] = f"{retraining.get('served_win_rate', 0):.0f}%"
 
     # A story may quote an estimate only alongside its interval, and may call it
     # a finding only where that interval clears zero. Two of the six do not.
-    acted_ci = (intervals or {}).get("when_it_acted") or {}
+    acted_ci = (intervals or {}).get("when_it_served") or {}
     facts["retrain_acted_ci"] = _interval(acted_ci)
     facts["retrain_gain_ci"] = _interval((intervals or {}).get("across_replay"))
     if acted_ci:
@@ -467,13 +467,17 @@ def profile_data(key: str) -> dict | None:
     # model served.
     value = (retro or {}).get("retraining") or {}
     retrain_gain = round(value["across_replay"], 1) if "across_replay" in value else None
-    retrain_acted = round(value["when_it_acted"], 1) if "when_it_acted" in value else None
+    # Scored on the weeks each model served, at 99% (docs/DECISIONS.md D7 and D8). The
+    # figure on monitor windows stays in the payload for one job: the committed snapshots
+    # were scored on it, and each is held to it before its section is drawn.
+    retrain_acted = round(value["when_it_served"], 1) if "when_it_served" in value else None
+    retrain_monitored = round(value["when_it_acted"], 1) if "when_it_acted" in value else None
 
     # The interval on each. Without it the page states Melbourne's +1.2% in the
     # same colour and typeface as Delhi's +49.4%, and only one of the two is
     # distinguishable from nothing.
     intervals = (retro or {}).get("retraining_ci") or {}
-    acted_ci = intervals.get("when_it_acted") or {}
+    acted_ci = intervals.get("when_it_served") or {}
     gain_ci = intervals.get("across_replay") or {}
 
     loc = profile.location
@@ -518,8 +522,10 @@ def profile_data(key: str) -> dict | None:
             # 47 are worth about 5, and that single figure explains the width of
             # every interval on the page.
             "retrain_effective_n": acted_ci.get("n_effective"),
-            "retrain_acted_windows": value.get("acted_windows"),
-            "retrain_win_rate": round(value["win_rate"], 0) if "win_rate" in value else None,
+            "retrain_acted_windows": value.get("served_windows"),
+            "retrain_win_rate": (round(value["served_win_rate"], 0)
+                                 if "served_win_rate" in value else None),
+            "retrain_monitored": retrain_monitored,
             "latest_skill": (
                 round(retro["skill"]["champion"][-1], 3)
                 if retro and retro["skill"]["champion"] and retro["skill"]["champion"][-1] is not None
@@ -672,7 +678,7 @@ def rebaseline_check(profiles: list[dict]) -> list[dict]:
     fixed = _rebaseline_premiums("fixed")
     out = []
     for p in profiles:
-        live = (p.get("stats") or {}).get("retrain_acted")
+        live = (p.get("stats") or {}).get("retrain_monitored")
         snap = fixed.get(p["label"])
         if live is None or snap is None:
             continue
@@ -744,7 +750,7 @@ def ablation_block(profiles: list[dict]) -> dict | None:
     # its untouched arm is that loop and has to reproduce this page. Rounded to
     # one decimal because that is the precision the rest of the page publishes.
     published = {
-        p["label"]: (p.get("stats") or {}).get("retrain_acted")
+        p["label"]: (p.get("stats") or {}).get("retrain_monitored")
         for p in profiles
     }
 
@@ -823,7 +829,7 @@ def calendar_block(profiles: list[dict]) -> dict | None:
     comps = pd.read_csv(comps_path)
     scores = json.loads(scores_path.read_text(encoding="utf-8"))
 
-    published = {p["label"]: (p.get("stats") or {}).get("retrain_acted") for p in profiles}
+    published = {p["label"]: (p.get("stats") or {}).get("retrain_monitored") for p in profiles}
     stale = []
     for _, row in arms[(arms["arm"] == "shipped") & (arms["group"] == "six")].iterrows():
         live = published.get(row["city"])
@@ -899,7 +905,7 @@ def split_block(profiles: list[dict]) -> dict | None:
     scores = json.loads(scores_path.read_text(encoding="utf-8"))
     described = json.loads(described_path.read_text(encoding="utf-8"))
 
-    published = {p["label"]: (p.get("stats") or {}).get("retrain_acted") for p in profiles}
+    published = {p["label"]: (p.get("stats") or {}).get("retrain_monitored") for p in profiles}
     stale = []
     for _, row in cities[cities["group"] == "six"].iterrows():
         live = published.get(row["city"])

@@ -102,7 +102,10 @@ def city_row(key: str) -> dict | None:
         "promotions": _count_tag(runs, "tags.promotion_decision", "promoted"),
         "calibrated": len(retro.gate),
         "acted_windows": value.get("acted_windows", 0),
-        "point": {k: value.get(k) for k in ("across_replay", "when_it_acted", "win_rate")},
+        "served_windows": value.get("served_windows", 0),
+        "point": {k: value.get(k) for k in
+                  ("across_replay", "when_it_acted", "win_rate", "when_it_served",
+                   "served_win_rate")},
         "interval": {k: v.to_dict() for k, v in intervals.items()},
         "gate": retro.gate,
         "_intervals": intervals,
@@ -113,15 +116,18 @@ def city_row(key: str) -> dict | None:
 def markdown_city_table(rows: list[dict]) -> str:
     """The six-city table, with every percentage carrying its interval."""
     out = [
-        "| | weeks | retrains | shipped | across the replay | week by week | won |",
-        "|---|---|---|---|---|---|---|",
+        "| | weeks | retrains | shipped | weeks served, 99% | across the replay, 95% | "
+        "monitor windows, 95% | won |",
+        "|---|---|---|---|---|---|---|---|",
     ]
     for row in rows:
         intervals = row["_intervals"]
         across = intervals.get("across_replay")
         paired = intervals.get("when_it_acted")
+        served = intervals.get("when_it_served")
         out.append(
             f"| **{row['label']}** | {row['weeks']} | {row['retrains']} | {row['promotions']} | "
+            f"{served.format() if served else '—'} | "
             f"{across.format() if across else '—'} | "
             f"{paired.format() if paired else '—'} | "
             f"{_win_cell(row)} |"
@@ -288,6 +294,8 @@ def main() -> None:
                 "seed": stats.DEFAULT_SEED,
                 "resamples": stats.DEFAULT_RESAMPLES,
                 "alpha": stats.DEFAULT_ALPHA,
+                # The level of `when_it_served` and `delivered_served` alone.
+                "headline_alpha": stats.HEADLINE_ALPHA,
                 "cities": [
                     {k: v for k, v in row.items() if not k.startswith("_") and k != "gate"}
                     for row in rows

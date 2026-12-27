@@ -17,17 +17,20 @@ Two settings changed on 2026-11-10, and every city was replayed again under them
 What retraining is worth under that loop, week by week against the same first
 model never retrained, with what this page reported before the change beside it:
 
-| | retrains | shipped | across the replay | week by week | week by week, as first shipped |
-|---|---|---|---|---|---|
-| **Delhi** | 8<!--fig:delhi.retrains--> | 6<!--fig:delhi.promotions--> | +17.9% [+9.7, +42.5]<!--fig:delhi.replay--> | **+22.8% [+11.8, +36.4]**<!--fig:delhi.acted--> | +49.4% [+33.7, +61.8]<!--fig:first.delhi.acted--> |
-| **Santiago** | 13<!--fig:santiago.retrains--> | 7<!--fig:santiago.promotions--> | +16.9% [+0.0, +42.5]<!--fig:santiago.replay--> | **+17.5% [+8.6, +37.2]**<!--fig:santiago.acted--> | +17.3% [+9.0, +37.0]<!--fig:first.santiago.acted--> |
-| **Johannesburg** | 12<!--fig:joburg.retrains--> | 3<!--fig:joburg.promotions--> | +0.0% [−0.0, +14.2]<!--fig:joburg.replay--> | **+9.7% [+4.6, +14.0]**<!--fig:joburg.acted--> | +14.9% [+8.7, +21.4]<!--fig:first.joburg.acted--> |
-| **Melbourne** | 9<!--fig:melbourne.retrains--> | 4<!--fig:melbourne.promotions--> | +0.9% [−2.8, +9.2]<!--fig:melbourne.replay--> | **+5.6% [+2.0, +6.6]**<!--fig:melbourne.acted--> | +1.2% [−0.6, +3.0]<!--fig:first.melbourne.acted--> |
-| **Kraków** | 21<!--fig:krakow.retrains--> | 7<!--fig:krakow.promotions--> | −0.2% [−57.0, +35.0]<!--fig:krakow.replay--> | +5.7% [−14.8, +26.8]<!--fig:krakow.acted--> | +6.5% [−15.3, +27.5]<!--fig:first.krakow.acted--> |
-| **Los Angeles** | 7<!--fig:la.retrains--> | 5<!--fig:la.promotions--> | −3.0% [−27.0, +6.2]<!--fig:la.replay--> | −3.5% [−25.6, +3.0]<!--fig:la.acted--> | −13.4% [−36.9, −3.8]<!--fig:first.la.acted--> |
+| | retrains | shipped | across the replay (95%) | weeks served (99%) | until 2026-12-27 (95%) | as first shipped (95%) |
+|---|---|---|---|---|---|---|
+| **Delhi** | 8<!--fig:delhi.retrains--> | 6<!--fig:delhi.promotions--> | +17.9% [+9.7, +42.5]<!--fig:delhi.replay--> | **+22.1% [+7.7, +37.8]**<!--fig:delhi.served--> | +22.8% [+11.8, +36.4]<!--fig:delhi.acted--> | +49.4% [+33.7, +61.8]<!--fig:first.delhi.acted--> |
+| **Santiago** | 13<!--fig:santiago.retrains--> | 7<!--fig:santiago.promotions--> | +16.9% [+0.0, +42.5]<!--fig:santiago.replay--> | **+13.5% [+3.7, +40.8]**<!--fig:santiago.served--> | +17.5% [+8.6, +37.2]<!--fig:santiago.acted--> | +17.3% [+9.0, +37.0]<!--fig:first.santiago.acted--> |
+| **Johannesburg** | 12<!--fig:joburg.retrains--> | 3<!--fig:joburg.promotions--> | +0.0% [−0.0, +14.2]<!--fig:joburg.replay--> | **+8.0% [+4.0, +12.0]**<!--fig:joburg.served--> | +9.7% [+4.6, +14.0]<!--fig:joburg.acted--> | +14.9% [+8.7, +21.4]<!--fig:first.joburg.acted--> |
+| **Melbourne** | 9<!--fig:melbourne.retrains--> | 4<!--fig:melbourne.promotions--> | +0.9% [−2.8, +9.2]<!--fig:melbourne.replay--> | **+4.7% [+1.5, +7.2]**<!--fig:melbourne.served--> | +5.6% [+2.0, +6.6]<!--fig:melbourne.acted--> | +1.2% [−0.6, +3.0]<!--fig:first.melbourne.acted--> |
+| **Kraków** | 21<!--fig:krakow.retrains--> | 7<!--fig:krakow.promotions--> | −0.2% [−57.0, +35.0]<!--fig:krakow.replay--> | +5.8% [−75.9, +26.6]<!--fig:krakow.served--> | +5.7% [−14.8, +26.8]<!--fig:krakow.acted--> | +6.5% [−15.3, +27.5]<!--fig:first.krakow.acted--> |
+| **Los Angeles** | 7<!--fig:la.retrains--> | 5<!--fig:la.promotions--> | −3.0% [−27.0, +6.2]<!--fig:la.replay--> | −6.7% [−36.3, +3.2]<!--fig:la.served--> | −3.5% [−25.6, +3.0]<!--fig:la.acted--> | −13.4% [−36.9, −3.8]<!--fig:first.la.acted--> |
 
 Bold where the interval excludes zero. Four cities show a gain, Kraków and Los
-Angeles show nothing measurable, and no city shows a harm. The replay reproduces
+Angeles show nothing measurable, and no city shows a harm. **The headline is scored on the
+weeks each model served**, at 99% ([D7 and D8](DECISIONS.md)). The column beside it scores the
+same loop on 14-day windows, the first of which is half the new model's own exam week. The
+registered tests below keep those windows and their 95%. The replay reproduces
 the `fixed` arm of the [side-by-side run](#the-loop-as-it-ships-now-against-the-loop-as-it-first-shipped)
 to the decimal, which is also where the two configurations are compared in full
 and where Melbourne's move from nothing to a small gain is read with caution.
@@ -35,8 +38,10 @@ and where Melbourne's move from nothing to a small gain is read with caution.
 The promotion exam, re-scored under the same loop: across
 28<!--fig:gate.short.n--> promotions that served under twenty weeks it promised
 +12.7% [+10.2, +15.5]<!--fig:gate.short.exam--> and delivered
-+8.0% [+5.1, +11.0]<!--fig:gate.short.delivered-->, and 2<!--fig:gate.short.harmful--> of them left
-their city worse off. Under the first loop it was 25<!--fig:first.gate.short.n-->
++6.8% [+0.4, +12.4]<!--fig:gate.short.delivered_served--> on the weeks they served (99%), and
+5<!--fig:correction.exam.six.short.harmful--> of them left their city worse off. Counting the exam
+week, as this page did until 2026-12-27, it reads +8.0% [+5.1, +11.0]<!--fig:gate.short.delivered-->
+(95%) and 2<!--fig:gate.short.harmful-->. Under the first loop it was 25<!--fig:first.gate.short.n-->
 promotions and none harmful, so "no short-serving promotion ever hurt" is a
 sentence this page can no longer write. The 2<!--fig:gate.long.n--> models that served
 twenty weeks or more both ended up worse than the model they replaced.
@@ -692,17 +697,19 @@ the published grid is left exactly as it was.
 ### Of the evidence
 
 - **Two of the six cities show nothing measurable.** Kraków reads
-  +5.7% [−14.8, +26.8]<!--fig:krakow.acted--> and Los Angeles −3.5% [−25.6, +3.0]<!--fig:la.acted-->.
+  +5.8% [−75.9, +26.6]<!--fig:krakow.served--> and Los Angeles −6.7% [−36.3, +3.2]<!--fig:la.served-->.
 - **Six cities, chosen for contrast and not sampled.** Only the second alarm has been tested
   outside them. The premiums, the exam's calibration and the other four fixes have not.
 - **What it calls drift is mostly the season.** When the first season returned a year later, a weekly
   refit was no longer ahead of last year's model in 9<!--fig:season.season--> of
   11<!--fig:season.cities--> cities
   ([the correction](proposals/2026-12-27-correction.md#2-the-test-bed-changes-season-more-than-it-drifts)).
-- **The premium counts a new model's exam week as service.** Scored on the weeks really served, it is
-  smaller in 12<!--fig:correction.count.smaller--> of fifteen cities, and no city changes reading.
-- **The intervals are too narrow.** On made-up data with no effect a 95% interval cleared zero
-  14.6%<!--fig:correction.interval.published.median_pct--> of the time in the median city.
+- **The registered tests count a new model's exam week as service.** Scored on the weeks really
+  served, the premium is smaller in 12<!--fig:correction.count.smaller--> of fifteen cities.
+- **The registered tests' 95% intervals are too narrow.** On made-up data with no effect they cleared
+  zero 14.6%<!--fig:correction.interval.published.median_pct--> of the time in the median city. At 99%
+  on served weeks, 5<!--fig:correction.interval.level_99.pays--> of the fifteen cities pay where 7 did:
+  Dhaka and Karachi no longer clear zero.
 - **The design is small.** A city's replay holds about 2 to 10 independent observations, and
   no interval is corrected for the others read beside it. "Nothing measurable" means not
   detectable at this size.

@@ -90,6 +90,12 @@ def _uncertainty(data: dict, figures: dict[str, float], prefix: str = "") -> Non
         _interval(figures, f"{slug}.acted", acted)
         figures[f"{slug}.acted.n"] = acted["n"]
         figures[f"{slug}.acted.n_eff"] = acted["n_effective"]
+        # The headline since 2026-12-27, at 99%. The first loop's file predates it.
+        if "when_it_served" in city["interval"]:
+            served = city["interval"]["when_it_served"]
+            _interval(figures, f"{slug}.served", served)
+            figures[f"{slug}.served.n"] = served["n"]
+            figures[f"{slug}.served.n_eff"] = served["n_effective"]
         # Win rates carry Wilson's interval, not the bootstrap's: see
         # stats.wilson_interval for why the bootstrap fails at 100%.
         won = city["point"]["win_rate"]
@@ -108,7 +114,9 @@ def _uncertainty(data: dict, figures: dict[str, float], prefix: str = "") -> Non
         # carry it: the one claim a group of three can support.
         lo, hi = stats.wilson_interval(summary["harmful"], summary["n"])
         _put(figures, f"{prefix}gate.{length}.harmful_rate", 100 * summary["harmful"] / summary["n"], lo, hi)
-        for part in ("exam", "delivered"):
+        for part in ("exam", "delivered", "delivered_served"):
+            if part not in gate["interval"][length]:
+                continue
             block = gate["interval"][length][part]
             # An interval over three promotions is infinite, and not a figure.
             bounded = abs(block["lo"]) != float("inf")

@@ -203,6 +203,11 @@ but with so little of the relation part in a refit's reach, no rule about when t
 win much on this target. The split is published week by week on the site and the dashboard, as
 its third prediction holding allows.
 
+**Amended 2026-12-27, by the owner.** The saving was timed: over all fifteen cities the loop spends
+100<!--fig:correction.seconds.saved--> fewer processor-seconds than the weekly calendar. That is no
+reason to keep the alarms and the exam. They stay because they are the subject of the project, and the
+README names a weekly refit as the better default for anyone who only wants forecasts.
+
 **What would change it.** A target with more for a retrain to reach, where a refit on recent
 labels recovers most of the relation part. That is a different dataset, which is why the work
 continues in `mldrift-eval` rather than here.
@@ -213,3 +218,41 @@ the repository, and a daily check that files an issue when it stops, are upkeep 
 left to show. The site's schedule card now says the job was switched off instead of counting
 the silence. Switching it back on means restoring the crons and setting `SWITCHED_OFF` to
 `None`, and `tests/test_heartbeat.py` fails if only one of the two is done.
+
+---
+
+## D7. The headline is scored on the weeks each model served
+
+**Status:** decided by the owner on 2026-12-27.
+**Affects:** the README's and evaluation's six-city tables, the exam's delivered margin, the site and
+the dashboard. Nothing in the loop.
+
+**What it is.** A run scores 14 days and runs are 7 days apart, so the first window credited to a
+promoted model is half its own exam week. The headline now scores each model on the seven days between
+two runs, which it served whole.
+
+**Evidence.** Delhi reads +22.1% [+7.7, +37.8]<!--fig:delhi.served--> instead of
++22.8% [+11.8, +36.4]<!--fig:delhi.acted--> and Santiago +13.5% [+3.7, +40.8]<!--fig:santiago.served-->
+instead of +17.5% [+8.6, +37.2]<!--fig:santiago.acted--> (the first of each pair at 99%, the second at
+95%). The change of window alone moves no city between "pays" and "not shown"
+([the proposal](proposals/2026-12-27-correction.md#1-the-published-premium-credits-a-new-model-with-its-own-exam)).
+
+**What does not move.** The registered tests were scored on the 14-day windows and stay as scored. The
+site still checks its committed snapshots against that figure.
+
+---
+
+## D8. Headline intervals are 99%
+
+**Status:** decided by the owner on 2026-12-27.
+**Affects:** `stats.HEADLINE_ALPHA`, used by the figures D7 lists. `stats.DEFAULT_ALPHA` stays at 95%
+for the registered tests and for reproducing older figures.
+
+**Evidence.** On made-up series with no effect, a 95% interval cleared zero
+14.6%<!--fig:correction.interval.published.median_pct--> of the time in the median city and a 99% one
+6.8%<!--fig:correction.interval.level_99.median_pct-->. Longer blocks were tried and were worse. At 99%,
+5<!--fig:correction.interval.level_99.pays--> of fifteen cities pay where 7 did: Dhaka and Karachi drop
+out. The choice was made on the made-up series, with its effect on the cities known.
+
+**What would change it.** An interval that keeps its word on records this short. In Santiago even the
+99% one fails 23.6%<!--fig:correction.interval.level_99.max_pct--> of the time.

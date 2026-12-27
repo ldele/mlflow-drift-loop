@@ -1,8 +1,9 @@
 # Proposed correction, 2026-12-27
 
 **Status:** proposed on the branch `correction/served-weeks-and-season`. Merging it accepts the code
-fixes and the wording. Of the five choices at the end, the owner took the first on 2026-12-27; the other
-four are open.
+fixes and the wording. The owner took all five choices at the end on 2026-12-27, each as recommended, and
+the same branch carries them out ([D6 to D8](../DECISIONS.md)). What follows is the proposal as it was put:
+"published" means the figures before that.
 
 ## The problem in short
 
@@ -147,8 +148,8 @@ Every "clear of zero" on this page uses the published interval and carries the s
 
 ## Not done here
 
-- **No published figure, output, chart or registered result was replaced**, and the site was not rebuilt.
-  `site/` shows the published figures.
+- **No registered result was replaced.** The headline tables, the site and the dashboard changed only once
+  choices 3 and 4 were taken.
 - **The published report** still carries the withdrawn Los Angeles claim (see [HISTORY](../HISTORY.md)).
 - **No station data.** The target is still CAMS output. Its global system was
   [upgraded](https://atmosphere.copernicus.eu/cams-global-system-gets-upgrade) on 2026-05-12, inside the data
@@ -158,12 +159,14 @@ Every "clear of zero" on this page uses the published interval and carries the s
 
 ## Choices for the owner
 
+All five were taken as recommended on 2026-12-27.
+
 | | choice | recommended | cost now | cost later |
 |---|---|---|---|---|
-| 1 | **What the project claims.** Keep "a loop that catches drift", or say "a loop measured honestly, on a test bed that mostly changes season" | **taken by the owner, 2026-12-27:** the second, as this branch words the README | wording, done | grows with every page built on the first |
+| 1 | **What the project claims.** Keep "a loop that catches drift", or say "a loop measured honestly, on a test bed that mostly changes season" | the second; this branch words the README that way | wording, done | grows with every page built on the first |
 | 2 | **Why the alarms and exam stay** ([D6](../DECISIONS.md) says training saved) | keep them as the thing under study, and name the weekly refit as the better default | one decision entry | none |
 | 3 | **Which premium leads.** Published windows or served weeks | served weeks, at the next regeneration, old figure beside it | re-running every output and page once | the same |
 | 4 | **Which interval.** 95% as now, or 99% | 99%, in the same regeneration as 3 | Dhaka and Karachi go to "not shown" | a second regeneration if done apart |
-| 5 | **A full-year study:** is retraining needed once the model has seen every season? | yes, if the project continues: it is the question the season check leaves open | a data download and one registration, [drafted](2026-12-27-full-year-model-draft.md) | none; the test weeks keep accumulating |
+| 5 | **A full-year study:** is retraining needed once the model has seen every season? | yes, if the project continues: it is the question the season check leaves open | a data download and one registration, [written](../registrations/2026-12-27-full-year-model.md) | none; the test weeks keep accumulating |
 
 The baseline fix can go in with 3 and 4. Alone it is not worth a regeneration.

@@ -560,7 +560,8 @@ GUIDES: dict[str, Guide] = {
         data=(
             "Delhi and Los Angeles, their full replays ({span}), with both retrain alarms on in "
             "every arm. Each value compares the loop with the same first model never retrained, "
-            "over the weeks a retrained model was serving."
+            "over the monitor windows of the weeks a retrained model was serving, as "
+            "registered."
         ),
         units=(
             "Percent less RMSE than never retraining. The bars are 95% intervals, and one that "
@@ -595,8 +596,8 @@ GUIDES: dict[str, Guide] = {
         ),
         data="Each city's full replay ({span}), against its own first model never retrained.",
         units=(
-            "Percent less RMSE than never retraining. The interval is drawn on the week-by-week "
-            "bar, which is the one to read."
+            "Percent less RMSE than never retraining. The 99% interval is drawn on the "
+            "week-by-week bar, which is the one to read."
         ),
         read=(
             ("the two bars disagree",

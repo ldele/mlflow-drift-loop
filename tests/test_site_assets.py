@@ -323,3 +323,28 @@ def test_each_city_story_takes_its_verdict_from_the_interval() -> None:
         else:
             assert "raised the error" in story, story
     assert checked, "no city carries an interval, so nothing was checked"
+
+
+def test_the_site_leads_with_the_figure_the_readme_leads_with() -> None:
+    """Served weeks at 99% (D7, D8). Leading with the monitor-window figure again would
+    contradict the README while every other check here stayed green."""
+    import json
+
+    payload = SITE / "data.json"
+    if not payload.is_file():
+        pytest.skip("site/data.json not built")
+    figures = json.loads((SITE.parent / "outputs" / "figures.json").read_text(encoding="utf-8"))
+    slugs = {"Delhi": "delhi", "Santiago": "santiago", "Kraków": "krakow",
+             "Johannesburg": "joburg", "Melbourne": "melbourne", "Los Angeles": "la"}
+    profiles = json.loads(payload.read_text(encoding="utf-8"))["profiles"]
+    profiles = list(profiles.values()) if isinstance(profiles, dict) else profiles
+    seen = 0
+    for profile in profiles:
+        slug, stats = slugs.get(profile["label"]), profile["stats"]
+        if slug is None:
+            continue
+        seen += 1
+        for field, key in (("retrain_acted", "served"), ("retrain_acted_lo", "served.lo"),
+                           ("retrain_acted_hi", "served.hi"), ("retrain_monitored", "acted")):
+            assert stats[field] == pytest.approx(figures[f"{slug}.{key}"], abs=0.1), (slug, field)
+    assert seen == 6

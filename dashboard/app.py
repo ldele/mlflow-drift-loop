@@ -451,7 +451,8 @@ def interval_caption(key: str, suffix: str = "", compact: bool = False) -> str:
         # which has the room for it.
         return f"[{interval.lo:+.0f}, {interval.hi:+.0f}]"
     verdict = "" if interval.excludes_zero else " · not distinguishable from zero"
-    return f"95% CI [{interval.lo:+.1f}, {interval.hi:+.1f}]{verdict}{suffix}"
+    level = 99 if key == "when_it_served" else 95
+    return f"{level}% CI [{interval.lo:+.1f}, {interval.hi:+.1f}]{verdict}{suffix}"
 
 
 # The tile row leads with model health and freshness rather than with counts of
@@ -495,11 +496,11 @@ c4.metric(
 )
 # The number the loop exists to move. The run count it replaced is still in the
 # caption above and in the Runs tab.
-if "when_it_acted" in value:
+if "when_it_served" in value:
     c5.metric(
         "Retraining was worth",
-        f"{value['when_it_acted']:+.1f}%",
-        interval_caption("when_it_acted", compact=True),
+        f"{value['when_it_served']:+.1f}%",
+        interval_caption("when_it_served", compact=True),
         delta_color="off",
     )
 else:
@@ -844,14 +845,14 @@ with tab_model:
         if across is not None:
             st.markdown("##### So was retraining worth it?")
             paired, unpaired = st.columns(2)
-            if "when_it_acted" in value:
+            if "when_it_served" in value:
                 paired.metric(
                     "Week by week",
-                    f"{value['when_it_acted']:+.1f}%",
+                    f"{value['when_it_served']:+.1f}%",
                     interval_caption(
-                        "when_it_acted",
-                        f" · over the {value['acted_windows']} weeks a retrained model was "
-                        f"serving · won {value['win_rate']:.0f}% of them",
+                        "when_it_served",
+                        f" · over the {value['served_windows']} weeks a retrained model was "
+                        f"serving · won {value['served_win_rate']:.0f}% of them",
                     ),
                     delta_color="off",
                 )

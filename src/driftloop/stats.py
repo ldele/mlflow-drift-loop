@@ -73,6 +73,11 @@ import numpy as np
 DEFAULT_SEED = 20260811
 DEFAULT_RESAMPLES = 10_000
 DEFAULT_ALPHA = 0.05
+# The level the headlines are published at since 2026-12-27 (docs/DECISIONS.md D8). On
+# made-up series with no effect a 95% interval cleared zero about 15% of the time in the
+# median city and a 99% one about 7% (scripts/correction.py). ``DEFAULT_ALPHA`` stays,
+# because the registered studies were scored with it and are not re-scored.
+HEADLINE_ALPHA = 0.01
 
 
 @dataclass(frozen=True)

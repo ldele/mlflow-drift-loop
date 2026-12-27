@@ -327,7 +327,8 @@ absolute paths. The rebuild also shows the replay is deterministic.
 ## Putting an interval on it
 
 Every headline is a statistic over a few dozen weekly windows, and each is
-published with a 95% interval from [`stats.py`](../src/driftloop/stats.py).
+published with an interval from [`stats.py`](../src/driftloop/stats.py): 99% for the
+headlines since 2026-12-27 ([D8](DECISIONS.md)), 95% for the registered tests.
 
 **The windows are not independent.** A monitor window is 14 days wide and runs
 are 7 days apart, so neighbouring windows share half their hours, and a bad week
@@ -358,7 +359,7 @@ gives the same interval.
 correlated as each city's, a 95% interval cleared zero
 14.6%<!--fig:correction.interval.published.median_pct--> of the time in the median city and
 33.2%<!--fig:correction.interval.published.max_pct--> in the worst. A 99% interval did so
-6.8%<!--fig:correction.interval.level_99.median_pct--> of the time
+6.8%<!--fig:correction.interval.level_99.median_pct--> of the time, so read it as roughly a 95% one
 ([the correction](proposals/2026-12-27-correction.md#5-the-intervals-promise-more-than-they-keep)).
 
 These intervals are still small-sample intervals. A city's replay holds about 2

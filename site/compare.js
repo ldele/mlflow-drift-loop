@@ -259,7 +259,7 @@ function renderValue() {
 
   chartCard(jobs, "Retraining, measured two ways",
     "What retraining was worth in each city, across the whole replay and week by week over the " +
-    "weeks a retrained model was serving. Whiskers are 95% intervals on the week-by-week bar.",
+    "weeks a retrained model was serving. Whiskers are 99% intervals on the week-by-week bar.",
     [
       { label: "across the whole replay", color: pal.series[3], kind: "dot" },
       { label: "week by week, when it acted", color: pal.series[0], kind: "dot" },

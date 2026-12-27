@@ -1,0 +1,44 @@
+{
+ "cities": 14,
+ "weeks": 32,
+ "simulations": 4000,
+ "shared_measured": 0.07850442925462559,
+ "table": [
+  {
+   "shared": 0.0,
+   "true_gain_pct": 0.0,
+   "better_pct": 2.2,
+   "worse_pct": 1.975
+  },
+  {
+   "shared": 0.0,
+   "true_gain_pct": 5.0,
+   "better_pct": 33.275,
+   "worse_pct": 0.0
+  },
+  {
+   "shared": 0.0,
+   "true_gain_pct": 10.0,
+   "better_pct": 81.4,
+   "worse_pct": 0.0
+  },
+  {
+   "shared": 0.079,
+   "true_gain_pct": 0.0,
+   "better_pct": 4.725,
+   "worse_pct": 4.15
+  },
+  {
+   "shared": 0.079,
+   "true_gain_pct": 5.0,
+   "better_pct": 36.55,
+   "worse_pct": 0.075
+  },
+  {
+   "shared": 0.079,
+   "true_gain_pct": 10.0,
+   "better_pct": 79.075,
+   "worse_pct": 0.0
+  }
+ ]
+}

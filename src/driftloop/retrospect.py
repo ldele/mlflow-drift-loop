@@ -67,6 +67,10 @@ CLIMATOLOGY_DAYS = 30
 GATE_LONG_WEEKS = 20
 
 
+# The time between two runs, and so the stretch before a run that one model served whole.
+SERVED_DAYS = 7
+
+
 def _rmse(actual: np.ndarray, predicted: np.ndarray) -> float:
     mask = ~(np.isnan(actual) | np.isnan(predicted))
     if not mask.any():
@@ -306,6 +310,10 @@ class Retrospective:
     version_skill: dict[int, list[float]] = field(default_factory=dict)
     promoted_at: dict[int, pd.Timestamp] = field(default_factory=dict)
     gate: list[dict] = field(default_factory=list)
+    # version -> its RMSE on the seven days before each run. ``serving_version`` was in
+    # service for all of them, where a monitor window also holds the week before that,
+    # which on the first window after a promotion is the new model's own exam week.
+    version_week_rmse: dict[int, list[float]] = field(default_factory=dict)
 
     def skill_of(self, version: int) -> list[float]:
         return self.version_skill.get(version, [])
@@ -330,6 +338,11 @@ def retraining_value(result: Retrospective) -> dict[str, float | int]:
     Johannesburg promotes nothing until run 14 of 20, so 70% of its windows have
     the two models identical, both medians land on the same value, and the
     headline reads 0.0% while every window a retrained model served improved.
+
+    ``when_it_served`` is ``when_it_acted`` on the seven days each model really
+    served instead of the 14-day monitor window, so no model is credited with the
+    exam week it was chosen on. It leads every page since 2026-12-27 (D7);
+    ``when_it_acted`` stays because the registered studies are scored on it.
     """
     arrays = retraining_series(result)
     if not arrays:
@@ -347,7 +360,32 @@ def retraining_value(result: Retrospective) -> dict[str, float | int]:
         ratio = served_acted / frozen_acted
         out["when_it_acted"] = float((1 - np.median(ratio)) * 100)
         out["win_rate"] = float((served_acted < frozen_acted).mean() * 100)
+
+    served_week, frozen_week = served_weeks(result)
+    out["served_windows"] = int(served_week.size)
+    if served_week.size:
+        out["when_it_served"] = stats.pct_improvement_paired(served_week, frozen_week)
+        out["served_win_rate"] = stats.win_rate(served_week, frozen_week)
     return out
+
+
+def served_weeks(result: Retrospective) -> tuple[np.ndarray, np.ndarray]:
+    """The model in service and the first model, each week a retrained model served.
+
+    Weeks do not overlap, unlike monitor windows, so no hour is counted twice.
+    """
+    weekly = result.version_week_rmse
+    if not weekly:
+        return np.array([]), np.array([])
+    first = min(weekly)
+    pairs = [
+        (weekly[version][i], weekly[first][i])
+        for i, version in enumerate(result.serving_version)
+        if version != first and version in weekly
+    ]
+    pairs = [p for p in pairs if not np.isnan(p).any()]
+    served, frozen = (np.array([p[side] for p in pairs], dtype=float) for side in (0, 1))
+    return served, frozen
 
 
 def retraining_series(result: Retrospective) -> dict[str, np.ndarray]:
@@ -430,6 +468,11 @@ def retraining_uncertainty(
         paired = (arrays["served_acted"], arrays["frozen_acted"])
         out["when_it_acted"] = stats.block_bootstrap(paired, stats.pct_improvement_paired, **kwargs)
         out["win_rate"] = stats.block_bootstrap(paired, stats.win_rate, **kwargs)
+    weekly = served_weeks(result)
+    if weekly[0].size:
+        out["when_it_served"] = stats.block_bootstrap(
+            weekly, stats.pct_improvement_paired, alpha=stats.HEADLINE_ALPHA, **kwargs
+        )
     return out
 
 
@@ -465,6 +508,12 @@ def gate_uncertainty(
             "exam": stats.block_bootstrap((exam,), stats.mean_stat, **kwargs),
             "delivered": stats.block_bootstrap((delivered,), stats.mean_stat, **kwargs),
         }
+        # The same margin on the weeks the winner served, without its exam week.
+        served = np.array([g.get("delivered_served", np.nan) for g in rows], dtype=float) * 100
+        if not np.isnan(served).all():
+            out[label]["delivered_served"] = stats.block_bootstrap(
+                (served,), stats.mean_stat, alpha=stats.HEADLINE_ALPHA, **kwargs
+            )
     return out
 
 
@@ -542,11 +591,13 @@ def build(
         return result
 
     windows: list[pd.DataFrame] = []
+    weeks: list[pd.DataFrame] = []
     result.feature_means = {f: [] for f in DRIFT_FEATURES}
     for as_of in runs["as_of"]:
         start = as_of - pd.Timedelta(monitor_days, unit="D")
         window = source.get_data(start, as_of)
         windows.append(window)
+        weeks.append(window[window[TIMESTAMP] >= as_of - pd.Timedelta(SERVED_DAYS, unit="D")])
         result.as_of.append(as_of)
         actual = window[TARGET].to_numpy(dtype=float)
         climatology = climatology_prediction(source, window, start, lead_days)
@@ -567,6 +618,10 @@ def build(
                 if not climatology_rmse or np.isnan(climatology_rmse) or np.isnan(value)
                 else 1.0 - value / climatology_rmse
             )
+        result.version_week_rmse[version] = [
+            _rmse(week[TARGET].to_numpy(dtype=float), model.predict(week)) if len(week)
+            else float("nan") for week in weeks
+        ]
         result.version_rmse[version] = rmses
         result.version_skill[version] = skills
 
@@ -686,6 +741,18 @@ def _gate_calibration(
         if not new_rmse or not old_rmse:
             continue
 
+        # The weeks it really served: every run after this one that it was in service
+        # before, up to and including the run that replaced it.
+        on = []
+        for i in range(first + 1, len(result.serving_version)):
+            if result.serving_version[i] != version:
+                break
+            on.append(i)
+        new_week, old_week = (
+            float(np.nanmedian([result.version_week_rmse[v][i] for i in on])) if on else float("nan")
+            for v in (version, replaced)
+        )
+
         new_median, old_median = float(np.median(new_rmse)), float(np.median(old_rmse))
         out.append(
             {
@@ -699,6 +766,7 @@ def _gate_calibration(
                 # What it delivered: the same edge over the windows it served,
                 # against the displaced model scored on those windows too.
                 "delivered_margin": float(1.0 - new_median / old_median) if old_median else float("nan"),
+                "delivered_served": float(1.0 - new_week / old_week) if old_week else float("nan"),
                 "weeks_served": last - first + 1,
                 "required_margin": promotion_margin,
             }
