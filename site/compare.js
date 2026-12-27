@@ -113,16 +113,16 @@ function renderTiles() {
     : (acted[acted.length / 2 - 1] + acted[acted.length / 2]) / 2;
 
   const tiles = [
-    { v: CITIES.length, k: "Cities watched" },
+    { v: CITIES.length, k: "Cities replayed" },
     { v: CITIES.reduce((s, c) => s + c.stats.runs, 0), k: "Weeks of monitoring in total" },
     {
       v: `${CITIES.reduce((s, c) => s + c.stats.promotions, 0)}/${CITIES.reduce((s, c) => s + c.stats.retrains, 0)}`,
-      k: `Challengers shipped · ${CITIES.reduce((s, c) => s + c.stats.rejected, 0)} rejected by the gate`,
+      k: `Challengers promoted · ${CITIES.reduce((s, c) => s + c.stats.rejected, 0)} failed the exam`,
     },
     {
       v: `${positive.length}/${withSkill.length}`,
       color: positive.length > withSkill.length / 2 ? pal.good : pal.crit,
-      k: "Cities whose model currently beats a rule of thumb",
+      k: "Cities whose model beat a plain 30-day average in the last window replayed",
     },
     medianActed == null ? null : (() => {
       // Uncoloured on purpose. This is the median of six estimates, and two of

@@ -92,6 +92,16 @@ figure. The row dated 11-10 is the loop itself being changed; the last is only i
   week; on the weeks really served Delhi reads +22.1% and Santiago +13.5%, down from +17.5%.
   The daily profile was found to beat the loop in 13 of fifteen cities, the training the loop saves to
   be 100 processor-seconds, and the 95% intervals to clear zero about 15% of the time with no effect.
+- **The website said things the results did not** (2026-12-27); no result changed. It now opens with the
+  findings and an account of how the analysis was done. Corrected on the way: Kraków's model "is replaced
+  21 times" and Santiago's 13, where those were challengers trained and 7 were promoted in each; an exam
+  that "certifies a model for a month", which nothing measured; PM2.5 called "measured", where it is CAMS
+  output; and a table of baselines without the strongest one, the daily profile. The exam's chart moved to
+  the days each winner served, as the README had.
+- **New models get a small head start** (2026-12-27, `scripts/service_lag.py`). A model is scored from the
+  day it wins its exam, though a forecast seven days ahead for its first week was due before then. Taking
+  over a week later lowers the six gains by at most 1.6 points, in Los Angeles and Johannesburg most, and
+  no city changes reading. The figures were left as they are and the page says so.
 
 ## The half that should have been withdrawn
 

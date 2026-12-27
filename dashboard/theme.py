@@ -355,14 +355,14 @@ def gate_scatter(rows: list[dict], long_weeks: int) -> go.Figure:
     One point per promotion. The exam margin is the number the gate decided
     *on*, so it cannot also be evidence the decision was right; the delivered
     margin is the out-of-sample check, measured against the model it displaced
-    over the windows it went on to serve.
+    over the days it went on to serve, its exam week left out.
 
     Two colours rather than a gradient, because the finding is a threshold and
     not a trend: short-serving promotions land near the diagonal, long-serving
     ones fall below zero regardless of how convincingly they passed.
     """
     exam = [g["exam_margin"] * 100 for g in rows]
-    delivered = [g["delivered_margin"] * 100 for g in rows]
+    delivered = [g["delivered_served"] * 100 for g in rows]
     span = [*exam, *delivered, 0.0]
     lo, hi = min(span) - 4, max(span) + 4
 
@@ -398,7 +398,7 @@ def gate_scatter(rows: list[dict], long_weeks: int) -> go.Figure:
         fig.add_trace(
             go.Scatter(
                 x=[g["exam_margin"] * 100 for g in group],
-                y=[g["delivered_margin"] * 100 for g in group],
+                y=[g["delivered_served"] * 100 for g in group],
                 mode="markers",
                 name=name,
                 text=[f"v{g['version']} replaced v{g['replaced']} · served {g['weeks_served']}w"

@@ -21,14 +21,16 @@ import unicodedata
 from pathlib import Path
 
 import mlflow
+import numpy as np
 import pandas as pd
 from mlflow.tracking import MlflowClient
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO_ROOT / "src"))
 
-from driftloop import guides, heartbeat, retrospect, split, tracking  # noqa: E402
+from driftloop import guides, heartbeat, retrospect, split, stats, tracking  # noqa: E402
 from driftloop.config import DRIFT_FEATURES, FEATURES, PROFILES  # noqa: E402
+from driftloop.data import OpenMeteoSource  # noqa: E402
 
 OUT = REPO_ROOT / "site"
 
@@ -43,9 +45,8 @@ DECAY_WEEKS = 26
 #
 # Ordered as an argument rather than geographically: Kraków states the case,
 # Santiago answers "is this just northern winter?", and the rest walk down the
-# scale of what retraining is worth, from Delhi through Johannesburg's smaller
-# gain to Melbourne where no effect is measurable and Los Angeles where the
-# interval says the loop does harm.
+# scale of what retraining is worth, from Delhi through Johannesburg's and
+# Melbourne's smaller gains to Los Angeles, where nothing is shown.
 DISPLAY_ORDER = [
     "openmeteo",
     "openmeteo_santiago",
@@ -73,20 +74,21 @@ SCHEDULE_KEY = "scheduled"
 STORY = {
     "openmeteo": "The city this started with. Kraków sits in a valley, and winter coal heating "
     "fills it with smog that cannot escape. The model's error runs from {rmse_first} to "
-    "{rmse_peak} µg/m³ and it is replaced {retrains} times in {runs} weeks. {retrain_value}",
+    "{rmse_peak} µg/m³. The loop trains {retrains} challengers in {runs} weeks and promotes "
+    "{promotions}. {retrain_value}",
     "openmeteo_delhi": "The violent one. The monsoon cleans Delhi's air by September, then crop "
     "stubble is burned, the winter air stops moving and pollution triples. The model's error "
     "runs from {rmse_first} to {rmse_peak} µg/m³. {retrain_value}",
     "openmeteo_la": "The control. Los Angeles was picked for summer smog, but its pollution "
-    "peaks in November and moves only 1.9× against Delhi's 3×. The loop retrains "
-    "{retrains_times} in {runs} weeks. {retrain_value}",
+    "peaks in November and moves only 1.9× against Delhi's 3×. The loop trains {retrains} "
+    "challengers in {runs} weeks and promotes {promotions}. {retrain_value}",
     "openmeteo_santiago": "Kraków's twin, half a year out of step. Santiago sits in a bowl that "
     "traps winter air the same way, and its winter is June. The model's error runs from "
-    "{rmse_first} to {rmse_peak} µg/m³ and it is replaced {retrains} times in {runs} weeks. "
-    "{retrain_value}",
+    "{rmse_first} to {rmse_peak} µg/m³. The loop trains {retrains} challengers in {runs} weeks "
+    "and promotes {promotions}. {retrain_value}",
     "openmeteo_joburg": "Where the promotion exam turns most models away. Highveld winter nights "
     "trap coal and wood smoke, and the model's error climbs from {rmse_first} to {rmse_peak} "
-    "µg/m³. The loop trains {retrains} replacements in {runs} weeks and promotes {promotions}. "
+    "µg/m³. The loop trains {retrains} challengers in {runs} weeks and promotes {promotions}. "
     "{retrain_value}",
     "openmeteo_melbourne": "Clean air does not mean a stable model. Melbourne stays near the WHO "
     "guideline all year, yet winter wood smoke swings its air 3.1× and the model's error reaches "
@@ -136,13 +138,6 @@ def _story_facts(runs: pd.DataFrame, retr: pd.DataFrame, prom: pd.DataFrame,
     facts = {
         "runs": str(len(runs)),
         "retrains": _count(len(retr)),
-        # "fires {retrains} times" reads as "fires 1 times" in Los Angeles, the
-        # one city that retrains once and the control a sceptic reads hardest.
-        "retrains_times": (
-            "once" if len(retr) == 1
-            else "twice" if len(retr) == 2
-            else f"{_count(len(retr))} times"
-        ),
         "promotions": _count(len(prom)),
         "psi_peak": f"{runs['metrics.data_drift_psi'].max():.2f}",
         "rmse_first": "—" if rmse is None else f"{rmse.iloc[0]:.1f}",
@@ -195,17 +190,23 @@ def _retrain_value(facts: dict[str, str], acted_ci: dict) -> str:
     The verdict is read from the interval, never typed: "cut" only where the
     whole range is above zero, "raised" only where it is all below.
     """
-    weeks = f"Over the {facts['acted_weeks']} weeks a retrained model was serving, retraining"
+    weeks = (
+        f"In the median of the {facts['acted_weeks']} weeks a retrained model was serving, "
+        f"retraining"
+    )
     if not acted_ci.get("excludes_zero"):
         return (
             f"{weeks} changed the error by {facts['retrain_acted']} "
-            f"{facts['retrain_acted_ci']}, where plus is an improvement. The range includes "
-            f"zero, so no effect is shown."
+            f"{facts['retrain_acted_ci']} against the first model, where plus is an improvement. "
+            f"The 99% interval includes zero, so no effect is shown."
         )
     point = float(facts["retrain_acted"].replace("−", "-").rstrip("%"))
     low, high = sorted((abs(acted_ci["lo"]), abs(acted_ci["hi"])))
     verb = "cut" if acted_ci["lo"] > 0 else "raised"
-    return f"{weeks} {verb} the error by {abs(point):.1f}% (range {low:.1f} to {high:.1f})."
+    return (
+        f"{weeks} {verb} the error by {abs(point):.1f}% against the first model "
+        f"(99% interval {low:.1f} to {high:.1f})."
+    )
 
 
 def _render_story(key: str, facts: dict[str, str]) -> str:
@@ -382,11 +383,12 @@ def retrospective_block(key: str, runs: pd.DataFrame) -> dict | None:
                 "replaced": g["replaced"],
                 "as_of": g["as_of"].strftime("%Y-%m-%d"),
                 "exam": round(g["exam_margin"], 4),
-                "delivered": round(g["delivered_margin"], 4),
+                # On the days it served, its own exam week left out (docs/DECISIONS.md D7).
+                "delivered": round(g["delivered_served"], 4),
                 "weeks": g["weeks_served"],
             }
             for g in retro.gate
-            if not pd.isna(g["exam_margin"]) and not pd.isna(g["delivered_margin"])
+            if not pd.isna(g["exam_margin"]) and not pd.isna(g["delivered_served"])
         ],
     }
 
@@ -446,6 +448,18 @@ def profile_data(key: str) -> dict | None:
             latest_actual_at = f"{stamp.day} {stamp:%b %Y}"
 
     retro = retrospective_block(key, runs)
+
+    # The strongest baseline of all, and the one the table used to leave out. Its error on
+    # each monitor window is already in the skill series, so the median is over the same
+    # windows as every other row.
+    if benchmark and retro:
+        profile_rmse = [v for v in retro["skill"]["climatology_rmse"] if v is not None]
+        benchmark["scored"].append({
+            "name": "daily_profile",
+            "detail": f"the mean of the last {retrospect.CLIMATOLOGY_DAYS} days for that hour of day",
+            "median_rmse": float(pd.Series(profile_rmse).median()),
+            "windows": len(profile_rmse), "uses_past_target": True,
+        })
 
     # How long the model currently answering has been in service. The loop logs
     # which version served each run but never for how long, and that is where a
@@ -971,6 +985,106 @@ def split_block(profiles: list[dict]) -> dict | None:
     }
 
 
+# Every registered test, oldest first: its file, what it asked, how many of its predictions
+# held out of how many, and the answer. The outcomes are fixed: each is scored in
+# docs/evaluation.md, and a registration is never scored twice. ``None`` is not scored yet.
+# A test holds this list to the files in docs/registrations.
+REGISTERED = (
+    ("2026-11-10-fixes-on-the-loop-as-shipped", "Do five changes to the alarms and the exam "
+     "improve the forecasts?", 7, 10, "None does in two cities, the bar set in advance."),
+    ("2026-11-10-second-alarm-on-held-out-cities", "Does the second alarm work in nine cities the "
+     "loop was not built on?", 3, 4, "It shortens the silences. Accuracy moves both ways."),
+    ("2026-11-11-premium-on-held-out-cities", "Does a city's seasonal swing say where retraining "
+     "pays?", 1, 2, "No: it sorted 3 of the 9 cities right."),
+    ("2026-11-15-calendar-retraining-baseline", "Do the alarms and the exam beat retraining on a "
+     "calendar?", 3, 4, "No: retraining every week with no exam was better in 3 of 15 cities, "
+     "worse in none."),
+    ("2026-11-23-why-a-forecast-was-wrong", "Why was a forecast wrong?", 3, 4,
+     "Mostly for reasons no retrain can reach."),
+    ("2026-12-27-full-year-model", "Does a model that has seen every season still need "
+     "retraining?", None, 3, "Not scored yet: its test weeks end in February 2027."),
+)
+
+
+def analysis_block(profiles: list[dict]) -> dict | None:
+    """How the results were obtained, and the comparison with a forecast that needs no model.
+
+    Read from the committed outputs of scripts/correction.py, season_check.py and
+    service_lag.py. They are snapshots like the calendar test, so each city's published
+    premium is held to the one this build measured, and ``stale`` says where it differs.
+    """
+    folder = REPO_ROOT / "outputs" / "correction"
+    paths = [folder / name for name in ("summary.json", "weeks.csv", "season.json", "service_lag.json")]
+    if not all(path.exists() for path in paths):
+        return None
+    summary, season, lag = (json.loads(paths[i].read_text(encoding="utf-8")) for i in (0, 2, 3))
+    weeks = pd.read_csv(paths[1])
+    measured = {p["label"]: p["stats"]["retrain_acted"] for p in profiles}
+
+    rivals, won, compared = [], 0, 0
+    for city, rows in weeks.groupby("city", sort=False):
+        # From the second week, as scripts/correction.py compares every pair.
+        loop, profile = (np.sqrt(rows[k].to_numpy()[1:]) for k in ("served", "profile"))
+        found = stats.block_bootstrap(
+            (loop, profile), stats.pct_improvement_paired, alpha=stats.HEADLINE_ALPHA)
+        won += int((loop < profile).sum())
+        compared += len(loop)
+        rivals.append({
+            "city": city, "group": summary["cities"][city]["group"],
+            "loop_vs_profile": {
+                "value": round(found.point, 2), "lo": round(found.lo, 2), "hi": round(found.hi, 2),
+                "weeks": found.n,
+                "reading": "better" if found.lo > 0 else "worse" if found.hi < 0 else "not shown",
+            },
+            "rmse": {k: round(summary["cities"][city]["rmse"][k], 1)
+                     for k in ("served", "frozen", "refit", "profile")},
+        })
+
+    data = []
+    for p in profiles:
+        plan = PROFILES[p["key"]].replay
+        source = OpenMeteoSource(PROFILES[p["key"]].location)
+        first = source.get_data(plan.champion_train_start, plan.champion_train_end)
+        data.append({
+            "city": p["label"],
+            "train_start": f"{plan.champion_train_start:%Y-%m-%d}",
+            "train_end": f"{plan.champion_train_end:%Y-%m-%d}",
+            "train_weeks": round((plan.champion_train_end - plan.champion_train_start).days / 7, 1),
+            "train_hours": len(first),
+            "train_mean": round(float(first["pm25"].mean()), 1),
+            "peak_mean": round(max(v for v in p["retro"]["factors"]["target"] if v is not None), 1),
+            "runs": p["stats"]["runs"], "first_run": p["as_of"][0], "last_run": p["as_of"][-1],
+            "weeks_served": p["stats"]["retrain_acted_windows"],
+            "independent": round(p["stats"]["retrain_effective_n"], 1),
+        })
+
+    moved = {c: row["published"]["point"] - row["one_week_later"]["point"] for c, row in lag.items()}
+    exam = summary["exam"]["six"]["short"]
+    return {
+        "data": data,
+        "rivals": rivals,
+        "rival_weeks": {"won": won, "compared": compared},
+        "profile_lower": summary["lower_rmse_than_loop"]["profile"],
+        "season": {k: season["reading"][k] for k in ("cities", "season")},
+        "exam": {"n": exam["n"], "harmful": exam["harmful"]},
+        "intervals": {name: {k: summary["false_alarms"][name][k] for k in ("median_pct", "max_pct")}
+                      for name in ("published", "level_99")},
+        "fits": summary["fits"], "seconds": summary["seconds"],
+        "lag": {"largest": round(max(moved.values()), 1), "reading_changed": sum(
+            (row["published"]["lo"] > 0) != (row["one_week_later"]["lo"] > 0) for row in lag.values())},
+        "registered": [
+            {"file": f"docs/registrations/{name}.md", "date": name[:10], "question": question,
+             "held": held, "of": of, "answer": answer}
+            for name, question, held, of, answer in REGISTERED
+        ],
+        "stale": [
+            {"city": c, "snapshot": round(summary["cities"][c]["premium"]["point"], 1), "published": v}
+            for c, v in measured.items()
+            if abs(summary["cities"][c]["premium"]["point"] - v) > 0.1
+        ],
+    }
+
+
 def guides_block() -> dict[str, dict]:
     """How to read each chart, filled in with the thresholds the loop is running.
 
@@ -1121,6 +1235,7 @@ def build() -> Path:
         "ablation": ablation_block(profiles),
         "calendar": calendar_block(profiles),
         "split": split_block(profiles),
+        "analysis": analysis_block(profiles),
         "rebaseline_check": rebaseline_check(profiles),
         "schedule": schedule_block(),
         "profiles": profiles,

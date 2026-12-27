@@ -139,3 +139,9 @@ every shared hour. In eleven cities the temperature differs by a near-constant s
 and the test file may carry another step. It would matter little:
 fitted on the training hours, the frozen model's forecasts move by 0.3% to 2.6% of its RMSE for a
 0.5 °C step, depending on the city.
+
+**2026-12-27, a second note, before any test week was fetched.** Nothing above was edited. The loop is
+scored on a new model from the day it wins its exam, although a forecast seven days ahead for that first week was
+due before the exam was over. That favours the loop a little: on the six cities' published replays, taking
+over a week later lowers its gains by at most 1.6 points (`scripts/service_lag.py`). It works against
+P1 and P3, so neither can hold because of it. The rules do not change.

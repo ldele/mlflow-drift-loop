@@ -42,7 +42,13 @@ def test_every_local_reference_resolves(page: str) -> None:
     generated = {"data.json"}
     missing = [
         ref for ref in refs
-        if ref not in generated and not ref.endswith(".csv") and not (SITE / ref).is_file()
+        if ref not in generated and not ref.endswith(".csv") and not (SITE / ref.split("#")[0]).is_file()
+    ]
+    # A link to a section of another page needs that section to be there.
+    missing += [
+        ref for ref in refs
+        if "#" in ref and (SITE / ref.split("#")[0]).is_file()
+        and f'id="{ref.split("#")[1]}"' not in (SITE / ref.split("#")[0]).read_text(encoding="utf-8")
     ]
     assert not missing, f"{page} points at files that do not exist: {missing}"
 
@@ -323,6 +329,61 @@ def test_each_city_story_takes_its_verdict_from_the_interval() -> None:
         else:
             assert "raised the error" in story, story
     assert checked, "no city carries an interval, so nothing was checked"
+
+
+def _analysis() -> dict:
+    import json
+
+    payload = SITE / "data.json"
+    if not payload.is_file():
+        pytest.skip("site/data.json not built")
+    analysis = json.loads(payload.read_text(encoding="utf-8")).get("analysis")
+    if not analysis:
+        pytest.skip("outputs/correction/ not built")
+    return analysis
+
+
+def test_the_page_lists_every_registered_test() -> None:
+    """A registration left off the page would hide a prediction, most likely a failed one."""
+    listed = {t["file"] for t in _analysis()["registered"]}
+    held = {f"docs/registrations/{p.name}" for p in (SITE.parent / "docs" / "registrations").glob("*.md")}
+    assert listed == held
+
+
+def test_the_plain_average_is_shown_wherever_the_loop_is_ranked() -> None:
+    """The strongest rival was missing from the baselines table until 2026-12-27, so the page
+    ranked the loop against weaker ones only."""
+    import json
+
+    analysis = _analysis()
+    assert len(analysis["rivals"]) == 15 and not analysis["stale"]
+    figures = json.loads((SITE.parent / "outputs" / "figures.json").read_text(encoding="utf-8"))
+    assert analysis["profile_lower"] == figures["correction.count.lower_rmse.profile"]
+    for profile in json.loads((SITE / "data.json").read_text(encoding="utf-8"))["profiles"]:
+        assert "daily_profile" in {s["name"] for s in profile["benchmark"]["scored"]}, profile["label"]
+
+
+def test_a_story_counts_promotions_and_not_only_challengers() -> None:
+    """Two stories once said the model "is replaced" as often as a challenger was trained:
+    21 times in Kraków, where 7 were promoted."""
+    import json
+
+    _analysis()
+    for profile in json.loads((SITE / "data.json").read_text(encoding="utf-8"))["profiles"]:
+        assert "is replaced" not in profile["story"], profile["story"]
+
+
+def test_the_exam_is_judged_on_the_days_the_winner_served() -> None:
+    """The exam chart and its sentence leave the exam week out, as the README does (D7)."""
+    import json
+
+    _analysis()
+    data = json.loads((SITE / "data.json").read_text(encoding="utf-8"))
+    figures = json.loads((SITE.parent / "outputs" / "figures.json").read_text(encoding="utf-8"))
+    short = [g["delivered"] for p in data["profiles"] for g in p["retro"]["gate"]
+             if g["weeks"] < data["method"]["gate_long_weeks"]]
+    assert 100 * sum(short) / len(short) == pytest.approx(
+        figures["gate.short.delivered_served"], abs=0.1)
 
 
 def test_the_site_leads_with_the_figure_the_readme_leads_with() -> None:

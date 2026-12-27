@@ -521,14 +521,15 @@ def gate_summary(gate: list[dict], long_weeks: int = GATE_LONG_WEEKS) -> dict[st
     """The gate's calibration, split by how long the winner went on to serve.
 
     Two groups rather than a correlation. The claim is not that the exam is
-    noisy but that it has a shelf life: honest over the horizon it tests, and
-    sign-reversed beyond it. A single correlation would average the two regimes
-    into one unremarkable number.
+    noisy but that it has a shelf life: it promises too much over the horizon it
+    tests, and is sign-reversed beyond it. A single correlation would average the
+    two regimes into one unremarkable number.
 
     ``harmful`` counts promotions that delivered a negative margin, where the
     winner was worse over its service life than the model it displaced. That is
     the failure mode the gate exists to prevent, so it is counted rather than
-    read off a scatter.
+    read off a scatter. The ``_served`` pair counts the days the winner served and
+    leaves its exam week out, which is what both interfaces show.
     """
     out: dict[str, dict[str, float]] = {}
     for label, rows in (
@@ -543,6 +544,8 @@ def gate_summary(gate: list[dict], long_weeks: int = GATE_LONG_WEEKS) -> dict[st
             "exam": float(np.mean([g["exam_margin"] for g in rows])),
             "delivered": float(np.mean([g["delivered_margin"] for g in rows])),
             "harmful": int(sum(1 for g in rows if g["delivered_margin"] < 0)),
+            "delivered_served": float(np.nanmean([g.get("delivered_served", np.nan) for g in rows])),
+            "harmful_served": int(sum(1 for g in rows if g.get("delivered_served", 0) < 0)),
         }
     return out
 

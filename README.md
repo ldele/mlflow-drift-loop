@@ -11,7 +11,7 @@ doing the job.
 It is also a measured account of how well such a loop works, including where it
 does not. The test bed is a hard forecasting job: how dirty a city's air will be
 a week from now, from nothing but the weather forecast. Six cities are replayed
-week by week through a year, and one ran live every Monday until 2026-11-23.
+week by week, for 19 to 48 weeks each, and one ran live every Monday until 2026-11-23.
 What moves here is mostly the season: each first model saw only clean weeks, and when
 its own season came round again it usually worked again (finding 1).
 
@@ -109,7 +109,7 @@ served, with a 99% interval ([D7 and D8](docs/DECISIONS.md)). Registered tests k
    gain in two cities on the loop that ships, and a harm seen on the first loop
    did not repeat.
 
-7. **A seven-day exam vouches for a model for about a month.** Across
+7. **A seven-day exam promises about twice what the winner delivers.** Across
    28<!--fig:gate.short.n--> promotions that served under twenty weeks the exam promised
    +12.7%<!--fig:gate.short.exam--> and the winners delivered
    **+6.8% [+0.4, +12.4]**<!--fig:gate.short.delivered_served-->. The 2<!--fig:gate.long.n--> that served
@@ -118,7 +118,7 @@ served, with a 99% interval ([D7 and D8](docs/DECISIONS.md)). Registered tests k
 
 The model itself is weak, and that belongs up front: an hour's pollution from a
 week-old weather forecast is hard to guess. The plain daily profile, the average of the last
-30 days for that hour, had a lower error than the loop in
+30 days for that hour, had a lower error than the loop over the whole replay in
 13<!--fig:correction.count.lower_rmse.profile--> of fifteen cities. It sees recent pollution and
 the model, by design, does not. The subject is the loop around the model.
 
@@ -246,6 +246,7 @@ python scripts/held_out_cities.py           # the second alarm on nine cities ou
 python scripts/held_out_premium.py          # what retraining is worth on the same nine
 python scripts/calendar_baseline.py         # the loop against retraining every week, on all fifteen
 python scripts/correction.py                # the premium on weeks really served, simpler rivals, cost, intervals
+python scripts/service_lag.py               # what if a new model took over a week later?
 python scripts/season_check.py              # does last year's model work again when its season returns?
 python scripts/full_year_model.py --calibrate  # the next study's interval, checked on made-up data
 ```

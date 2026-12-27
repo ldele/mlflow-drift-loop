@@ -96,6 +96,7 @@ outputs/correction/*
 !outputs/correction/promotions.csv
 !outputs/correction/summary.json
 !outputs/correction/season.json
+!outputs/correction/service_lag.json
 
 # The full-year study (scripts/full_year_model.py): the interval's check, then the gate's
 # coverage and hashes, the weekly errors and the score, as its registration needs them.

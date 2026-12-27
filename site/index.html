@@ -6,7 +6,7 @@
     <title>Air quality drift watch</title>
     <meta
       name="description"
-      content="Hourly PM2.5 predicted from weather in three cities, and a loop that watches the model go stale: it measures drift, retrains a challenger when the error grows, and promotes it only if it wins on data neither model has seen."
+      content="What retraining a model every time it slips is worth, measured on six cities' air quality forecasts: a champion/challenger loop replayed week by week, against never retraining, retraining every week, and a plain average."
     />
     <script src="https://cdn.plot.ly/plotly-2.35.2.min.js" charset="utf-8"></script>
     <link rel="stylesheet" href="shared.css" />
@@ -24,20 +24,90 @@
             <span class="live"><span class="dot"></span> rebuilt on each change</span>
           </div>
           <p class="lede">
-            Models go stale as the world they were trained on moves on. Here, what moves is mostly
-            the season. This loop checks its
-            model every week, trains a replacement when it slips, and ships the replacement only
-            if it beats the one in service. The example: forecasting <strong>PM2.5</strong>, fine
-            airborne soot, <strong>a week ahead</strong> from the weather forecast alone. Six
-            cities are replayed week by week through a year of recorded data, 2025 into 2026.
-            One, Kraków, also ran live every Monday until 2026-11-23.
+            How dirty will a city's air be <strong>a week from now</strong>? A small model
+            forecasts <strong>PM2.5</strong>, fine particles in the air, from the weather forecast
+            alone. Trained once, it gets worse as the season turns. So a loop checks it every
+            week, trains a challenger when it slips, and promotes the challenger only if it beats
+            the model in service. This page replays that loop over past data in six cities and
+            asks what the retraining was worth.
           </p>
           <p class="built" id="built"></p>
         </div>
         <button class="theme-btn" id="theme" title="Toggle light / dark" aria-label="Toggle theme">◐</button>
       </header>
 
-      <!-- Everything between here and the "holds across all six" rule below
+      <!-- The answers before the evidence, each filled from data.json, so none can
+           outlive a re-run. The unflattering ones are here too: a page that led with the
+           gains and left the plain average to the README was not an accurate page. -->
+      <section id="findings" hidden>
+        <h2 class="method-h">What was found</h2>
+        <ol class="findings" id="findings-list"></ol>
+      </section>
+
+      <section id="analysis" hidden>
+        <h2 class="method-h">How the analysis was done</h2>
+        <p class="method-sub">
+          It is a replay, also called a backtest. The loop is run over past data one week at a
+          time, and at each step it sees only what it could have known then, with one small
+          exception given in section 7. Every forecast it is compared with is scored on the same
+          hours.
+        </p>
+
+        <section class="card method-card">
+          <div class="card-head"><h3>1. The loop under test</h3></div>
+          <p class="desc">One run, every week. Steps 3 and 4 happen only when step 2 says they should.</p>
+          <ol class="steps" id="steps"></ol>
+        </section>
+
+        <section class="card method-card">
+          <div class="card-head"><h3>2. One weekly run, and which days it uses</h3></div>
+          <p class="desc" id="timeline-desc"></p>
+          <div class="timeline" id="timeline"></div>
+          <p class="why" id="timeline-note"></p>
+        </section>
+
+        <section class="card method-card">
+          <div class="card-head"><h3>3. The data</h3></div>
+          <p class="desc" id="data-desc"></p>
+          <div class="bench-wrap"><table class="bench" id="data-table"></table></div>
+          <p class="why" id="data-note"></p>
+        </section>
+
+        <div class="method-grid">
+          <section class="card">
+            <div class="card-head"><h3>4. What the loop is compared with</h3></div>
+            <dl class="spec spec-prose" id="arms-spec"></dl>
+          </section>
+          <section class="card">
+            <div class="card-head"><h3>5. How a gain is scored</h3></div>
+            <dl class="spec spec-prose" id="scoring-spec"></dl>
+          </section>
+        </div>
+
+        <section class="card method-card">
+          <div class="card-head"><h3>6. Predictions written down first</h3></div>
+          <p class="desc">
+            For each of these tests the question, the rule for reading the result and the
+            predictions were committed before the test was run. Failed predictions stay on the
+            record.
+          </p>
+          <div class="bench-wrap"><table class="bench" id="registered-table"></table></div>
+          <p class="why">
+            Not everything here was tested that way. The six cities' gains, the comparison with a
+            plain average, the season check and the exam's record were measured after their data
+            had been seen, so they describe what happened and do not test a prediction.
+          </p>
+        </section>
+
+        <section class="card method-card">
+          <div class="card-head"><h3>7. What this cannot show</h3></div>
+          <ul class="limits" id="limits"></ul>
+        </section>
+      </section>
+
+      <hr class="scope-rule" />
+
+      <!-- Everything between here and the "Across the cities" rule below
            changes when a different city is picked. Everything after it does not.
            Without the split a reader has no way to tell which of the twelve
            charts they are looking at is about Kraków and which is about the
@@ -73,7 +143,7 @@
       <section class="card bench-card" id="bench" hidden></section>
 
       <hr class="scope-rule" />
-      <h2 class="method-h scope-h">What holds across all six</h2>
+      <h2 class="method-h scope-h">Across the cities</h2>
       <p class="method-sub">
         Nothing below depends on which city is selected. These are about the loop itself. The
         <a href="compare.html">all-cities view</a> puts the six on shared axes.
@@ -91,15 +161,29 @@
         <p class="why" id="pooled-note"></p>
       </section>
 
+      <!-- The skill chart shows this city by city. Nothing on the page used to add it up,
+           and it is the result a reader most needs before trusting the forecasts. -->
+      <section id="rivals" hidden>
+        <h2 class="method-h">Would a plain average have done better?</h2>
+        <p class="method-sub">
+          The simplest rival needs no model: for each hour of the day, the mean PM2.5 of the last
+          30 days, ending a week before the week it forecasts. It sees recent pollution, which the
+          model never does. Fifteen cities: these six, and nine this page does not show.
+        </p>
+        <div class="charts" id="rivals-charts"></div>
+        <p class="why" id="rivals-note"></p>
+      </section>
+
       <!-- The gate is the one part of the loop that can be checked against
            reality without a synthetic world, because every promotion left a
            prediction behind: the exam margin. Pooled across cities, because the
            question is about the rule and not about any one place. -->
       <section id="gate" hidden>
-        <h2 class="method-h">A seven-day exam certifies a model for a month</h2>
+        <h2 class="method-h">Does winning the exam mean a better model?</h2>
         <p class="method-sub">
-          Every promotion was decided by one exam: a week of air neither model had seen. This
-          checks what each winner went on to deliver against the model it replaced.
+          Every promotion was decided by one exam: a week of air neither model had been trained
+          on. This checks what each winner went on to deliver against the model it replaced, on
+          the days it served. The exam week itself is not counted.
         </p>
         <div class="charts" id="gate-charts"></div>
         <p class="why" id="gate-note"></p>
@@ -159,9 +243,9 @@
       <section id="ablation" hidden>
         <h2 class="method-h">Is this about the weather, or about a linear model?</h2>
         <p class="method-sub">
-          Everything above uses one kind of model, a straight line through eight weather inputs.
-          A straight line can follow a season only by being refitted, and that would look just
-          like retraining paying off. So two cities are replayed with a model that <em>can</em>
+          Everything above uses one kind of model, a linear one on six weather inputs and the hour
+          of the day. A linear model can follow a season only by being refitted, and that would
+          look just like retraining paying off. So two cities are replayed with a model that <em>can</em>
           bend, tuned the same way: Delhi, where retraining pays most, and Los Angeles, the
           control. This tests the kind of model, not the season: both kinds are first trained on
           the same few clean weeks, so neither has seen the dirty season it runs into.
@@ -176,16 +260,14 @@
            this says how it was made. Every value is rendered from data.json,
            which build_site.py reads out of the running code. -->
       <section id="method" hidden>
-        <h2 class="method-h">How this works</h2>
+        <h2 class="method-h">Inside the loop</h2>
         <p class="method-sub" id="method-sub"></p>
 
         <section class="card method-card">
-          <div class="card-head"><h3>The loop</h3></div>
-          <p class="desc">One scheduled run, every week. Steps 3 and 4 only happen when step 2 says they should.</p>
-          <ol class="steps" id="steps"></ol>
+          <div class="card-head"><h3>What was learned about its parts</h3></div>
           <p class="why">
-            <strong>Why two kinds of signal:</strong> the weather check needs no recorded
-            air, so it can speak first. But different weather is not a failing model, so only
+            <strong>Why two kinds of signal:</strong> the weather check needs no pollution
+            data, so it can speak first. But different weather is not a failing model, so only
             the model's own error can order a retrain.
           </p>
           <p class="why">
@@ -197,7 +279,7 @@
             both, the longest silences are 22 weeks and 16.
           </p>
           <p class="why">
-            <strong>Five fixes were built, and none makes the forecasts better.</strong> Each
+            <strong>Five fixes were built, and none is shown to make the forecasts better.</strong> Each
             was replayed on all six cities, on the first loop and on this one, with predictions
             written down first. The second alarm stayed because it shortens silences: on nine
             further cities it did so wherever it fired, with no measurable change in accuracy. A
@@ -241,7 +323,7 @@
         <div class="data-links" id="data-links"></div>
         <p class="foot-note">
           Hover a chart for values, drag to zoom, click a legend entry to hide a line. The page
-          rebuilds from the loop's own records on each change. Code on
+          is rebuilt from the replays and the committed test results on each change. Code on
           <a href="https://github.com/ldele/mlflow-drift-loop">GitHub</a>.
         </p>
       </footer>

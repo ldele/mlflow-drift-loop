@@ -41,7 +41,7 @@ from datetime import timedelta
 # is the union, not the intersection, so moving a chart between the site and the
 # dashboard does not mean rewriting its reading.
 SITE_ONLY = frozenset({
-    "forecast", "map", "pooled", "ablation", "calendar_refit", "calendar_exam", "compare_city",
+    "forecast", "map", "pooled", "rivals", "ablation", "calendar_refit", "calendar_exam", "compare_city",
     "compare_value", "split_cities", "split_premium",
 })
 DASHBOARD_ONLY = frozenset({
@@ -380,6 +380,27 @@ GUIDES: dict[str, Guide] = {
              "keeping a city's own model current is worth more still"),
         ),
     ),
+    "rivals": Guide(
+        shows=(
+            "The loop against a forecast that needs no model: for each hour of the day, the mean "
+            "PM2.5 of the last {climatology} days. A dot is how much less error the loop had in the "
+            "median week, with its 99% interval."
+        ),
+        data=(
+            "Fifteen cities: the six on this page and nine it does not show, each over its own "
+            "weeks within {span}. The average stops a week before the week it forecasts, so it "
+            "uses nothing a forecaster would not have had."
+        ),
+        units=(
+            "Percent less RMSE than the average, on the same hours. A bar that crosses zero means "
+            "no measurable difference."
+        ),
+        read=(
+            ("a dot left of zero, its bar clear of it", "the plain average forecast better there"),
+            ("a dot right of zero, its bar clear of it", "the loop's model earned its place there"),
+            ("the bar crosses zero", "no measurable difference in that city"),
+        ),
+    ),
     "gate": Guide(
         shows=(
             "One point per promotion, from all six cities. Across: the margin the rival won its "
@@ -388,7 +409,7 @@ GUIDES: dict[str, Guide] = {
         ),
         data=(
             "Every promotion in the six replays ({span}). The delivered margin compares the two "
-            "models on the same weekly windows."
+            "models over the same days, those the winner served. Its exam week is left out."
         ),
         units=(
             "Both axes are percent less RMSE. On the diagonal the exam's promise was kept. Below "

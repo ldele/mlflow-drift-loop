@@ -325,7 +325,7 @@ function statTiles(stats, target, retro) {
     const at = stats.latest_actual_at;
     tiles.push({
       v: air, sub: target.units, color: airColor,
-      k: `Measured ${target.name}${at ? ` on ${at}` : ""}` +
+      k: `${target.name}${at ? ` on ${at}` : ""}, the last hour replayed` +
         `${guide ? ` · WHO 24h guideline ${guide}` : ""}`,
     });
   }
@@ -337,7 +337,7 @@ function statTiles(stats, target, retro) {
     const days = retro?.skill?.climatology_days ?? 30;
     tiles.push({
       v: pct(s), color: s >= 0 ? pal.good : pal.crit,
-      k: `${s >= 0 ? "Better" : "Worse"} than a ${days}-day daily profile · latest window`,
+      k: `${s >= 0 ? "Better" : "Worse"} than a plain ${days}-day average · last window replayed`,
     });
   }
   if (stats.champion_age_days != null) {
@@ -346,12 +346,12 @@ function statTiles(stats, target, retro) {
     tiles.push({
       v: stats.champion_age_days, sub: "days",
       color: stats.champion_age_days >= 120 ? pal.warn : undefined,
-      k: `Current model in service · v${stats.champion_version}`,
+      k: `Age of the last model in service · v${stats.champion_version}`,
     });
   }
   tiles.push({
     v: `${stats.promotions}/${stats.retrains}`,
-    k: `Challengers shipped · ${stats.rejected} rejected by the gate`,
+    k: `Challengers promoted · ${stats.rejected} failed the exam`,
   });
   if (stats.retrain_gain != null) {
     // Two numbers, because one of them lies on its own. The replay-wide figure
@@ -377,12 +377,12 @@ function statTiles(stats, target, retro) {
       color: colour,
       k: acted == null
         ? "Retraining, across the whole replay"
-        : `Retraining, week by week${range}` +
-          (real === false ? " · not distinguishable from zero" : "") +
+        : `Less error than never retraining, median week${range ? ` · 99% interval${range}` : ""}` +
+          (real === false ? " · no effect shown" : "") +
           ` · ${pct(stats.retrain_gain, 1)} across the whole replay`,
     });
   }
-  tiles.push({ v: stats.runs, k: "Weeks watched" });
+  tiles.push({ v: stats.runs, k: "Weekly runs replayed" });
 
   document.getElementById("tiles").innerHTML = tiles.map((t) =>
     `<div class="tile"><div class="tile-v"${t.color ? ` style="color:${t.color}"` : ""}>${t.v}` +
@@ -597,14 +597,14 @@ function render() {
     }
     chartCard(jobs,
       `What the model forecasts: ${t.name}`,
-      `Recorded PM2.5 for each hour, against what the model predicted for it a week earlier ` +
-      `from the weather forecast alone.`,
+      `The estimated PM2.5 for each hour, against what the model predicted for it from the weather ` +
+      `forecast issued a week earlier.`,
       [
-        { label: `measured ${t.name}`, color: pal.series[0], kind: "line" },
+        { label: `${t.name}, CAMS estimate`, color: pal.series[0], kind: "line" },
         { label: "champion prediction", color: pal.series[3], kind: "line" },
       ],
       [
-        lineT(p.recent.timestamp, p.recent.actual, `measured ${t.name}`, pal.series[0]),
+        lineT(p.recent.timestamp, p.recent.actual, `${t.name}, CAMS estimate`, pal.series[0]),
         lineT(p.recent.timestamp, p.recent.predicted, "champion prediction", pal.series[3], "dot"),
       ],
       lay, { guide: "forecast" });
@@ -958,7 +958,9 @@ function render() {
   renderBenchmark(p);
   // Both profile-independent, but re-rendered here so a theme flip recolours
   // them with everything else rather than leaving a section in the old palette.
+  renderAnalysis(DATA);
   renderPooled();
+  renderRivals(DATA.analysis);
   renderGate();
   renderCalendar(DATA.calendar);
   renderSplit(DATA.split);
@@ -975,6 +977,7 @@ const BENCH_LABEL = {
   champion_served: "Champion (loop)",
   champion_frozen: "Champion (never retrained)",
   pooled_cities: "One model, all six cities",
+  daily_profile: "Plain 30-day average",
   persistence: "Persistence",
   seasonal_naive: "Seasonal naive",
   climatology: "Climatology",
@@ -1031,9 +1034,8 @@ function renderBenchmark(p) {
   const a = b.alpha;
   const verdict = [];
   if (gain != null) {
-    verdict.push(`<div><b style="color:${gain >= 0 ? "var(--good)" : "var(--crit)"}">` +
-      `${gain >= 0 ? "+" : ""}${gain.toFixed(1)}%</b>` +
-      `${gain >= 0 ? "better for retraining" : "worse for retraining"}</div>`);
+    // No colour and no verdict: these are two medians over all weeks, with no interval.
+    verdict.push(`<div><b>${pct(gain, 1)}</b>loop's median against the never-retrained one</div>`);
   }
   if (weatherOnly.length) {
     verdict.push(`<div><b>${label(weatherOnly[0])}</b>lowest on the forecast alone</div>`);
@@ -1068,6 +1070,9 @@ function renderBenchmark(p) {
     `<thead><tr><th>Predictor</th><th class="num">Median RMSE</th><th>What it does</th></tr></thead>` +
     `<tbody>${rows}</tbody></table></div>` +
     `<div class="verdict">${verdict.join("")}</div>` +
+    `<p class="why">These medians can fall in different weeks for each predictor, so they are a rough ranking. ` +
+    `Compared on the same weeks, the plain average does better in most cities: see ` +
+    `<a href="#rivals">the comparison below</a>.</p>` +
     guideHTML("benchmark", DATA, GUIDE_CTX);
 }
 
@@ -1123,6 +1128,244 @@ function renderPooled() {
         `${pick(delhi, "champion_frozen").toFixed(1)} µg/m³).`
       : `.`);
 
+  plotAll(jobs);
+}
+
+/* ---------- what was found, and how ---------- */
+
+const REPO = "https://github.com/ldele/mlflow-drift-loop";
+
+/* Five answers, each filled from data.json. Every count is taken from the block its own
+ * section draws, so a finding cannot say one thing and its chart another. */
+function renderFindings(data) {
+  const a = data.analysis, cal = data.calendar, split = data.split;
+  const section = document.getElementById("findings");
+  section.hidden = !a || a.stale.length > 0;
+  if (section.hidden) return;
+
+  const cities = data.profiles.filter((p) => p.stats.retrain_acted_real != null);
+  const gains = cities.filter((p) => p.stats.retrain_acted_real && p.stats.retrain_acted > 0)
+    .sort((x, y) => y.stats.retrain_acted - x.stats.retrain_acted);
+  const rest = cities.filter((p) => !gains.includes(p));
+  const top = gains[0];
+  const items = [];
+  if (top) {
+    items.push(`<strong>Retraining beat never retraining in ${gains.length} of ${cities.length} cities.</strong> ` +
+      `The largest gain is in ${top.label}: ${top.stats.retrain_acted.toFixed(1)}% less error in the median week ` +
+      `(99% interval ${top.stats.retrain_acted_lo.toFixed(1)} to ${top.stats.retrain_acted_hi.toFixed(1)}). ${andList(rest.map((p) => p.label))} show no measurable effect.`);
+  }
+  items.push(`<strong>What it repairs is mostly the season.</strong> Each first model saw only ${Math.round(Math.min(...a.data.map((d) => d.train_weeks)))} ` +
+    `to ${Math.round(Math.max(...a.data.map((d) => d.train_weeks)))} weeks of its city's cleaner season. In a separate ` +
+    `check, a model was trained on one season and left alone. When that season came round again a year later, ` +
+    `retraining every week was no longer clearly ahead of it in ${a.season.season} of ${a.season.cities} cities.`);
+  if (cal && !cal.void && !cal.stale.length) {
+    const r = cal.verdicts.refit_vs_shipped;
+    items.push(`<strong>The loop's own judgement is not shown to help.</strong> Retraining every week, with no ` +
+      `alarm and no exam, forecast better than the loop in ${r.better} of ${cal.cities.length} cities and worse in ` +
+      `${r.worse || "none"}, counting the weeks their forecasts differed.`);
+  }
+  items.push(`<strong>A plain average usually does better.</strong> The mean of the last 30 days for each hour had ` +
+    `a lower error than the loop over the whole replay in ${a.profile_lower} of ${a.rivals.length} cities. The loop ` +
+    `won ${Math.round(100 * a.rival_weeks.won / a.rival_weeks.compared)}% of the weeks.`);
+  if (split && !split.void && !split.stale.length) {
+    items.push(`<strong>Most of the error is beyond any retraining.</strong> On average ` +
+      `${Math.round(split.means.unexplained.point)}% of a week's error would have been removed neither by a better ` +
+      `weather forecast nor by an up-to-date model.`);
+  }
+  document.getElementById("findings-list").innerHTML = items.map((i) => `<li>${i}</li>`).join("");
+}
+
+function renderAnalysis(data) {
+  const a = data.analysis, p = data.method?.params;
+  const section = document.getElementById("analysis");
+  section.hidden = !a || !p;
+  if (section.hidden) return;
+  const el = (id) => document.getElementById(id);
+  const pal = P();
+  const lead = data.method.horizon_days;
+
+  // The bars only line up while the exam and the step between runs are both a week.
+  el("timeline-desc").textContent =
+    `A run looks back from its own date, marked by the dark line. The challenger never trains on ` +
+    `the week that examines it, and the week that scores the winner comes after both.`;
+  const bar = (text, color, from, to, row) =>
+    `<div class="tl-bar" style="--tl:${color};grid-column:${from}/${to};grid-row:${row}">${text}</div>`;
+  const label = (text, row) => `<div class="tl-label" style="grid-column:1;grid-row:${row}">${text}</div>`;
+  const narrow = window.matchMedia("(max-width: 760px)").matches;
+  // On a phone the labels take a row of their own, so every bar shifts one column left.
+  const c = narrow ? (n) => n - 1 : (n) => n;
+  const r = narrow ? (n) => 2 * n - 1 : (n) => n;
+  const head = (text, col, extra = "") =>
+    `<div class="tl-head ${extra}" style="grid-column:${c(col)};grid-row:1">${text}</div>`;
+  const row = (n, text, body, color, from, to) =>
+    (narrow ? `<div class="tl-label" style="grid-row:${r(n) - 1} !important">${text}</div>` : label(text, n)) +
+    bar(body, color, c(from), c(to), r(n));
+  el("timeline").innerHTML =
+    head("earlier months", 2) + head("week before last", 3) + head("last week", 4) +
+    head("next week", 5, "tl-run") +
+    row(2, "Check the model in service", days(p.monitor_days), pal.series[3], 3, 5) +
+    row(3, "Train a challenger", `${days(p.challenger_train_days)}, a sliding window: older data is dropped`, pal.series[0], 2, 4) +
+    row(4, "Examine both", days(p.holdout_days), pal.series[1], 4, 5) +
+    row(5, "Serve, and be scored", "until the next run", pal.series[2], 5, 6);
+  el("timeline-note").innerHTML =
+    `The months are not to scale. The weather inputs are the forecast as it was issued ${days(lead)} before each ` +
+    `hour, not the weather that turned out, so the weather forecast's own error is part of the result. The ` +
+    `first model is trained once, before the replay starts, and kept as the comparison.`;
+
+  el("data-desc").innerHTML =
+    `Hourly values from <a href="https://open-meteo.com">Open-Meteo</a>. <strong>PM2.5 is an estimate, not a ` +
+    `station reading:</strong> it comes from the European air-quality model CAMS. Each city's first model is ` +
+    `trained on a clean season, then the replay runs into the season that spoils it.`;
+  el("data-table").innerHTML =
+    `<thead><tr><th>City</th><th>First model trained on</th><th class="num">Hours</th>` +
+    `<th class="num">Mean PM2.5 then</th><th class="num">Dirtiest ${p.monitor_days} days after</th>` +
+    `<th>Replayed</th><th class="num">Weekly runs</th><th class="num">Weeks compared</th>` +
+    `<th class="num">Worth about</th></tr></thead><tbody>` +
+    a.data.map((d) =>
+      `<tr><td>${d.city}</td><td>${d.train_start} to ${d.train_end}</td>` +
+      `<td class="num">${d.train_hours.toLocaleString("en")}</td><td class="num">${d.train_mean.toFixed(1)}</td>` +
+      `<td class="num">${d.peak_mean.toFixed(1)}</td><td>${d.first_run} to ${d.last_run}</td>` +
+      `<td class="num">${d.runs}</td><td class="num">${d.weeks_served}</td>` +
+      `<td class="num">${d.independent.toFixed(1)}</td></tr>`).join("") + `</tbody>`;
+  el("data-note").innerHTML =
+    `PM2.5 in µg/m³. <strong>Weeks compared</strong> are those in which a retrained model was serving, the only ones ` +
+    `where retraining can differ from never retraining. <strong>Worth about</strong> is how many independent weeks ` +
+    `they amount to: neighbouring weeks resemble each other, so 40 weeks say less than 40 separate tests would. ` +
+    `Nine more cities, chosen before their data was downloaded, are used where a chart says fifteen.`;
+
+  const weekly = `trained every week on the same ${days(p.challenger_train_days)}`;
+  specRows(el("arms-spec"), [
+    ["The first model, never retrained", "Shows what retraining is worth. Each city's gain is measured against it."],
+    ["A new model every week, no exam", `Scheduled retraining: ${weekly}, always promoted. Shows what the alarms and the exam add.`],
+    ["A new model every week, with the exam", `The same, promoted only if it passes. Separates the exam from the alarms.`],
+    ["A plain 30-day average", "For each hour of the day, the mean of the last 30 days. Shows whether the model is worth having."],
+    ["Not tested", "Training on all past data (an expanding window), or on windows of other lengths. The results hold " +
+      `for a ${p.challenger_train_days}-day sliding window only.`],
+  ]);
+
+  const iv = a.intervals;
+  specRows(el("scoring-spec"), [
+    ["Error", "RMSE, the typical size of an hourly miss in µg/m³. Large misses count for more."],
+    ["Gain", "Percent less RMSE than the comparison in the same week. The figure quoted is the median week, so one " +
+      "extreme week cannot carry it."],
+    ["Days counted", "Only days a model was in service. The week that picked it is left out, since it was picked for " +
+      "doing well there. The registered tests (section 6) keep the 14-day windows they were registered with."],
+    ["Uncertainty", "A 99% interval from a moving-block bootstrap, which resamples runs of neighbouring weeks together. " +
+      `On made-up data with no effect, it still reported one ${iv.level_99.median_pct.toFixed(0)}% of the time in the ` +
+      `median city and ${iv.level_99.max_pct.toFixed(0)}% in the worst. The 95% intervals of the registered tests did ` +
+      `so ${iv.published.median_pct.toFixed(0)}% and ${iv.published.max_pct.toFixed(0)}% of the time.`],
+    ["Reading it", "An interval that includes zero means no effect is shown. It does not mean there is none."],
+  ]);
+
+  el("registered-table").innerHTML =
+    `<thead><tr><th>Registered</th><th>Question</th><th class="num">Predictions that held</th><th>Answer</th></tr></thead><tbody>` +
+    a.registered.map((t) =>
+      `<tr><td style="white-space:nowrap"><a href="${REPO}/blob/master/${t.file}">${t.date}</a></td><td>${t.question}</td>` +
+      `<td class="num">${t.held == null ? "—" : `${t.held} of ${t.of}`}</td><td>${t.answer}</td></tr>`).join("") + `</tbody>`;
+
+  const few = a.data.filter((d) => d.weeks_served < 20);
+  el("limits").innerHTML = [
+    `<strong>Season or lasting change.</strong> No city is replayed for more than a year, so a model that slips ` +
+      `because it has never seen winter looks the same as one the world has left behind. The season check in finding 2 covers only ` +
+      `Delhi and Kraków among these six.`,
+    `<strong>Small samples.</strong> ` + andList(few.map((d) => `${d.city} rests on ${d.weeks_served} weeks`)) +
+      `. No interval tried is reliable on so few.`,
+    `<strong>Six chosen cities.</strong> They were picked because they differ, and the loop's settings were chosen on ` +
+      `them. They are not a sample of the world's cities.`,
+    `<strong>An estimate as the target.</strong> A change in how CAMS works would look like a change in the air. ` +
+      `Its global version was upgraded on 2026-05-12, inside these replays.`,
+    `<strong>A small head start for new models.</strong> A challenger is scored from the day it is promoted, although ` +
+      `a forecast ${days(lead)} ahead for that first week was due before then. Scoring it a week later lowers the gains by ` +
+      `at most ${a.lag.largest.toFixed(1)} points and ` +
+      (a.lag.reading_changed ? `changes the reading in ${a.lag.reading_changed} of the six cities.` : `changes no city's reading.`),
+    `<strong>One kind of model.</strong> It is a small linear model, on purpose. Two cities were repeated with a ` +
+      `tree-based model, further down.`,
+  ].map((t) => `<li>${t}</li>`).join("");
+}
+
+/* ---------- the loop against no model at all ---------- */
+
+/* Cities down the side, one dot and interval each. Shared by the calendar test and the plain
+ * average, so the two read alike. A dot's colour is the reading its analysis gave it. */
+function forestPlot(pal, cities, key, xTitle, over) {
+  const nSix = cities.filter((c) => c.group === "six").length;
+  const rows = cities.filter((c) => c[key] && c[key].value != null);
+  const trace = (list, color, name) => ({
+    type: "scatter", mode: "markers", name, showlegend: false,
+    x: list.map((c) => c[key].value), y: list.map((c) => c.city),
+    marker: { color, size: 9, line: { color: pal.surface, width: 1.5 } },
+    error_x: {
+      type: "data", symmetric: false, color, thickness: 2, width: 0,
+      array: list.map((c) => c[key].hi - c[key].value),
+      arrayminus: list.map((c) => c[key].value - c[key].lo),
+    },
+    customdata: list.map((c) => [c[key].lo, c[key].hi, over(c[key])]),
+    hovertemplate: "%{y}: %{x:+.1f}% [%{customdata[0]:+.1f}, %{customdata[1]:+.1f}]" +
+      "<br>over %{customdata[2]}<extra></extra>",
+  });
+  const clear = rows.filter((c) => c[key].reading !== "not shown");
+  const covers = rows.filter((c) => c[key].reading === "not shown");
+
+  const lay = plotBase(pal, "", { hovermode: "closest", height: 22 * cities.length + 70 });
+  lay.margin = { l: 96, r: 16, t: 8, b: 44 };
+  lay.xaxis.title = { text: xTitle, font: { color: pal.muted, size: 11 } };
+  lay.xaxis.showgrid = true;
+  lay.xaxis.gridcolor = pal.grid;
+  Object.assign(lay.yaxis, {
+    type: "category", categoryorder: "array", categoryarray: cities.map((c) => c.city),
+    autorange: "reversed", showgrid: false, nticks: 0,
+    tickfont: { color: pal.ink2, size: 11 }, title: { text: "" },
+  });
+  lay.shapes.push({
+    type: "line", xref: "x", x0: 0, x1: 0, yref: "paper", y0: 0, y1: 1,
+    line: { color: pal.muted, width: 1 }, layer: "below",
+  });
+  // Where the six this page shows end and the nine it does not begin. Named
+  // in the caption rather than on the canvas: on a phone a label here sits on
+  // top of the first held-out city's interval.
+  lay.shapes.push({
+    type: "line", xref: "paper", x0: 0, x1: 1, yref: "y", y0: nSix - 0.5, y1: nSix - 0.5,
+    line: { color: pal.axis, width: 1, dash: "dot" }, layer: "below",
+  });
+  return {
+    traces: [trace(covers, pal.muted, "covers zero"), trace(clear, pal.series[0], "clears zero")],
+    lay,
+  };
+}
+
+function renderRivals(a) {
+  const section = document.getElementById("rivals");
+  section.hidden = !a?.rivals?.length;
+  if (section.hidden) return;
+  document.getElementById("rivals-charts").innerHTML = "";
+  const note = document.getElementById("rivals-note");
+  if (a.stale.length) {
+    note.innerHTML = `<strong>This comparison is out of date, so its chart is not being drawn.</strong> ` +
+      `The loop has changed since it last ran (<code>scripts/correction.py</code>).`;
+    return;
+  }
+
+  const pal = P(), jobs = [];
+  const plot = forestPlot(pal, a.rivals, "loop_vs_profile", "% less error with the loop", (c) => `${c.weeks} weeks`);
+  chartCard(jobs,
+    "The loop against a plain 30-day average",
+    "Each dot is how much less error the loop had than the average in the median week, with its 99% interval. " +
+    "Left of zero, the average forecast better; below the dotted line are the nine cities not on this page.",
+    [
+      { label: "interval clears zero", color: pal.series[0], kind: "dot" },
+      { label: "covers zero", color: pal.muted, kind: "dot" },
+    ],
+    plot.traces, plot.lay, { container: "rivals-charts", wide: true, guide: "rivals" });
+
+  const named = (reading) => a.rivals.filter((c) => c.loop_vs_profile.reading === reading).map((c) => c.city);
+  const worse = named("worse"), better = named("better");
+  note.innerHTML =
+    `In the median week the average was clearly better in ${worse.length || "none"} of ${a.rivals.length} cities` +
+    (worse.length ? ` (${andList(worse)})` : ``) +
+    `, and the loop in ${better.length || "none"}${better.length ? ` (${andList(better)})` : ``}. Counting every hour of ` +
+    `the replay, the average had the lower error in ${a.profile_lower}. Week by week, the loop won ` +
+    `${a.rival_weeks.won} of ${a.rival_weeks.compared}. The model is kept away from recent pollution on purpose: it ` +
+    `would hide the slipping this project studies. For a forecast alone, start from the average.`;
   plotAll(jobs);
 }
 
@@ -1195,7 +1438,7 @@ function renderGate() {
   chartCard(jobs,
     "What the exam promised against what it delivered",
     `One point per promotion, from every city: the margin it won its exam by, against what it ` +
-    `then delivered while serving. On the dotted diagonal the promise was kept.`,
+    `then delivered on the days it served. On the dotted diagonal the promise was kept.`,
     [
       { label: `served under ${GATE_LONG_WEEKS} weeks`, color: pal.series[2], kind: "dot" },
       { label: `served ${GATE_LONG_WEEKS}+ weeks`, color: pal.crit, kind: "dot" },
@@ -1211,12 +1454,14 @@ function renderGate() {
   let note =
     `Across ${short.length} promotions that served under ${GATE_LONG_WEEKS} weeks the exam ` +
     `promised ${pct(mean(short, "exam") * 100, 1)} and the winners delivered ` +
-    `${pct(mean(short, "delivered") * 100, 1)}; ${harmed(short)} left their city worse off.`;
+    `${pct(mean(short, "delivered") * 100, 1)}, about ` +
+    `${Math.round(100 * mean(short, "delivered") / mean(short, "exam"))}% of it; ${harmed(short)} did worse than the ` +
+    `model they replaced.`;
   if (long.length) {
     note +=
       ` The ${long.length} that served ${GATE_LONG_WEEKS} weeks or more were promised ` +
       `${pct(mean(long, "exam") * 100, 1)} and delivered ${pct(mean(long, "delivered") * 100, 1)}, ` +
-      `with ${harmed(long)} worse off: too few to measure.`;
+      `${harmed(long) === long.length ? "all" : harmed(long)} worse than the model they replaced: too few to generalise from.`;
   }
   document.getElementById("gate-note").innerHTML = note;
 
@@ -1261,56 +1506,10 @@ function renderCalendar(cal) {
   const pal = P();
   const jobs = [];
   const cities = cal.cities;
-  const nSix = cities.filter((c) => c.group === "six").length;
   const shown = pal.series[0];
 
-  // Returns the traces and layout; the chartCard calls stay at the call site so
-  // each names its reading as a literal, which is what the tests can see.
-  function forest(key, xTitle) {
-    const rows = cities.filter((c) => c[key] && c[key].value != null);
-    const trace = (list, color, name) => ({
-      type: "scatter", mode: "markers", name, showlegend: false,
-      x: list.map((c) => c[key].value), y: list.map((c) => c.city),
-      marker: { color, size: 9, line: { color: pal.surface, width: 1.5 } },
-      error_x: {
-        type: "data", symmetric: false, color, thickness: 2, width: 0,
-        array: list.map((c) => c[key].hi - c[key].value),
-        arrayminus: list.map((c) => c[key].value - c[key].lo),
-      },
-      customdata: list.map((c) => [c[key].lo, c[key].hi, c[key].differing]),
-      hovertemplate: "%{y}: %{x:+.1f}% [%{customdata[0]:+.1f}, %{customdata[1]:+.1f}]" +
-        "<br>over the %{customdata[2]} weeks the forecasts differ<extra></extra>",
-    });
-    const clear = rows.filter((c) => c[key].reading !== "not shown");
-    const covers = rows.filter((c) => c[key].reading === "not shown");
-
-    const lay = plotBase(pal, "", { hovermode: "closest", height: 22 * cities.length + 70 });
-    lay.margin = { l: 96, r: 16, t: 8, b: 44 };
-    lay.xaxis.title = { text: xTitle, font: { color: pal.muted, size: 11 } };
-    lay.xaxis.showgrid = true;
-    lay.xaxis.gridcolor = pal.grid;
-    Object.assign(lay.yaxis, {
-      type: "category", categoryorder: "array", categoryarray: cities.map((c) => c.city),
-      autorange: "reversed", showgrid: false, nticks: 0,
-      tickfont: { color: pal.ink2, size: 11 }, title: { text: "" },
-    });
-    lay.shapes.push({
-      type: "line", xref: "x", x0: 0, x1: 0, yref: "paper", y0: 0, y1: 1,
-      line: { color: pal.muted, width: 1 }, layer: "below",
-    });
-    // Where the six this page shows end and the nine it does not begin. Named
-    // in the caption rather than on the canvas: on a phone a label here sits on
-    // top of the first held-out city's interval.
-    lay.shapes.push({
-      type: "line", xref: "paper", x0: 0, x1: 1, yref: "y", y0: nSix - 0.5, y1: nSix - 0.5,
-      line: { color: pal.axis, width: 1, dash: "dot" }, layer: "below",
-    });
-
-    return {
-      traces: [trace(covers, pal.muted, "covers zero"), trace(clear, shown, "clears zero")],
-      lay,
-    };
-  }
+  const forest = (key, xTitle) =>
+    forestPlot(pal, cities, key, xTitle, (c) => `the ${c.differing} weeks the forecasts differ`);
 
   const chips = [
     { label: "interval clears zero", color: shown, kind: "dot" },
@@ -1386,7 +1585,11 @@ function renderCalendar(cal) {
   note += refit.verdict === "worse"
     ? `Here the loop's alarms and exam beat retraining on a calendar.`
     : `So whatever retraining is worth here, the alarms and the exam are not shown to add to ` +
-      `it. What they save is training.`;
+      `it. What they save is training` +
+      (DATA.analysis
+        ? `: ${DATA.analysis.fits.loop} models in place of ${DATA.analysis.fits.calendar}, which is about ` +
+          `${Math.round(DATA.analysis.seconds.calendar - DATA.analysis.seconds.loop)} seconds of processor time.`
+        : `.`);
   noteEl.innerHTML = note;
 
   plotAll(jobs);
@@ -1692,7 +1895,7 @@ function renderAblation(ablation) {
   chartCard(jobs,
     "The same city, replayed under three models",
     "What retraining was worth in two cities, under the model that ships and under two tuned " +
-    "once on the same protocol. Bars are 95% intervals.",
+    "once on the same protocol. Whiskers are 95% intervals.",
     ARMS.map((kind, i) => ({ label: label(kind), color: colors[i], kind: "dot" })),
     traces, lay, { container: "ablation-charts", wide: true, guide: "ablation" });
 
@@ -1741,6 +1944,8 @@ function renderAblation(ablation) {
       `${checked.map((c) => `${c.tree_is_better.margin.toFixed(2)} µg/m³ in ${c.city}`).join(" and ")}.`;
   }
 
+  note += ` This test scored each run on its last ${days(DATA.method.params.monitor_days)}, so its figures for the ` +
+    `loop differ a little from the ones above.`;
   document.getElementById("ablation-note").innerHTML = note;
   plotAll(jobs);
 }
@@ -1760,15 +1965,15 @@ function renderMethod(m) {
 
   document.getElementById("method").hidden = false;
   document.getElementById("method-sub").textContent =
-    "The same four steps, run once a week, on identical settings in every city.";
+    "What was learned about the alarms and the exam, the live run, and every setting.";
 
   const steps = [
-    ["Mark its homework", `Take the model in service and check the last ${days(p.monitor_days)} of forecasts against the PM2.5 recorded for those days.`],
-    ["Look for trouble, two ways", "Whether the weather still looks like what the model learned from, and whether the model's error is rising. Only the second can order a retrain."],
-    ["Train a rival", `If the error is ${p.perf_drift_threshold}× what it used to be` +
+    ["Check the model in service", `Score its forecasts for the last ${days(p.monitor_days)} against the PM2.5 estimated for those days.`],
+    ["Look for drift, two ways", "Whether the weather still looks like what the model learned from, and whether the model's error is rising. Only the second can order a retrain."],
+    ["Train a challenger", `If the error is ${p.perf_drift_threshold}× what it was at training` +
       (p.skill_floor == null ? "" : `, or the model has fallen ${pct(-p.skill_floor)} behind a plain daily profile of recent air`) +
-      `, train a fresh model on the last ${days(p.challenger_train_days)} and let it apply for the job.`],
-    ["Make it earn the job", `Both sit the same exam, ${days(p.holdout_days)} of air neither has seen. The newcomer must win by ${pct(p.promotion_margin)} or it is discarded.`],
+      `, train a new model on ${days(p.challenger_train_days)} of recent data.`],
+    ["Examine it", `Score both models on the last ${days(p.holdout_days)}, which neither was trained on. The challenger must win by ${pct(p.promotion_margin)} or it is discarded.`],
   ];
   document.getElementById("steps").innerHTML = steps
     .map(([title, desc], i) =>
@@ -1932,6 +2137,8 @@ function setupTheme() {
     localStorage.setItem("driftloop-theme", next);
     render();
   });
+  // The timeline lays its labels out differently on a phone (see renderAnalysis).
+  window.matchMedia("(max-width: 760px)").addEventListener("change", () => DATA && render());
   window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => {
     if (!document.documentElement.getAttribute("data-theme")) render();
   });
@@ -1951,6 +2158,7 @@ async function main() {
   DRIFT_FEATURES = DATA.method?.drift_features || [];
   document.getElementById("built").textContent = `Snapshot · built ${DATA.built}`;
   // Static across profiles, so it is rendered once rather than per selection.
+  renderFindings(DATA);
   renderMethod(DATA.method);
   renderSchedule(DATA.schedule);
   renderDataLinks(DATA);

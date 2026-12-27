@@ -661,14 +661,14 @@ with tab_loop:
             parts.append(
                 f"Over {short['n']} promotion{'s' if short['n'] != 1 else ''} that served under "
                 f"{retrospect.GATE_LONG_WEEKS} weeks the exam promised {short['exam']:+.1%} and "
-                f"delivered {short['delivered']:+.1%}, with {short['harmful']} of {short['n']} "
+                f"delivered {short['delivered_served']:+.1%}, with {short['harmful_served']} of {short['n']} "
                 "leaving the city worse off."
             )
         if long["n"]:
             parts.append(
                 f"Over {long['n']} that served {retrospect.GATE_LONG_WEEKS} weeks or more it "
-                f"promised {long['exam']:+.1%} and delivered {long['delivered']:+.1%}, with "
-                f"{long['harmful']} of {long['n']} harmful."
+                f"promised {long['exam']:+.1%} and delivered {long['delivered_served']:+.1%}, with "
+                f"{long['harmful_served']} of {long['n']} harmful."
             )
         st.caption(
             " ".join(parts)

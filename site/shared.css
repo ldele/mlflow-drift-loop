@@ -230,6 +230,7 @@ table.bench th {
   border-bottom: 1px solid var(--border); white-space: nowrap;
 }
 table.bench th.num, table.bench td.num { text-align: right; font-variant-numeric: tabular-nums; }
+table.bench .num + :not(.num) { padding-left: 14px; }
 table.bench td { padding: 8px 12px 8px 0; border-bottom: 1px solid var(--border); }
 table.bench tr:last-child td { border-bottom: 0; }
 table.bench tr.is-model td { background: color-mix(in srgb, var(--accent) 9%, transparent); }
@@ -290,6 +291,41 @@ h2.scope-h { margin-top: 26px; }
   border-radius: 3px; padding: 1px 5px;
 }
 .gloss { color: var(--muted); font-size: 12.5px; }
+/* Definitions whose answer is a sentence: label over text, so a long label does
+   not squeeze the text into a sliver on a phone. */
+.spec-prose { grid-template-columns: 1fr; gap: 2px; }
+.spec-prose dt { color: var(--ink); font-weight: 600; white-space: normal; }
+.spec-prose dd { color: var(--ink2); margin-bottom: 9px; }
+
+/* ---------- findings and the analysis ---------- */
+.findings { margin: 12px 0 0; padding: 0 0 0 22px; max-width: 84ch; }
+.findings li { margin: 0 0 10px; padding-left: 4px; font-size: 15px; color: var(--ink2); }
+.findings li::marker { color: var(--muted); font-family: var(--serif); }
+.findings strong { color: var(--ink); }
+.limits { margin: 10px 0 4px; padding-left: 18px; max-width: 96ch; font-size: 13px; color: var(--ink2); }
+.limits li { margin: 0 0 7px; }
+.limits strong { color: var(--ink); font-weight: 600; }
+
+/* One run's days as bars on a shared ruler. The first column stands for the long
+   training window and is not to scale; the other three are a week each. */
+.timeline {
+  display: grid; grid-template-columns: minmax(0, 11em) minmax(0, 3fr) repeat(3, minmax(0, 1fr));
+  gap: 6px 0; margin: 14px 0 0; font-size: 12.5px; align-items: center;
+}
+.tl-label { color: var(--ink2); padding-right: 12px; line-height: 1.3; }
+.tl-bar {
+  min-height: 28px; border-radius: 3px; padding: 5px 8px; line-height: 1.35;
+  background: color-mix(in srgb, var(--tl) 20%, var(--surface));
+  border-left: 3px solid var(--tl); color: var(--ink);
+}
+.tl-head { color: var(--muted); font-size: 11.5px; border-bottom: 1px solid var(--axis); padding: 0 4px 4px; }
+.tl-run { box-shadow: inset 2px 0 0 var(--ink); color: var(--ink); font-weight: 600; padding-left: 8px; }
+@media (max-width: 760px) {
+  .timeline { grid-template-columns: minmax(0, 2fr) repeat(3, minmax(0, 1.2fr)); }
+  .tl-label { grid-column: 1 / -1 !important; grid-row: auto !important; margin-top: 6px; }
+  .tl-corner { display: none; }
+  .tl-bar { font-size: 11.5px; padding: 5px 6px; }
+}
 @media (max-width: 620px) { .method-grid { grid-template-columns: 1fr; } }
 
 a { color: var(--accent); text-decoration: none; }
